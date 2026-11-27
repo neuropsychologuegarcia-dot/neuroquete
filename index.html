@@ -174,6 +174,38 @@ h1,h2,.ban h1,.btn.go,.tabs button,.g-t,.mod b{font-family:Lilita,Fredoka,"Segoe
 #gup.on .em{animation:gpop .8s cubic-bezier(.2,1.7,.4,1) .15s forwards}@keyframes gpop{to{transform:scale(1) rotate(0)}}
 #gup h2{font-size:2.3rem;line-height:1.1;margin:.1em 0 .2em;background:linear-gradient(180deg,#fff,#ffe27a 55%,#ff9412);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #5a1ba8)}
 #gup p{font-size:1.15rem;color:#ffe9a8;margin:0 0 18px}
+/* écran de palier animé : une scène par évolution */
+#gup .gev{position:relative;width:min(290px,76vw);height:min(290px,76vw);margin:0 auto 6px}
+#gup .gev.wide{width:min(440px,90vw);height:auto}
+#gup .gev .ly{position:absolute;inset:0;transition:opacity .2s,transform .5s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 14px 16px rgba(0,0,0,.5))}
+#gup .gev .ly.b{opacity:0}#gup .gev.wide .ly.b{position:relative}
+#gup .gev.side .ly{transform:translateX(-22%) scale(.8)}
+#gup .gev .glow{filter:drop-shadow(0 0 22px #fff6b0) drop-shadow(0 0 8px #fff)}
+#gup .gev .wh{filter:brightness(0) invert(1) drop-shadow(0 0 18px #fff)!important}
+.gev-in{animation:gevIn .7s cubic-bezier(.2,1.7,.4,1)}@keyframes gevIn{0%{scale:.4}100%{scale:1}}
+.gev-hop{animation:gevHop .45s ease-in-out 3}@keyframes gevHop{50%{translate:0 -12%}}
+.gev-shk{animation:gevShk .45s ease-in-out}.gev-shk2{animation:gevShk .22s ease-in-out 3}@keyframes gevShk{0%,100%{rotate:0deg}20%{rotate:-10deg}40%{rotate:8deg}60%{rotate:-6deg}80%{rotate:4deg}}
+.gev-grow{animation:gevGrow .9s cubic-bezier(.2,1.5,.4,1);transform-origin:50% 100%}@keyframes gevGrow{0%{scale:.95 .85}60%{scale:1 1.06}100%{scale:1}}
+.gev-flap{animation:gevFlap .3s ease-in-out 4}@keyframes gevFlap{50%{scale:1.08 .94}}
+.gev-halo{animation:gevHalo 1s ease-in-out 3}@keyframes gevHalo{50%{filter:drop-shadow(0 0 30px #fff6b0) drop-shadow(0 0 60px #ffe27a) brightness(1.25)}}
+.gfly{position:absolute;left:0;top:0;line-height:1;z-index:5;pointer-events:none;translate:-50% -50%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
+.gev-gift{position:absolute;z-index:4;pointer-events:none}.gev-gift .gev-lid{transform-box:fill-box;transform-origin:0 100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.gev-gift .gev-lid.off{transform:rotate(-70deg) translate(-8px,-26px)}
+.gev-ham{position:absolute;line-height:1;z-index:6;pointer-events:none;transform-origin:80% 80%;animation:gevHam .4s ease-in both}@keyframes gevHam{0%{rotate:40deg;opacity:0}30%{opacity:1}70%{rotate:-25deg}100%{rotate:-25deg;opacity:0}}
+.gev-sp{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,#ffe27a 31% 60%,transparent 61%);z-index:6;pointer-events:none;animation:gevSp .9s ease-out forwards}
+@keyframes gevSp{0%{transform:translate(0,0) scale(1.5);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+.gev-em{position:absolute;line-height:1;z-index:6;pointer-events:none;translate:-50% 0;animation:gevEm .8s cubic-bezier(.2,1.8,.4,1) both}@keyframes gevEm{0%{transform:scale(0) rotate(-30deg)}100%{transform:none}}
+.gev-stamp{position:absolute;z-index:6;pointer-events:none;translate:-50% 0;animation:gevSt .5s cubic-bezier(.3,1.8,.5,1) both}#gup .gev .gev-stamp[style*="right"]{translate:0 0}@keyframes gevSt{0%{transform:scale(2.8) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+.gev-bub{position:absolute;left:50%;top:-6%;translate:-50% 0;z-index:7;background:#fff;color:#db2777;font-family:Lilita,Fredoka,sans-serif;font-size:2rem;line-height:1.2;border-radius:24px;padding:2px 18px;box-shadow:0 5px 0 #9d174d;white-space:nowrap;pointer-events:none;animation:gevBub 1.8s cubic-bezier(.2,1.8,.4,1) forwards}
+@keyframes gevBub{0%{opacity:0;transform:scale(.2) translateY(30px)}22%{opacity:1;transform:scale(1.1)}32%{transform:scale(1)}85%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.gev-shard{position:absolute;width:34px;height:30px;z-index:5;clip-path:polygon(50% 0,100% 100%,0 80%);pointer-events:none}
+.gev-cf{position:absolute;top:-20px;height:16px;border-radius:3px;z-index:1;pointer-events:none;animation:gevFall linear forwards}@keyframes gevFall{to{transform:translateY(110vh) rotate(720deg)}}
+.gev-fl{position:absolute;inset:0;background:#fff;z-index:3;pointer-events:none;animation:gfF .5s ease-out both}
+#gup:not(.win) h2,#gup:not(.win) p,#gup:not(.win) #gub{opacity:0;pointer-events:none}
+#gup.win h2{animation:gevT .6s cubic-bezier(.2,1.8,.4,1) both}@keyframes gevT{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:none}}
+#gup.win p{animation:gevFa .5s .3s both}#gup.win #gub{animation:gevFa .4s .8s both}@keyframes gevFa{from{opacity:0}to{opacity:1}}
+#gup .rays{opacity:0;transition:opacity .6s}#gup.win .rays{opacity:1}
+#gup.on:not(.win) .ring{animation:none}#gup.win .ring{animation:gring 1s ease-out}
+#gup.ad{background:radial-gradient(circle at 50% 40%,rgba(16,150,120,.95),rgba(4,30,40,.97) 70%)}
 @media (prefers-reduced-motion:reduce){[class^="g-"],#gup *,#gdlg *{animation:none!important;transition:none!important}#gup .em{transform:none}}
 /* ---- exercices : même habillage pour tous, écran calme pendant la tâche ---- */
 .card{background:#fffaf0}
@@ -1603,7 +1635,7 @@ function gPoint(t){let f=document.getElementById('gpt');const dl=document.getEle
 function gInit(){if(document.getElementById('gdlg'))return;const d=document.createElement('div');
  d.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>    <linearGradient id="gA-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f5c"/><stop offset=".3" stop-color="#5a25b8"/><stop offset=".56" stop-color="#c63fc9"/><stop offset=".78" stop-color="#ff6f7d"/><stop offset="1" stop-color="#ffc977"/></linearGradient>    <radialGradient id="gA-mg"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>    <radialGradient id="gA-moon" cx=".38" cy=".35"><stop offset="0" stop-color="#fffdf0"/><stop offset="1" stop-color="#ffd9f2"/></radialGradient>    <linearGradient id="gA-m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a96bf0"/><stop offset="1" stop-color="#f08bc0"/></linearGradient>    <linearGradient id="gA-m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2fc0"/><stop offset="1" stop-color="#8a45c9"/></linearGradient>    <linearGradient id="gA-hA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fbfa0"/><stop offset="1" stop-color="#0e6f78"/></linearGradient>    <linearGradient id="gA-hB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34e39a"/><stop offset=".25" stop-color="#17b07c"/><stop offset="1" stop-color="#0a5f5a"/></linearGradient>    <linearGradient id="gA-wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe9c2"/><stop offset="1" stop-color="#e8b98a"/></linearGradient>    <linearGradient id="gA-roof" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5c8a"/><stop offset="1" stop-color="#c0245f"/></linearGradient>    <radialGradient id="gA-lamp"><stop offset="0" stop-color="#fff3a8"/><stop offset=".4" stop-color="#ffc93c" stop-opacity=".7"/><stop offset="1" stop-color="#ffc93c" stop-opacity="0"/></radialGradient>    <linearGradient id="gA-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></linearGradient>    <linearGradient id="gA-path" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7b0"/><stop offset="1" stop-color="#f3b877"/></linearGradient>   <linearGradient id="gK-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e9bff"/><stop offset=".6" stop-color="#8fdcff"/><stop offset="1" stop-color="#fff3b0"/></linearGradient><linearGradient id="gK-h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7be06a"/><stop offset="1" stop-color="#2fb36a"/></linearGradient><linearGradient id="gK-h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8f06a"/><stop offset=".3" stop-color="#4fcf62"/><stop offset="1" stop-color="#1c9a5c"/></linearGradient><linearGradient id="gM-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b6fe0"/><stop offset=".5" stop-color="#6fc6ff"/><stop offset=".8" stop-color="#ffd9a0"/><stop offset="1" stop-color="#ffb37a"/></linearGradient><linearGradient id="gM-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b8cf0"/><stop offset="1" stop-color="#b9a0f0"/></linearGradient></defs></svg>
  <div id="gdlg"><div class="in"><div class="por" id="gpor"></div><div class="bx" id="gbx" role="button" tabindex="0"><span class="nm g-t" id="gnm"></span><button class="g-mu" id="gmu2" aria-label="Couper ou remettre les sons">🔊</button><span id="gdt"></span>${canSay?'<button class="ls" id="gls">🔊 Écouter</button>':''}<span class="nx">Toucher pour continuer ▼</span></div></div></div>
- <div id="gup"><div class="rays"></div><div class="ring"></div><div class="box"><div class="em" id="gue"></div><h2 class="g-t" id="guh"></h2><p id="gup2"></p><button class="btn go" id="gub" style="font-size:1.4rem;padding:12px 40px">Continuer</button></div></div>`;
+ <div id="gup"><div class="rays"></div><div class="ring"></div><div class="box"><div class="gev" id="gue"></div><h2 class="g-t" id="guh"></h2><p id="gup2"></p><button class="btn go" id="gub" style="font-size:1.4rem;padding:12px 40px">Continuer</button></div></div>`;
  document.body.appendChild(d);document.getElementById('gdlg').onclick=gNext;document.getElementById('gbx').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')gNext()};
  document.getElementById('gmu2').onclick=gMute;const ls=document.getElementById('gls');if(ls)ls.onclick=e=>{e.stopPropagation();gStop();say(gDL[gDi])};document.getElementById('gub').onclick=gUpNext}
 function gTalk(lines,sels){const g=gGuide();if(!g)return;gInit();gDL=lines;gDS=sels||null;gDi=0;document.getElementById('gpor').innerHTML=g.s;document.getElementById('gnm').textContent=g.n;document.getElementById('gmu2').textContent=S.mute?'🔇':'🔊';document.getElementById('gdlg').classList.add('on');gLine()}
@@ -1612,12 +1644,141 @@ function gStop(){if(!gTm)return;clearInterval(gTm);gTm=null;document.getElementB
 function gNext(){if(gTm)return gStop();if(canSay)speechSynthesis.cancel();gDi++;if(gDi<gDL.length)gLine();else{const tour=!!gDS;gPoint(null);gDS=null;document.getElementById('gdlg').classList.remove('on');if(tour)window.scrollTo({top:0,behavior:'smooth'})}}
 /* Écran de palier : un par palier gagné, puis le guide dit un mot */
 let gUQ=[],gUL=0;
-function gUpShow(){const p=gUQ[0];if(p==null)return;gInit();const s=rSkin(),th=THEMES.find(t=>t.p===p);gUL=p;
- document.getElementById('gue').innerHTML=s<=1?`<span style="display:inline-block;width:230px;height:230px;font-size:1rem">${gFriend(gPetK(),p)}</span>`:s===2?`<span style="display:inline-block;width:200px;height:240px;font-size:1rem">${gHero(S.cls||0,p)}</span>`:avatar(p);
- document.getElementById('guh').textContent=s===0?'Palier '+p+' !':s===1?TIT[p]+' !':s===2?RNK[p][1]+' !':adN(p).replace(/^./,c=>c.toUpperCase())+' !';
- document.getElementById('gup2').textContent=s===0?'Ton ami gagne '+MOBJN[p-1]+'.':s===1?'Ta créature évolue : '+FORM[p].toLowerCase()+'.':s===2?T('Vous gagnez : ','Tu gagnes : ')+GEAR[S.cls||0][p-1].toLowerCase()+'.':(S.ath===1?'Votre maison avance.':S.ath===2?'Votre voyage continue.':'Votre arbre grandit.')+(th?' Nouvelles couleurs à choisir : « '+th.n+' ».':'');
- const u=document.getElementById('gup');u.classList.remove('on');void u.offsetWidth;u.classList.add('on');celebrate();[523,659,784,1047].forEach((f,k)=>gTone(f,.3,k*.13,.16));gTone(1319,.6,.55,.14)}
-function gUpNext(){gUQ.shift();if(gUQ.length)return gUpShow();document.getElementById('gup').classList.remove('on');if(gGuide())setTimeout(()=>gTalk(gAfter(gUL)),350)}
+function gUpShow(){const p=gUQ[0];if(p==null)return;const s=rSkin();gUL=p;gEvPrev=false;gEvo({sk:s,k:s===1?gPetK():gPetK(),cls:S.cls||0,ath:S.ath||0,p,kid:K()})}
+function gUpNext(){gEvClr();if(gEvPrev){gEvPrev=false;document.getElementById('gup').classList.remove('on','win');return}gUQ.shift();if(gUQ.length)return gUpShow();document.getElementById('gup').classList.remove('on','win');if(gGuide())setTimeout(()=>gTalk(gAfter(gUL)),350)}
+/* ---- Écran de palier animé : une scène différente à chaque évolution, selon la récompense ----
+   o = {sk: 0 ami 6-8 ans · 1 créature 9-11 ans · 2 aventurier · 3 arbre/maison/voyage, k: animal ou créature, cls: classe, ath: 0 arbre 1 maison 2 voyage, p: palier gagné, kid, prev} */
+let gEvT=[],gEvPrev=false;
+const gEvAt=(ms,f)=>gEvT.push(setTimeout(f,ms));
+function gEvClr(){gEvT.forEach(clearTimeout);gEvT=[]}
+const gEvPet=x=>`<svg viewBox="-24 -22 188 184" style="width:100%;height:100%;overflow:visible">${x}</svg>`;
+const gEvDraw=(o,p)=>o.sk===0?gEvPet(gPetIn(o.k,p)):o.sk===1?gEvPet(gCreIn(o.k,p)):o.sk===2?gHero(o.cls,p):o.ath===1?gHouseBig(p):o.ath===2?gTripBig(p):gTreeBig(p);
+/* --- bruitages (synthétisés) --- */
+function gNoise(d,t,v,f,q){if(S.mute)return;try{gAC=gAC||new (window.AudioContext||window.webkitAudioContext)();const n=gAC.currentTime+(t||0),len=Math.max(1,Math.floor(gAC.sampleRate*d)),b=gAC.createBuffer(1,len,gAC.sampleRate),a=b.getChannelData(0);for(let i=0;i<len;i++)a[i]=(Math.random()*2-1)*(1-i/len);
+ const s=gAC.createBufferSource(),fi=gAC.createBiquadFilter(),g=gAC.createGain();s.buffer=b;fi.type='bandpass';fi.frequency.value=f||1500;fi.Q.value=q||1;g.gain.value=v||.2;s.connect(fi).connect(g).connect(gAC.destination);s.start(n)}catch(e){}}
+const sToc=t=>{gVoice({f:[520,300],d:.06,t,w:'triangle',lp:1400,a:.004,v:.22});gVoice({f:[190,120],d:.08,t,w:'sine',a:.004,v:.2})};
+const sThud=t=>{gVoice({f:[150,60],d:.3,t,w:'sine',a:.005,v:.32});gNoise(.08,t,.2,400,1)};
+const sCrack=t=>{gNoise(.18,t,.35,3000,.8);gVoice({f:[1400,700],d:.06,t,w:'square',a:.002,v:.05,lp:4000})};
+const sWhoosh=(t,d)=>gNoise(d||.45,t,.22,900,.6);
+const sPop=t=>gVoice({f:[300,1200],d:.22,t,w:'sine',a:.005,v:.2});
+const sSpark=t=>[1568,2093,2637,3136].forEach((f,k)=>gTone(f,.25,(t||0)+k*.06,.05));
+const sDing=t=>{gTone(1760,.7,t,.1);gTone(2637,.5,t+.02,.04)};
+const sHarp=t=>[523,659,784,1047,1319,1568,2093].forEach((f,k)=>gTone(f,.5,(t||0)+k*.06,.06));
+function sFanfare(t,big){t=t||0;if(Date.now()-gYouT<400)t+=.95;let x=t;[[392,.12],[523,.12],[659,.12],[784,.18],[659,.1],[784,.5]].forEach(([f,d])=>{gVoice({f:[f,f],d:d+.08,t:x,w:'square',lp:2600,a:.01,v:.07});gTone(f*2,d+.08,x,.04);x+=d});
+ [523,659,784,1047].forEach(f=>gTone(f,1.1,x-.5,.06));sSpark(x-.2);if(big){[1047,1319,1568,2093].forEach((f,k)=>gTone(f,.9,x+.2+k*.08,.06));sHarp(x+.5)}}
+function sChime(t){t=t||0;[784,988,1175,1568].forEach((f,k)=>{gVoice({f:[f,f],d:1.4,t:t+k*.16,w:'sine',a:.005,v:.09});gTone(f*2.01,.8,t+k*.16,.02)})}
+/* « Youhou ! » : une petite voix synthétisée (deux syllabes « you » puis « hou » qui monte), sans dépendre de la voix du téléphone */
+let gYouT=0;function gYouhou(t,sc,d2){if(S.mute)return;sc=sc||1;if(!d2){gYouT=Date.now();gYouhou(t,sc*1.26,1)}try{gAC=gAC||new (window.AudioContext||window.webkitAudioContext)();const T0=gAC.currentTime+(t||0),src=gAC.createOscillator(),vib=gAC.createOscillator(),vg=gAC.createGain(),amp=gAC.createGain(),out=gAC.createGain();
+ src.type='sawtooth';src.frequency.setValueAtTime(360*sc,T0);[[.22,420],[.3,430],[.38,470],[.72,740],[.9,700]].forEach(([x,f])=>src.frequency.linearRampToValueAtTime(f*sc,T0+x));
+ vib.frequency.value=6;vg.gain.value=9*sc;vib.connect(vg).connect(src.frequency);
+ const g=amp.gain;g.setValueAtTime(0,T0);g.linearRampToValueAtTime(.9,T0+.04);g.setValueAtTime(.9,T0+.22);g.linearRampToValueAtTime(.06,T0+.29);g.setValueAtTime(.06,T0+.34);g.linearRampToValueAtTime(1,T0+.42);g.setValueAtTime(1,T0+.74);g.linearRampToValueAtTime(0,T0+.95);
+ src.connect(amp);out.gain.value=d2?.45:1.15;out.connect(gAC.destination);const fs=1.08;
+ [[280,330,8,1],[2250,850,12,.55],[2950,2400,14,.25]].forEach(([a,b,q,v])=>{const f=gAC.createBiquadFilter(),fg=gAC.createGain();f.type='bandpass';f.Q.value=q;f.frequency.setValueAtTime(a*fs,T0);f.frequency.exponentialRampToValueAtTime(b*fs,T0+.16);fg.gain.value=v;amp.connect(f).connect(fg).connect(out)});
+ gNoise(.09,(t||0)+.28,.18,1100,1);src.start(T0);vib.start(T0);src.stop(T0+1);vib.stop(T0+1)}catch(e){}}
+const gIco=n=>/lumière/.test(n)?'🌟':/Aura/.test(n)?'💫':/Épée/.test(n)?'🗡️':/Bottes/.test(n)?'🥾':/Cape|cape/.test(n)?'🧣':/Bouclier/.test(n)?'🛡️':/Casque/.test(n)?'🪖':/Armure/.test(n)?'🛡️':/Baguette|Bâton/.test(n)?'🪄':/Potion/.test(n)?'🧪':/Grimoire/.test(n)?'📖':/Diadème/.test(n)?'👑':/pointu/.test(n)?'🎩':/plume/.test(n)?'🪶':/Robe|Tunique/.test(n)?'👘':/Carquois/.test(n)?'🎯':/Arc/.test(n)?'🏹':'✨';
+
+function gEvo(o){gInit();gEvClr();try{if(gAC&&gAC.state==='suspended')gAC.resume()}catch(e){}const u=document.getElementById('gup'),st=document.getElementById('gue'),H=document.getElementById('guh'),P=document.getElementById('gup2'),p=o.p,ad=o.sk===3;
+ u.classList.remove('on','win','ad');if(ad)u.classList.add('ad');u.querySelectorAll('.gev-cf,.gev-fl').forEach(e=>e.remove());
+ st.className='gev'+(ad?' wide':'');st.innerHTML=`<div class="ly b">${gEvDraw(o,p)}</div><div class="ly a">${gEvDraw(o,p-1)}</div>`;
+ const A=st.querySelector('.a'),B=st.querySelector('.b'),at=gEvAt,
+  re=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)},
+  fx=(html,css,c,ms)=>{const d=document.createElement('span');d.className=c||'gev-em';d.innerHTML=html;d.style.cssText=css||'';st.appendChild(d);setTimeout(()=>d.remove(),ms||1600);return d},
+  fly=(em,kf,dur,size,ease)=>{const d=document.createElement('span');d.className='gfly';d.innerHTML=em;d.style.fontSize=(size||60)+'px';st.appendChild(d);d.animate(kf.map(k=>({left:k[0]+'%',top:k[1]+'%',transform:`scale(${k[2]==null?1:k[2]}) rotate(${k[3]||0}deg)`,opacity:k[4]==null?1:k[4]})),{duration:dur,easing:ease||'ease-in-out',fill:'forwards'});setTimeout(()=>d.remove(),dur+80);return d},
+  burst=(x,y,n)=>{for(let i=0;i<(n||16);i++){const a=i/(n||16)*6.283,r=70+Math.random()*70;fx('',`left:${x}%;top:${y}%;--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px`,'gev-sp',1000)}},
+  rain=(em,n,dn)=>{for(let i=0;i<n;i++)fx(em,`left:${8+84*Math.random()}%;top:${dn?-5:55+30*Math.random()}%;animation-delay:${i*110}ms;font-size:${22+14*Math.random()}px`,dn?'g-fx g-fx-dn':'g-fx g-fx-up',2200)},
+  flash=()=>{const f=document.createElement('div');f.className='gev-fl';u.appendChild(f);setTimeout(()=>f.remove(),600)},
+  swap=c=>{A.style.opacity=0;B.style.opacity=1;re(B,c||'gev-in')},
+  bub=t=>fx(t,'','gev-bub',1900),
+  cf=n=>{const C=['#f43f5e','#facc15','#22d3ee','#a78bfa','#4ade80','#fb923c','#f0abfc'];for(let i=0;i<n;i++){const c=document.createElement('i');c.className='gev-cf';c.style.cssText=`left:${Math.random()*100}%;background:${C[i%7]};animation-duration:${1.8+Math.random()*1.8}s;animation-delay:${Math.random()*.5}s;width:${6+Math.random()*8}px`;u.appendChild(c);setTimeout(()=>c.remove(),4400)}},
+  win=(h,s,big)=>{H.textContent=h;P.textContent=s;u.classList.add('win');cf(big?120:70);if(big)at(900,()=>cf(80))},
+  cheer=(t,sc)=>{at(t-20,()=>{bub(o.kid?'Youhou !':'Bravo !')})},
+  th=ad?THEMES.find(x=>x.p===p):null;
+ requestAnimationFrame(()=>u.classList.add('on'));
+
+ if(o.sk===0){/* 6-8 ans : un cadeau arrive, s'ouvre, et l'objet va sur l'ami */
+  const k=p-1,ob=MOBJ[k];st.classList.add('side');
+  const gift=fx(`<svg viewBox="0 0 100 100" style="width:100%;height:100%;overflow:visible"><rect x="12" y="44" width="76" height="52" rx="6" fill="#8b5cf6" stroke="#3a2470" stroke-width="3"/><rect x="43" y="44" width="14" height="52" fill="#facc15"/><g class="gev-lid"><rect x="6" y="30" width="88" height="18" rx="5" fill="#a78bfa" stroke="#3a2470" stroke-width="3"/><rect x="43" y="30" width="14" height="18" fill="#facc15"/><path d="M50 30 q-24 -24 -28 -4 q12 6 28 4 q16 2 28 -4 q-4 -20 -28 4" fill="#fde047" stroke="#3a2470" stroke-width="2.5"/></g></svg>`,'right:-4%;bottom:2%;width:42%;height:42%','gev-gift',4400);
+  [700,1300,1900].forEach((t,i)=>at(t,()=>{re(gift,'gev-shk');sThud(0);if(i===2)gVoice({f:[600,900],d:.3,w:'sine',a:.01,v:.1})}));
+  /* chaque objet a son trajet et son petit effet : [arrivée x, y, taille, effet] */
+  const D=[[38,46,.9,'swirl'],[38,10,.9,'spin'],[52,52,.9,'bounce'],[38,30,.8,'glint'],[46,6,.8,'hearts'],[38,92,.8,'stomp'],[38,58,.8,'ding'],[70,0,1,'float'],[40,42,1,'fly'],[38,4,1,'crown']][k];
+  at(2500,()=>{gift.querySelector('.gev-lid').classList.add('off');sPop(0);burst(80,62,14);
+   const e=D[3],g=[78,64,.3,0];
+   if(e==='crown'){fly(ob,[g,[50,-30,1.4,0],[D[0],D[1],D[2],0]],1600,64,'cubic-bezier(.3,0,.3,1)');rain('✨',6,true);sHarp(.6)}
+   else if(e==='float'){fly(ob,[g,[60,-20,1.2,-8],[75,10,1,8],[D[0],D[1],D[2],0]],1700,64);gVoice({f:[500,800,600],d:1,w:'sine',a:.05,v:.06})}
+   else if(e==='fly'){fly(ob,[g,[60,0,1.2,-20],[25,20,1,20],[D[0],D[1],D[2],0]],1500,60);rain('🦋',4);[0,.1,.2,.3,.4,.5,.6,.7].forEach(t=>gNoise(.04,t,.12,2500,2))}
+   else fly(ob,[g,[56,-12,1.3,e==='spin'||e==='swirl'?-360:-20],[D[0],D[1],D[2],e==='spin'||e==='swirl'?-720:0]],1200,60);
+   sWhoosh(.05,e==='swirl'?.9:.45)});
+  at(3700,()=>{gift.style.transition='opacity .4s';gift.style.opacity=0;st.classList.remove('side');swap('gev-in');burst(40,40,20);
+   const e=D[3];
+   if(e==='glint'){fx('✨','left:30%;top:28%;font-size:40px');gTone(1568,.4,0,.07);gTone(2093,.5,.1,.07)}
+   else if(e==='hearts')rain('💕',6);else if(e==='stomp'){[0,.25].forEach(t=>sThud(t));rain('💨',4)}
+   else if(e==='ding'){sDing(0);sDing(.35);fx('🌟','left:50%;top:58%;font-size:44px')}else if(e==='bounce')[0,.2].forEach(t=>sThud(t));
+   gCry(o.k)});
+  at(4200,()=>{re(B,'gev-hop');sFanfare(0,p===10)});cheer(4200);
+  at(4400,()=>win('Palier '+p+' !','Ton ami gagne '+MOBJN[k]+'.',p===10));
+  return}
+
+ if(o.sk===1){const EL=['🔥','💧','🍃','⚡','💎','⭐'][o.k]||'✨',nm=MON[o.k][0];
+  if(p===1){/* l'œuf bouge et se fissure */
+   [400,1300].forEach(t=>at(t,()=>{re(A,'gev-shk');sToc(0);sToc(.18);fx('Toc toc !','left:78%;top:12%','g-fx g-fx-b',1200)}));
+   at(2200,()=>{re(A,'gev-shk2');sCrack(0);sCrack(.3)});
+   at(2900,()=>{swap('gev-shk');sCrack(0);burst(50,45,12)});cheer(3300);at(3300,()=>sFanfare(0));
+   at(3500,()=>win('L\'œuf se fissure !','Quelque chose bouge à l\'intérieur…'));return}
+  if(p===2){/* l'œuf éclate et la créature sort */
+   [300,1000].forEach(t=>at(t,()=>{re(A,'gev-shk');sToc(0);sCrack(.15)}));
+   at(1700,()=>{re(A,'gev-shk2');sCrack(0);sCrack(.2);sCrack(.4)});
+   at(2500,()=>{flash();sPop(0);A.style.opacity=0;
+    for(let i=0;i<8;i++){const a=i/8*6.283,s=document.createElement('span');s.className='gev-shard';s.style.cssText=`left:46%;top:50%;background:${MON[o.k][2]}`;st.appendChild(s);s.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*160}px,${Math.sin(a)*160-40}px) rotate(${360*Math.random()}deg)`,opacity:0}],{duration:900,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'});setTimeout(()=>s.remove(),950)}
+    swap('gev-in');burst(50,50,22)});
+   at(3000,()=>{re(B,'gev-hop');gCry2(o.k);rain(EL,6)});cheer(3400);at(3400,()=>sFanfare(0));
+   at(3600,()=>win('Ta créature est née !','C\'est '+nm+' ! Prends-en bien soin.'));return}
+  /* à partir du palier 3 : évolution, la créature devient lumière et change de forme */
+  at(300,()=>A.classList.add('glow'));at(900,()=>{A.classList.add('wh');B.classList.add('wh');gVoice({f:[200,400],d:.8,w:'sine',a:.1,v:.1})});
+  const I=[340,300,260,220,190,160,130,110,95,80,70,60];let t=1300;
+  I.forEach((d,i)=>{at(t,()=>{const n=i%2===0;A.style.opacity=n?0:1;B.style.opacity=n?1:0;gTone(330*Math.pow(1.06,i),.12,0,.07)});t+=d});
+  at(t+100,()=>{flash();A.style.opacity=0;B.style.opacity=1;B.classList.remove('wh');re(B,'gev-in');burst(50,50,24);rain(EL,8);sPop(0);
+   if(p===6||p===7){re(B,'gev-flap');sWhoosh(.1,.3);sWhoosh(.45,.3)}
+   if(p===8){B.classList.add('gev-halo');sHarp(.1)}
+   if(p===10){rain('🌈',4);rain('✨',8,true)}});
+  if(p===9)at(t+500,()=>{fly('👑',[[50,-40,1.4,-20],[50,6,1,0]],1100,54,'cubic-bezier(.3,0,.3,1)');sHarp(0)});
+  at(t+(p===9?1500:700),()=>{gCry2(o.k);re(B,'gev-hop')});cheer(t+(p===9?1600:800));at(t+(p===9?1600:800),()=>sFanfare(0,p===10));
+  at(t+(p===9?1800:1000),()=>win(TIT[p]+' !','Ta créature évolue : '+FORM[p].toLowerCase()+'.',p===10));return}
+
+ if(o.sk===2){/* aventurier : l'objet arrive, le héros brille, il fait son geste de classe, puis le nouveau rang est tamponné */
+  const ge=GEAR[o.cls][p-1],c=o.cls;
+  at(300,()=>{fly(gIco(ge),[[110,-15,.5,0],[60,20,1.6,-540],[50,48,.4,-720,0]],1300,64,'ease-out');sWhoosh(0,.6)});
+  at(1500,()=>{A.classList.add('wh');sSpark(0);gVoice({f:[1200,2400],d:.5,w:'sine',a:.02,v:.07})});
+  at(2000,()=>{flash();swap('gev-in');burst(50,45,20);
+   if(c===0){fx('','left:60%;top:8%;width:60%;height:60%','g-fx g-fx-sl',750);gTone(900,.06,0,.12);gTone(420,.14,.05,.12);gTone(160,.12,.22,.1)}
+   else if(c===1){fx('','left:50%;top:55%;width:90%;height:90%','g-fx g-fx-ring',1000);rain('✚',6);[523,659,784,1047].forEach((f,i)=>gTone(f,.22,i*.11,.1))}
+   else if(c===2){[0,1,2].forEach(i=>fx('➵',`left:62%;top:${28+12*i}%;animation-delay:${i*160}ms;--d:160px`,'g-fx g-fx-ar',1300));[0,1,2].forEach(i=>{gTone(240,.05,i*.16,.12);gTone(1500,.05,i*.16+.03,.06)})}
+   else{fx('','left:70%;top:20%;--d:120px','g-fx g-fx-orb',1100);rain('✨',6,true);[0,1,2,3,4,5,6].forEach(i=>gTone(320+i*110,.09,i*.07,.08));gTone(1300,.3,.62,.1)}});
+  at(2800,()=>{fx(`<span style="font-size:${p>=7?84:70}px;line-height:1;display:block;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))">${RNK[p][0]}</span>`,'right:-8%;top:6%','gev-stamp',4000);sThud(0);flash();if(p>=7)rain('⭐',6,true)});
+  cheer(3200,o.kid?1:.9);at(3200,()=>sFanfare(0,p>=9));
+  at(3400,()=>win(RNK[p][1]+' !',(o.kid?'Tu gagnes : ':'Vous gagnez : ')+ge.toLowerCase()+'.',p>=9));return}
+
+ /* adultes : arbre, maison, voyage */
+ const L=[TREE,HOUSE,TRIP][o.ath||0],nm=L[p][1],em=L[p][0],note=th?' Nouvelles couleurs à choisir : « '+th.n+' ».':'';
+ if(o.ath===1){[400,800,1200].forEach((t,i)=>at(t,()=>{fx('🔨','right:6%;top:18%;font-size:54px','gev-ham',500);sToc(0);rain('☁️',1)}));
+  at(1700,()=>{swap('gev-grow');rain('☁️',5);sSpark(0)})}
+ else if(o.ath===2){at(300,()=>{fly('✈️',[[-10,70,.6,-20],[50,10,1.3,0],[112,30,.7,20]],1700,56,'linear');gVoice({f:[110,160,120],d:1.6,w:'sawtooth',lp:500,a:.3,v:.06});sWhoosh(.6,.8)});
+  at(1900,()=>{swap('gev-in');fx(`<span style="display:grid;place-items:center;width:110px;height:110px;border-radius:50%;border:5px dashed #db2777;background:rgba(255,255,255,.92);color:#9d174d;font-size:15px;font-weight:700;line-height:1.1;text-align:center;rotate:-12deg"><span style="font-size:42px">${em}</span>${nm}</span>`,'left:72%;top:22%','gev-stamp',4000);sThud(.05)})}
+ else{at(300,()=>{A.classList.add('glow');rain('🍃',5);sWhoosh(0,.8)});
+  at(1300,()=>{swap('gev-grow');rain('🌸',8,true);sSpark(.1)})}
+ at(2300,()=>{fx(em,'left:50%;top:-8%;font-size:58px','gev-em',4000);sChime(0)});cheer(2600);
+ at(2700,()=>win(nm+' !',(o.ath===1?'Votre maison avance.':o.ath===2?'Votre voyage continue.':'Votre arbre grandit.')+note,p===10));
+ if(p===10)at(2900,()=>sFanfare(0,true))}
+
+/* aperçu : rejouer l'animation d'un palier, sans rien changer aux points */
+function gEvPlay(sk,k,cls,ath,p){gEvPrev=true;gEvo({sk,k,cls,ath,p,kid:sk!==3})}
+let gEvSel={k0:0,k1:0,c:0,a:0};
+function gEvPanel(){const sel=(key,v,l)=>`<button class="btn" style="margin:2px;min-width:0;padding:6px 10px;font-size:1rem;${gEvSel[key]===v?'outline:4px solid #fde047;':'opacity:.8;'}background:#7c3aed" onclick="gEvSel.${key}=${v};document.getElementById('gevp').innerHTML=gEvPanel()">${l}</button>`,
+ row=f=>`<div style="display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 14px">${range(10).map(i=>`<button class="btn go" style="margin:0;min-width:0;padding:6px 12px;font-size:1rem" onclick="${f(i+1)}">▶ ${i+1}</button>`).join('')}</div>`,
+ h=t=>`<h3 style="margin:.4em 0 .2em">${t}</h3>`;
+ return h('6-8 ans : l\'ami')+MASC.map((m,i)=>sel('k0',i,m)).join('')+row(p=>`gEvPlay(0,${gEvSel.k0},0,0,${p})`)
+ +h('9-11 ans : la créature')+MON.map((m,i)=>sel('k1',i,m[0])).join('')+row(p=>`gEvPlay(1,${gEvSel.k1},0,0,${p})`)
+ +h('Ados (et adultes geeks) : l\'aventurier')+CLS.map((c,i)=>sel('c',i,c[0])).join('')+row(p=>`gEvPlay(2,0,${gEvSel.c},0,${p})`)
+ +h('Adultes')+['🌳 Arbre','🏠 Maison','✈️ Voyage'].map((l,i)=>sel('a',i,l)).join('')+row(p=>`gEvPlay(3,0,0,${gEvSel.a},${p})`)}
 /* ---- Le héros des ados : une classe choisie au début (S.cls), un équipement de plus à chaque rang ---- */
 const CLS=[['Guerrier','Force et courage','#e11d48','#7f1d1d','#1d4ed8'],['Soigneur','Protège et soigne','#34d399','#047857','#f8fafc'],['Archer','Précis et patient','#84cc16','#3f6212','#92400e'],['Mage','Savant et malin','#8b5cf6','#4c1d95','#1e1b4b']];
 const GEAR=[['Épée en bois','Bottes','Épée en fer','Cape','Bouclier','Casque','Armure','Épée de lumière','Grande cape','Aura du héros'],
@@ -1856,6 +2017,7 @@ function gGallery(){clearAll();queue=null;const R=range(11),bx=(svg,l1,l2)=>`<di
  wide=h=>`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 18px">${h}</div>`,wb=(svg,l)=>`<div style="background:#fffaf0;border-radius:16px;padding:6px;text-align:center;box-shadow:0 4px 0 rgba(30,27,75,.18)">${svg}<b class="g-t" style="font-size:.95rem">${l}</b></div>`,
  ttl=t=>`<div class="g-ttl g-t" style="font-size:1.3rem">${t}</div>`,PA=PALA,P6=PAL6;
  app.innerHTML=head('👀 Toutes les évolutions','linear-gradient(120deg,#7c3aed,#db2777)')+`<p class="g-sub">Aperçu pour le professionnel. Les points indiqués sont ceux qu'il faut pour atteindre l'étape.</p>
+ <div class="card"><h2 style="margin-top:0">🎬 Les animations de chaque palier</h2><p style="margin:0">Touchez un numéro pour voir ce qui s'affiche quand on gagne ce palier (rien n'est compté).</p><div id="gevp">${gEvPanel()}</div></div>
  ${ttl('Ados : les insignes de rang')}${grid(R.map(i=>bx(`<span style="font-size:4.6rem;line-height:118px">${RNK[i][0]}</span>`,RNK[i][1],i?PA[i-1]+' points':'départ')).join(''))}
  ${CLS.map((c,k)=>ttl('Ados : '+c[0].toLowerCase())+grid(R.map(i=>bx(gHero(k,i),RNK[i][1],i?GEAR[k][i-1]:'sans équipement')).join(''))).join('')}
  ${ttl('6-8 ans : l\'ami porte ce qu\'il gagne')}${grid(R.map(i=>bx(pet(gPetIn(0,i)),i?'Palier '+i:'Départ',i?MOBJN[i-1]+' ('+P6[i-1]+' ⭐)':'')).join(''))}
@@ -2223,6 +2385,7 @@ const gWords=(all,found)=>`<div class="g-wd">${all.map(w=>found.includes(w)?`<sp
 /* Mises à jour. À chaque mise en ligne qui change quelque chose pour les personnes, on ajoute une ligne EN HAUT de NQNEWS
    (numéro suivant, date, phrases courtes). Le guide l'annonce alors à chaque personne, une seule fois, à sa prochaine ouverture. */
 const NQNEWS=[
+ [2,'27 novembre 2026',['Chaque palier atteint est maintenant fêté par une animation et une petite musique.']],
  [1,'27 novembre 2026',['NeuroQuête est en ligne. Les prochaines nouveautés seront annoncées ici.']]
 ];
 const NQV=NQNEWS[0][0];
@@ -2329,7 +2492,7 @@ function pro(){gGallery()}
 window.addEventListener('load',()=>{if(location.hash==='#apercu')setTimeout(()=>{try{gGallery()}catch(e){}},400)});
 chooseProfile(); // la page « Qui s'entraîne ? » s'affiche à chaque ouverture
 </script>
-<script>window.NQB='nq-1cb623daa2';
+<script>window.NQB='nq-74a4ed7d5b';
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 /* Si une nouvelle version est mise en ligne pendant que NeuroQuête est ouvert, un bandeau le dit. */
 function nqChk(){if(location.protocol!=='https:'||document.getElementById('nq-up')||Date.now()<(window.nqLater||0))return;
