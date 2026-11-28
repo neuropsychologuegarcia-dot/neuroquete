@@ -1198,10 +1198,10 @@ const gA3=()=>K()?(ageG()<=1?0:1):2;               // aides et adaptations : enf
 const TIMED=['wm1','wm2','wm4','wm5','flex1','inh1','inh2','inh3','inh4']; // exercices où le temps compte
 // k : clé · m : fonction · t : la gêne (4 publics) · ex : exercices liés · ai : aide (3 publics) · ad : rendre plus facile (3 publics)
 const GEN=[
-{k:'g1',m:'wm',ic:'👂',t:[`Mon enfant oublie ce qu'on vient de lui demander.`,`J'oublie ce qu'on vient de me demander.`,`J'oublie une consigne dès qu'elle est longue.`,`J'oublie ce qu'on vient de me dire.`],ex:['wm3','epi6'],
+{k:'g1',m:'wm',ic:'👂',t:[`Mon enfant oublie une consigne avant d'avoir fini de la faire.`,`J'oublie la consigne pendant que je la fais.`,`J'oublie une consigne longue avant d'avoir fini.`,`J'oublie ce qu'on vient de me dire, le temps de le faire ou de le noter.`],ex:['wm3','epi6'],
  ai:[`Je demande qu'on me l'écrive ou qu'on me la dessine.`,`Je note la consigne tout de suite, sur papier ou sur le téléphone.`,`Je note tout de suite, sur un carnet ou sur le téléphone.`],
  ad:[`Je demande une seule consigne à la fois. Je la redis.`,`Je demande une consigne à la fois. Je la redis.`,`Je demande une chose à la fois. Je la redis.`]},
-{k:'g2',m:'wm',ic:'🧵',t:[`Mon enfant perd le fil au milieu de ce qu'il fait.`,`Je ne sais plus ce que j'étais en train de faire.`,`Je perds le fil au milieu d'un devoir ou d'une discussion.`,`Je perds le fil de ce que je fais ou de ce que je dis.`],ex:['wm2','wm4'],
+{k:'g2',m:'wm',ic:'🧵',t:[`Si on l'interrompt, mon enfant ne sait plus ce qu'il était en train de faire.`,`Si on me dérange, je ne sais plus ce que j'étais en train de faire.`,`Si on me coupe pendant un devoir ou une discussion, je ne sais plus où j'en étais.`,`Si on m'interrompt, je ne sais plus où j'en étais.`],ex:['wm2','wm4'],
  ai:[`Les étapes en dessins, posées devant moi.`,`Mes étapes écrites sur un papier. Je les coche.`,`J'écris où j'en suis avant de m'arrêter.`],
  ad:[`Je finis une chose avant d'en commencer une autre.`,`Je finis une chose avant d'en commencer une autre.`,`Je finis une chose avant d'en commencer une autre.`]},
 {k:'g3',m:'wm',ic:'🧮',t:[`Mon enfant se perd quand il calcule de tête.`,`Je me perds quand je calcule dans ma tête.`,`Je me perds dans un calcul de tête.`,`Je me perds dans les comptes : la monnaie, le total des courses.`],ex:['wm1','wm5'],
@@ -1228,19 +1228,19 @@ const GEN=[
 {k:'g10',m:'org',ic:'🚀',t:[`Mon enfant a du mal à se mettre au travail tout seul.`,`J'ai du mal à commencer mes devoirs.`,`Je repousse le moment de m'y mettre.`,`Je repousse ce que j'ai à faire.`],ex:['org2','org1'],
  ai:[`Une heure fixe pour les devoirs, avec un minuteur.`,`Une alarme à heure fixe pour m'y mettre.`,`Une heure fixe dans l'agenda, avec une alarme.`],
  ad:[`Je commence par 5 minutes seulement.`,`Je commence par le plus court, pendant 5 minutes.`,`Je fais seulement la première étape, pendant 5 minutes.`]},
-{k:'g11',m:'org',ic:'🎒',t:[`Mon enfant oublie ses affaires.`,`J'oublie des affaires pour l'école.`,`J'oublie des affaires ou des devoirs.`,`J'oublie des choses en partant de chez moi.`],ex:['org5','epi3'],
- ai:[`Une liste avec des dessins, près de la porte.`,`Une liste « sac » à cocher la veille.`,`Une liste près de la porte : clés, lunettes, téléphone, papiers.`],
+{k:'g11',m:'org',ic:'🎒',t:[`Mon enfant part à l'école sans une partie de ses affaires.`,`J'arrive à l'école sans une affaire dont j'ai besoin.`,`J'arrive en cours sans une affaire dont j'ai besoin.`,`Je pars de chez moi sans quelque chose dont j'ai besoin.`],ex:['org5','epi3'],
+ ai:[`Une liste avec des dessins, près de la porte.`,`Une liste « sac » à cocher la veille.`,`Une liste près de la porte : ce que j'emporte aujourd'hui.`],
  ad:[`Je prépare mon sac la veille, pas le matin.`,`Je prépare mon sac la veille, pas le matin.`,`Je prépare mes affaires la veille.`]},
-{k:'g12',m:'org',ic:'🧩',t:[`Mon enfant ne sait pas par où commencer quand la tâche est longue.`,`Quand il y a beaucoup à faire, je ne sais pas par où commencer.`,`Je m'y perds quand j'ai plusieurs devoirs ou un gros travail.`,`Je m'y perds quand une tâche a plusieurs étapes.`],ex:['org2','org3'],
+{k:'g12',m:'org',ic:'🧩',t:[`Devant une tâche longue, mon enfant ne sait pas par où commencer.`,`Quand il y a beaucoup à faire, je ne sais pas par où commencer.`,`Devant un gros travail, je ne sais pas par où commencer.`,`Devant une tâche longue (papiers, ménage, repas), je ne sais pas par où commencer.`],ex:['org2','org3'],
  ai:[`Les étapes en images. Je les coche.`,`Les étapes écrites. Je les coche une par une.`,`Les étapes écrites. Je les coche une par une.`],
  ad:[`Je coupe en petits morceaux. Un seul à la fois.`,`Je coupe en petits morceaux. Un seul à la fois.`,`Je coupe en petits morceaux. Un seul par jour si besoin.`]},
 {k:'g13',m:'epi',ic:'📅',t:[`Mon enfant oublie ce qu'il doit faire plus tard (donner un mot, rapporter un livre).`,`J'oublie des choses à faire plus tard, comme donner un mot.`,`J'oublie des choses à faire : rendre un devoir, rappeler quelqu'un.`,`J'oublie des rendez-vous ou des choses à faire.`],ex:['epi5','org1'],
  ai:[`Le mot posé sur le cartable, ou un dessin sur la porte.`,`Une alarme sur le téléphone, avec le nom de la chose à faire.`,`Un seul agenda, regardé matin, midi et soir. Une alarme pour l'important.`],
  ad:[`Je le fais tout de suite quand c'est possible.`,`Je le fais tout de suite quand c'est possible.`,`Je le fais tout de suite quand c'est possible.`]},
-{k:'g14',m:'epi',ic:'🔑',t:[`Mon enfant ne retrouve plus ses affaires.`,`Je ne retrouve plus mes affaires.`,`Je cherche souvent mon téléphone, mes clés ou ma carte.`,`Je cherche souvent mes clés, mes lunettes ou mon téléphone.`],ex:['epi3','org5'],
+{k:'g14',m:'epi',ic:'🔑',t:[`Mon enfant ne sait plus où il a posé ses affaires.`,`Je ne sais plus où j'ai posé mes affaires.`,`Je ne sais plus où j'ai posé mon téléphone, mes clés ou ma carte.`,`Je ne sais plus où j'ai posé mes clés, mes lunettes ou mon téléphone.`],ex:['epi3','org5'],
  ai:[`Une place pour chaque chose, avec une étiquette.`,`Une place fixe pour les clés, la carte et les écouteurs.`,`Un vide-poche près de la porte : toujours le même endroit.`],
  ad:[`Je range tout de suite, sans poser « en attendant ».`,`Je range tout de suite, sans poser « en attendant ».`,`Je range tout de suite, sans poser « en attendant ».`]},
-{k:'g15',m:'epi',ic:'💬',t:[`Mon enfant oublie ses leçons ou ce qu'on lui a raconté.`,`J'oublie mes leçons ou ce qu'on m'a raconté.`,`J'oublie mes cours ou ce qu'on m'a dit la veille.`,`J'oublie ce qu'on m'a dit ou ce que j'ai lu.`],ex:['epi4','epi1'],
+{k:'g15',m:'epi',ic:'💬',t:[`Quelques jours après, mon enfant ne se souvient plus de ses leçons ou de ce qu'on lui a raconté.`,`Quelques jours après, je ne me souviens plus de mes leçons.`,`Le lendemain ou le jour du contrôle, j'ai oublié mes cours.`,`Quelques jours après, j'ai oublié une conversation, un film ou ce que j'ai lu.`],ex:['epi4','epi1'],
  ai:[`Un cahier où je dessine ou j'écris ce qui est important.`,`Une fiche courte après chaque cours.`,`Un carnet : je note le jour même ce qui est important.`],
  ad:[`J'apprends un petit bout à la fois, plusieurs fois.`,`J'apprends en plusieurs fois courtes, pas en une seule.`,`Je demande qu'on me le répète ou qu'on me l'écrive.`]}
 ];
