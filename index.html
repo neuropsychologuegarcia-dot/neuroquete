@@ -1304,7 +1304,7 @@ function genForm(){clearAll();queue=null;const a=gA4(),sel=new Set(S.gen||[]),pa
    ${G.map(g=>`<div class="card strat" style="--c:${MODS[g.m].c};font-size:1.15rem;font-weight:700">${g.ic} ${g.t[a]}</div>`).join('')}
    <div class="row"><button class="btn lite xl" id="bk">◀ Retour</button>${G.length?`<button class="btn go" id="v">✅ Valider</button>`:''}</div>`;
    document.getElementById('bk').onclick=()=>{st=M.length-1;draw()};
-   const v=document.getElementById('v');if(v)v.onclick=()=>{S.gen=[...sel];GL=[];if(!S.genT){S.genT=Date.now();gain(2,'gênes choisies')}S.genPt=Date.now();save();plan()};return}
+   const v=document.getElementById('v');if(v)v.onclick=()=>{S.gen=[...sel];GL=[];if(!S.genT){S.genT=Date.now();gain(2,'gênes choisies')}S.genPt=Date.now();save();home()};return}
   const [k,m]=M[st],full=sel.size>=3;
   app.innerHTML=head(ttl,'#be123c',true)+`<p class="center" style="margin:0"><span class="pill" style="font-size:1rem">Page ${st+1} / ${M.length}</span> <span class="pill" style="font-size:1rem;background:#fecdd3;color:#9f1239">Déjà choisi : ${sel.size} / 3</span></p>
   <div class="card" style="background:${m.c};color:#fff;text-align:center"><div style="font-size:3rem;line-height:1.1">${m.ic}</div><h2 style="margin:.1em 0">${m.n}</h2><p style="margin:0;font-size:1.1rem">${m.sub()}</p></div>
