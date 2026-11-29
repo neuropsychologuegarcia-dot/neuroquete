@@ -750,7 +750,7 @@ att2:{mod:'att',ic:'🔎',n:()=>T('Cherche et trouve','Cherche et trouve'),
    st.querySelectorAll('.att-c').forEach(b=>{const k=+b.dataset.k;if(cells[k]===tg&&!found.has(k))b.classList.add('left')});
    later(()=>done(miss===0&&err<=1,`${found.size} ${found.size>1?nm:nm.replace(/s$/,'')} ${found.size>1?T('trouvées','trouvées','trouvés'):T('trouvée','trouvée','trouvé')} sur ${nT} · ${err} erreur(s) (objectif : 1 au maximum) · ${sec} s.${miss?`<br><small>${T('Celles qui manquaient sont en jaune.','Celles qui manquaient sont en jaune.','Ceux qui manquaient sont en jaune.')}</small>`:''}`),miss?1800:500)}}},
 att3:{mod:'att',ic:'🔀',n:()=>T('Deux choses à la fois','Deux choses à la fois'),
- run(st,L,done){const N=Math.min(24+2*L,40),dur=tf()*Math.max(1000,1700-70*L),ado=K()&&ageG()>=2,tg=ado?'🏆':K()?'🐵':'🚑',cn=ado?'🏀':K()?'🐸':'🚌',
+ run(st,L,done){const N=Math.min(24+2*L,40),dur=tf()*Math.max(1300,2300-120*(L-1)),ado=K()&&ageG()>=2,tg=ado?'🏆':K()?'🐵':'🚑',cn=ado?'🏀':K()?'🐸':'🚌',
   base=ado?['⚽','🎾','🏐','🏈','⚾']:K()?['🐶','🐱','🐰','🐻','🦊']:['🚗','🚲','🛵','🚕','🚚'],
   nT=Math.max(3,Math.round(N*.15)),TS=new Set();for(const k of shuffle(Array.from({length:N-2},(_,x)=>x+2))){if(TS.size>=nT)break;if(!TS.has(k-1)&&!TS.has(k+1))TS.add(k)}
   const rest=shuffle(Array.from({length:N},(_,x)=>x).filter(x=>!TS.has(x))),cN=rnd(Math.round(N*.18),Math.round(N*.28)),CS=new Set(rest.slice(0,cN)),
@@ -764,7 +764,7 @@ att3:{mod:'att',ic:'🔀',n:()=>T('Deux choses à la fois','Deux choses à la fo
    st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const a=+b.dataset.v,okC=L<3?Math.abs(a-cN)<=1:a===cN,okT=hits/nT>=.8&&fa<=1;
     done(okT&&okC,`${hits} ${tgw} ${T('touchées','touchés','touchées')} sur ${nT} · ${fa} clic(s) à tort (objectif : 1 au maximum).<br>${cnw[0].toUpperCase()+cnw.slice(1)} : ${T('vous avez dit','tu as dit')} ${a}, il y en avait ${cN}${L<3?' (à 1 près, c\'est bon)':''}.`)})};
   const next=()=>{if(i>=N){cur=null;return later(ask,400)}const isT=TS.has(i),isC=CS.has(i);i++;cur={t:isT};resp=false;box.classList.remove('got');box.textContent=isT?tg:isC?cn:pick(base);pg.textContent=i+' / '+N;
-   later(()=>{box.textContent='';cur=null;later(next,320)},dur)};
+   later(()=>{box.textContent='';later(()=>{cur=null;later(next,rnd(0,1000))},400)},dur)};
   later(next,900)}},
 vit1:{mod:'vit',ic:'🔐',n:()=>T('Le code secret','Le décodeur'),
  run(st,L,done){const N=20,k=Math.min(4+Math.floor(L/2),8),ado=K()&&ageG()>=2,SY=ado?['♠️','♥️','♦️','♣️','🔺','🔷','⭐','🌙']:K()?['🐶','🐱','🐰','🐻','🦊','🐸','🐵','🐼']:['☀️','🌙','⭐','☁️','⚡','❄️','🔥','💧'],sy=shuffle(SY).slice(0,k);
@@ -806,13 +806,13 @@ wm2:{mod:'wm',ic:'🕐',n:()=>T('La journée dans l\'ordre','Ma journée dans l\
     orderPick(st,T('Remettez dans l\'ordre, du plus tôt au plus tard','Remets dans l\'ordre, du plus tôt au plus tard'),mix.map(x=>`${x.a[0]} ${x.a[1]}`),ord=>done(ord.length===n&&ord.every((i,k)=>mix[i]===good[k]),'Le bon ordre : '+sol))}};
   show()}},
 flex1:{mod:'flex',ic:'🔀',n:()=>T('La règle qui change','La règle qui change'),
- run(st,L,done){const N=16+2*L,lim=tf()*Math.max(1500,4500-350*L),pS=.2+.05*L;let rule=rnd(0,1),i=0,good=0;
+ run(st,L,done){const N=16+2*L,lim=tf()*Math.max(2200,5000-350*(L-1)),pS=.2+.05*L;let rule=rnd(0,1),i=0,good=0;
   const R=K()?[{q:'OÙ VIT-IL ?',col:'#0284c7',o:['🌊 Dans l\'eau','🌳 Sur terre'],f:x=>x.a[2]?0:1},{q:'QUELLE TAILLE ?',col:'#c026d3',o:['🐱 Plus petit qu\'un chat','🐘 Plus gros qu\'un chat'],f:x=>x.a[3]?1:0}]
    :[{q:'ÇA SE MANGE ?',col:'#0284c7',o:['🍽️ Oui','🧴 Non'],f:x=>x.a[4]?0:1},{q:'PRIX ?',col:'#c026d3',o:['Moins de 5 €','5 € ou plus'],f:x=>x.c<500?0:1}];
   const next=()=>{if(i>=N)return done(good/N>=.85,`${good} bonnes réponses sur ${N} (objectif : 85 %).`);if(i&&Math.random()<pS)rule=1-rule;i++;
    const x=K()?{a:pick(ANIM)}:{a:pick(SHOP),c:rnd(1,9)*100+pick([0,50])};let t,did=false;
    st.innerHTML=`<div class="rule" style="background:${R[rule].col}">${R[rule].q}</div><div class="card stim"><div><span style="font-size:3.5rem">${x.a[0]}</span><br>${x.a[1]}${K()?'':' — '+eur(x.c)}</div></div><div class="row">${R[rule].o.map((o,k)=>`<button class="btn xl" data-k="${k}">${o}</button>`).join('')}</div><div class="bar"><i style="animation-duration:${lim}ms"></i></div><p class="hint">${i} / ${N}</p>`;
-   const ans=k=>{if(did)return;did=true;clearTimeout(t);const ok=k===R[rule].f(x);if(ok)good++;flashFb(ok);later(next,ok?260:650)};
+   const ans=k=>{if(did)return;did=true;clearTimeout(t);const ok=k===R[rule].f(x);if(ok)good++;flashFb(ok);later(next,(ok?260:650)+rnd(0,700))};
    st.querySelectorAll('button').forEach(b=>b.onclick=()=>ans(+b.dataset.k));t=later(()=>ans(-1),lim)};
   next()}},
 flex2:{mod:'flex',ic:'🧭',n:()=>'Plan B',
@@ -822,23 +822,23 @@ flex2:{mod:'flex',ic:'🧭',n:()=>'Plan B',
   st.querySelector('#v').onclick=()=>{const v=[...st.querySelectorAll('.pb')].map(i=>i.value.trim()).filter(x=>norm(x).replace(/ /g,'').length>=3&&!/^(oui|non|rien|ok|bof)$/.test(norm(x))),u=v.filter((x,i)=>!v.slice(0,i).some(y=>near(x,y)&&near(y,x))).length;
    done(u>=need,`${u} idée(s) différente(s) sur ${need} demandées.<br><b>D'autres idées possibles :</b> ${s[1].join(' · ')}`)}}},
 inh1:{mod:'inh',ic:'✋',n:()=>T('Tri du courrier : STOP aux pubs','Attrape les fruits, pas les bonbons','Tri des notifications : STOP aux pubs'),
- run(st,L,done){const N=30,dur=tf()*Math.max(650,1600-120*L),ado=K()&&ageG()>=2,go=ado?TMAILS:K()?FRUITS:MAILS,ng=ado?(L>=4?TPUBS.concat(TINCONNU):TPUBS):K()?(L>=4?['🍬','🍭','🍫','🍰']:['🍬','🍭']):(L>=4?PUBS.concat(INCONNU):PUBS);
+ run(st,L,done){const N=30,dur=tf()*Math.max(1000,2200-150*(L-1)),ado=K()&&ageG()>=2,go=ado?TMAILS:K()?FRUITS:MAILS,ng=ado?(L>=4?TPUBS.concat(TINCONNU):TPUBS):K()?(L>=4?['🍬','🍭','🍫','🍰']:['🍬','🍭']):(L>=4?PUBS.concat(INCONNU):PUBS);
   let i=0,hits=0,goN=0,fa=0,cur=null,resp=false;
   st.innerHTML=`<div class="rule" style="background:var(--inh)">${T('Je garde tout… sauf les PUBS'+(L>=4?' et les INCONNUS':''),'Les fruits OUI… les sucreries NON','Je garde tout… sauf les PUBS'+(L>=4?' et les INCONNUS':''))}</div><div id="gs" class="card stim click" style="font-size:${K()&&ageG()<2?'6rem':'1.8rem'}"></div><p class="hint">${T('Touchez la carte (sur ordinateur : barre Espace).','Touche la carte (sur ordinateur : barre Espace).')}</p>`;
   const box=st.querySelector('#gs'),hit=()=>{if(!cur||resp)return;resp=true;if(cur.ng){fa++;flashFb(false)}else{hits++;box.classList.add('got')}};
   box.onclick=hit;keyH=e=>{if(e.code==='Space'){e.preventDefault();hit()}};
   const next=()=>{if(i>=N){cur=null;return done(fa<=1&&hits/goN>=.85,`${hits} bons clics sur ${goN} · ${fa} clic(s) à tort sur ${N-goN} pièges (objectif : 1 au maximum).`)}
    const isNg=i>1&&Math.random()<.27;i++;cur={ng:isNg};resp=false;if(!isNg)goN++;box.classList.remove('got');box.textContent=pick(isNg?ng:go);
-   later(()=>{box.textContent='';cur=null;later(next,380)},dur)};
+   later(()=>{box.textContent='';later(()=>{cur=null;later(next,rnd(0,1000))},300)},dur)};
   later(next,900)}},
 inh2:{mod:'inh',ic:'🏷️',n:()=>T('Le piège des étiquettes','Le piège des gros chiffres'),
- run(st,L,done){const N=20,lim=tf()*Math.max(1200,3800-280*L);let i=0,good=0;
+ run(st,L,done){const N=20,lim=tf()*Math.max(1600,4200-300*(L-1));let i=0,good=0;
   const next=()=>{if(i>=N)return done(good/N>=.9,`${good} bonnes réponses sur ${N} (objectif : 90 %).`);i++;
    let a=K()?rnd(2,ageG()?99:20):rnd(1,19)*50+pick([0,20,40]),b;do{b=K()?rnd(2,ageG()?99:20):rnd(1,19)*50+pick([0,20,40])}while(b===a);
    const wantLow=L>=5?Math.random()<.5:!K(),incong=Math.random()<.7,aBig=incong?(a<b):(a>b),lab=K()?(wantLow?'LE PLUS PETIT NOMBRE':'LE PLUS GRAND NOMBRE'):(wantLow?'LE MOINS CHER':'LE PLUS CHER');
    const f=v=>K()?v:eur(v);let t,did=false;
    st.innerHTML=`<div class="rule" style="background:${wantLow?'#0d9488':'#be123c'}">${lab}</div><div class="row"><button class="tag" data-v="${a}" style="font-size:${aBig?3.6:1.5}rem">${f(a)}</button><button class="tag" data-v="${b}" style="font-size:${aBig?1.5:3.6}rem">${f(b)}</button></div><div class="bar"><i style="animation-duration:${lim}ms"></i></div><p class="hint">${i} / ${N}</p>`;
-   const ans=v=>{if(did)return;did=true;clearTimeout(t);const ok=v===(wantLow?Math.min(a,b):Math.max(a,b));if(ok)good++;flashFb(ok);later(next,ok?260:650)};
+   const ans=v=>{if(did)return;did=true;clearTimeout(t);const ok=v===(wantLow?Math.min(a,b):Math.max(a,b));if(ok)good++;flashFb(ok);later(next,(ok?260:650)+rnd(0,700))};
    st.querySelectorAll('.tag').forEach(x=>x.onclick=()=>ans(+x.dataset.v));t=later(()=>ans(-1),lim)};
   next()}},
 org1:{mod:'org',ic:'📅',n:()=>T('Organiser ma journée','Organiser mon mercredi'),
@@ -927,14 +927,14 @@ flex3:{mod:'flex',ic:'🔁',n:()=>T('Un chiffre, un jour','Un chiffre, une lettr
   st.innerHTML=`<div class="rule" style="background:var(--flex)">${ord.slice(0,4).join(' → ')} → …</div><div class="card"><div class="tm">${range(24).map(c=>at[c]?`<button data-v="${at[c]}">${at[c]}</button>`:'<span></span>').join('')}</div></div><p class="hint" id="fe"></p>`;
   st.querySelectorAll('.tm button').forEach(b=>b.onclick=()=>{if(b.dataset.v===ord[p]){p++;b.disabled=true;if(p===ord.length)done(err<=1,`${err} erreur(s), ${pl(Math.round((Date.now()-t0)/1000),'seconde','secondes')}.`)}else{err++;flashFb(false);st.querySelector('#fe').textContent='Erreurs : '+err}})}},
 inh3:{mod:'inh',ic:'🗣️',n:()=>'Jacques a dit',
- run(st,L,done){const N=20,lim=tf()*Math.max(1600,4000-280*L),C=[['rouge','#ef4444'],['bleu','#3b82f6'],['vert','#22c55e'],['jaune','#eab308']];let i=0,err=0;
+ run(st,L,done){const N=20,lim=tf()*Math.max(2200,5000-350*(L-1)),C=[['rouge','#ef4444'],['bleu','#3b82f6'],['vert','#22c55e'],['jaune','#eab308']];let i=0,err=0;
   st.innerHTML=`<div id="ji" class="card stim" style="background:#1e1b4b;color:#fff"></div><div class="row">${C.map((c,k)=>`<button class="btn xl jb" data-k="${k}" style="background:${c[1]};min-width:150px">${c[0].toUpperCase()}</button>`).join('')}</div><div class="bar"><i id="jbar"></i></div><p class="hint" id="jn"></p>`;
   const box=st.querySelector('#ji'),bar=st.querySelector('#jbar'),bt=[...st.querySelectorAll('.jb')];
   const next=()=>{if(i>=N)return done(err<=2,`${pl(N-err,'consigne bien traitée','consignes bien traitées')} sur ${N} (objectif : 2 erreurs au maximum).`);i++;
    const go=Math.random()<.6,k=rnd(0,3),sauf=L>=4&&Math.random()<.3,ink=L>=6?C[rnd(0,3)][1]:'#fff',pre=go?'Jacques a dit : ':(L>=5&&Math.random()<.5?pick(['Jacques a lu : ','Jacob a dit : ','Jacques dit que : ']):'');
    box.innerHTML=`<div>${pre?`<span style="color:#fde68a">${pre}</span><br>`:''}${T('touchez','touche')} ${sauf?'tout SAUF le':'le'} <span style="color:${ink}">${C[k][0].toUpperCase()}</span></div>`;
    st.querySelector('#jn').textContent=i+' / '+N;bar.style.animation='none';void bar.offsetWidth;bar.style.animation=`shrink ${lim}ms linear forwards`;
-   let did=false,t;const end=ok=>{if(did)return;did=true;clearTimeout(t);if(!ok)err++;flashFb(ok);box.innerHTML='';later(next,ok?350:750)};
+   let did=false,t;const end=ok=>{if(did)return;did=true;clearTimeout(t);if(!ok)err++;flashFb(ok);box.innerHTML='';later(next,(ok?350:750)+rnd(0,700))};
    bt.forEach(b=>b.onclick=()=>{const c=+b.dataset.k;end(go&&(sauf?c!==k:c===k))});t=later(()=>end(!go),lim)};
   later(next,600)}},
 org3:{mod:'org',ic:'🍽️',n:()=>T('Le repas des invités','Le goûter d\'anniversaire','La soirée entre amis'),
@@ -2858,7 +2858,7 @@ window.addEventListener('load',()=>setTimeout(nqLocal,50));
 /* grilles à 3 colonnes : si un mot ne tient pas dans sa case, on passe à 2 colonnes (jamais de mot coupé) */
 (()=>{let q=0;const fit=()=>{q=0;document.querySelectorAll('.g3:not([data-fit])').forEach(d=>{d.dataset.fit=1;if([...d.children].some(b=>b.scrollWidth>b.clientWidth+1)){d.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';if([...d.children].some(b=>b.scrollWidth>b.clientWidth+1)){d.style.gridTemplateColumns='1fr'}}})};new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(fit)}}).observe(document.body,{childList:true,subtree:true})})();
 </script>
-<script>window.NQB='nq-60dcbe0b';
+<script>window.NQB='nq-d9b56cac';
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 /* Si une nouvelle version est mise en ligne pendant que NeuroQuête est ouvert, un bandeau le dit. */
 function nqChk(){if(location.protocol!=='https:'||document.getElementById('nq-up')||Date.now()<(window.nqLater||0))return;
