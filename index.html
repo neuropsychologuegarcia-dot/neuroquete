@@ -2556,6 +2556,7 @@ function gMisIntro(st){const c=h=>`<div class="card">${h}</div>`,idea=(on)=>`<di
 /* ---- Visite guidée de chaque page : la première fois, le guide parle et montre du doigt. Le bouton « ? » la rejoue. ---- */
 function gTourDef(p){const s=rSkin(),u=unitN(2),t=T;
  if(p==='home')return [[gIntro()[0],null],
+  [t('Chaque semaine, un défi : réussir 3 exercices du même genre.','Chaque semaine, un défi : réussir 3 exercices du même genre.'),['.g-mq',0]],
   [t('Votre séance du jour est ici. Environ 20 minutes.','Ta séance du jour est ici. Environ 20 minutes.'),['.card.stp',0]],
   [t('En dessous, une petite mission à faire dans la vraie vie.','En dessous, une petite mission à faire dans la vraie vie.'),['.card.stp',1]],
   [t('En bas : les exercices, la vie quotidienne, votre suivi et vos récompenses 🏆.','En bas : les exercices, la vie quotidienne, ton suivi et tes récompenses 🏆.'),['.tabs.nav',0]]];
