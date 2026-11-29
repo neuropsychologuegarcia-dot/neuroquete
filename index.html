@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="NeuroQuête">
 <style>
-:root{--wm:#7c3aed;--flex:#f97316;--inh:#e11d48;--org:#059669;--epi:#2563eb;--ink:#1e1b4b}
+:root{--wm:#7c3aed;--flex:#f97316;--inh:#e11d48;--org:#059669;--epi:#2563eb;--att:#0891b2;--vit:#c026d3;--ink:#1e1b4b}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);font-size:18px;line-height:1.45;
  background:linear-gradient(135deg,#fde68a 0%,#fbcfe8 35%,#c7d2fe 70%,#a7f3d0 100%) fixed;min-height:100vh}
@@ -474,6 +474,26 @@ body:has(#pm[style*="flex"]) #app{padding-top:62px}
 .a-lunge .g-wp2{animation:gwB .5s ease-out}@keyframes gwB{30%{transform:rotate(-12deg) scale(.94,1.06)}55%{transform:rotate(6deg)}}
 .a-cast .g-wp1,.a-cast .g-wp3{animation:gwR .9s ease-out}@keyframes gwR{25%,70%{transform:translateY(-16px)}}
 .g-fx-li{width:90px;height:90px;border-radius:50%;translate:-50% -50%;background:radial-gradient(circle,#fff 0,var(--c) 28%,transparent 68%);animation:gfLi 1s ease-out both}@keyframes gfLi{0%{transform:scale(.1);opacity:0}30%{transform:scale(1);opacity:1}70%{transform:scale(1.15);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+
+.g-set.m-att{background:radial-gradient(circle at 30% 50%,rgba(255,255,255,.22) 0 18px,transparent 19px) 0 0/48px 48px,linear-gradient(140deg,#38d6f5,#0891b2)}
+.g-set.m-vit{background:repeating-linear-gradient(120deg,rgba(255,255,255,.18) 0 14px,transparent 14px 34px),linear-gradient(140deg,#f472f6,#c026d3)}
+#stage[data-m=att] .card{border-color:var(--att);box-shadow:0 8px 0 var(--att),0 18px 26px rgba(30,27,75,.2)}
+#stage[data-m=vit] .card{border-color:var(--vit);box-shadow:0 8px 0 var(--vit),0 18px 26px rgba(30,27,75,.2)}
+#stage[data-m=att] .stim.got,.card.stim.got{background:#bbf7d0}
+.att-grid{display:grid;gap:6px;margin:6px auto 12px;max-width:460px}
+.att-c{font-size:1.6rem;aspect-ratio:1;border:2px solid #c7d2fe;border-radius:12px;background:#fff;cursor:pointer;padding:0;line-height:1;min-width:0}
+.att-c.found{background:#bbf7d0;border-color:#16a34a}
+.att-c.left{background:#fde68a;border-color:#d97706}
+.vit-key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 10px}
+.vit-key span{display:flex;flex-direction:column;align-items:center;background:#fdf4ff;border:2px solid var(--vit);border-radius:12px;padding:4px 8px;min-width:46px}
+.vit-key b{font-size:1.5rem}.vit-key i{font-style:normal;font-weight:900;font-size:1.2rem;color:#86198f}
+.vit-sym{font-size:4.5rem;text-align:center;margin:6px 0}
+.vit-nums{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.vit-nums button{font-size:1.6rem;font-weight:900;min-width:58px;min-height:58px;border-radius:14px;border:3px solid #1e1b4b;background:#fff;cursor:pointer}
+.vit-pair{display:flex;flex-direction:column;gap:8px;align-items:center;margin:4px 0 12px}
+.vit-pair div{font-size:1.7rem;font-weight:800;letter-spacing:.08em;background:#fdf4ff;border:2px solid var(--vit);border-radius:12px;padding:8px 16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vit-yn{display:flex;gap:10px;justify-content:center}
+.vit-yn button{font-size:1.25rem;font-weight:900;padding:14px 20px;border-radius:14px;border:0;color:#fff;cursor:pointer;min-width:130px}
 </style>
 </head>
 <body>
@@ -630,7 +650,13 @@ org:{c:'var(--org)',ic:'🗂️',n:'Organisation',sub:()=>T('Planifier, mettre d
  defis:()=>[T('Choisissez une tâche que vous repoussez. Écrivez le but et 3 à 5 étapes, puis faites la première aujourd\'hui.','Choisis une chose à faire (ranger, préparer ton sac). Écris les étapes et coche-les.'),T('Demain matin, écrivez vos 3 priorités de la journée avec une heure pour chacune.','Ce soir, prépare ton sac pour demain avec une liste.'),T('Programmez une alarme « STOP » dans la journée : quand elle sonne, demandez-vous « suis-je en train de faire ce que j\'avais prévu ? ».','Pendant tes devoirs, arrête-toi une fois et demande-toi : « est-ce que je fais bien ce qu\'on me demande ? »')]},
 epi:{c:'var(--epi)',ic:'📷',n:'Mémoire des événements',sub:()=>T('Apprendre et s\'en souvenir plus tard','Apprendre et se souvenir plus tard'),
  topo:()=>T(`Elle garde ce qu'on a vécu ou appris.<br><b>Exemple :</b> se rappeler ce que le médecin a dit.`,`Elle garde ce que tu as vécu ou appris.<br><b>Exemple :</b> te rappeler ta leçon.`),
- defis:()=>[T('Apprenez votre prochaine liste de courses avec une histoire, et ne sortez la liste qu\'à la fin pour vérifier.','Apprends ta prochaine leçon en te testant sans regarder, 3 fois dans la journée.'),T('Ce soir, racontez à quelqu\'un 3 moments de votre journée avec un détail pour chacun.','Ce soir, raconte 3 moments de ta journée avec un détail pour chacun.'),T('Formulez un « Si… alors… » pour une chose à ne pas oublier cette semaine.','Fais un « Si… alors… » pour une chose à ne pas oublier cette semaine.')]}
+ defis:()=>[T('Apprenez votre prochaine liste de courses avec une histoire, et ne sortez la liste qu\'à la fin pour vérifier.','Apprends ta prochaine leçon en te testant sans regarder, 3 fois dans la journée.'),T('Ce soir, racontez à quelqu\'un 3 moments de votre journée avec un détail pour chacun.','Ce soir, raconte 3 moments de ta journée avec un détail pour chacun.'),T('Formulez un « Si… alors… » pour une chose à ne pas oublier cette semaine.','Fais un « Si… alors… » pour une chose à ne pas oublier cette semaine.')]},
+att:{c:'var(--att)',ic:'🎯',n:'Attention',sub:()=>T('Rester concentré, chercher, faire deux choses à la fois','Rester concentré, chercher, faire deux choses à la fois'),
+ topo:()=>T(`C'est la lampe de poche de la tête. Elle éclaire ce qui compte, aussi longtemps qu'il le faut.<br><b>Exemple :</b> lire un article jusqu'au bout, ou parler en cuisinant.`,`C'est la lampe de poche de ta tête. Elle éclaire ce qui compte, aussi longtemps qu'il le faut.<br><b>Exemple :</b> écouter une histoire jusqu'à la fin.`,`C'est la lampe de poche de ta tête. Elle éclaire ce qui compte, aussi longtemps qu'il le faut.<br><b>Exemple :</b> suivre un cours jusqu'au bout, ou écouter en prenant des notes.`),
+ defis:()=>[T('Cette semaine, lisez un article ou un chapitre en entier, téléphone dans une autre pièce.','Cette semaine, écoute ou lis une histoire en entier sans t\'arrêter.','Cette semaine, travaille 20 minutes d\'affilée, téléphone dans une autre pièce.'),T('Quand vous parlez avec quelqu\'un, éteignez la radio ou la télévision.','Quand quelqu\'un te parle, arrête ce que tu fais et regarde-le.'),T('Relisez un courrier important avec le doigt, ligne par ligne.','Relis ta prochaine copie avec ton doigt, ligne par ligne.')]},
+vit:{c:'var(--vit)',ic:'⚡',n:'Vitesse de traitement',sub:()=>T('Traiter une information sans traîner','Aller plus vite, sans se presser'),
+ topo:()=>T(`C'est la vitesse à laquelle la tête traite ce qu'elle voit ou entend. Ici, on ne se presse pas : on essaie de battre son propre record.<br><b>Exemple :</b> lire un panneau avant de l'avoir dépassé.`,`C'est la vitesse à laquelle ta tête comprend ce qu'elle voit. Ici, pas besoin de te presser : tu essaies de battre ton propre record.<br><b>Exemple :</b> recopier le tableau avant qu'il soit effacé.`),
+ defis:()=>[T('Chronométrez une tâche que vous faites souvent (mettre la table, trier le courrier), puis essayez de faire un peu mieux dans la semaine, sans vous presser.','Chronomètre le temps que tu mets à préparer ton cartable, puis essaie de battre ton record dans la semaine.'),T('Jouez à un jeu de cartes rapide avec quelqu\'un.','Joue à un jeu de cartes rapide avec quelqu\'un.'),T('Faites une grille de jeu (mots mêlés, jeu des différences) en notant votre temps.','Fais un jeu des différences en notant ton temps.')]}
 };
 
 /* ============ EXERCICES ============ */
@@ -686,7 +712,77 @@ function recallTap(st,words,cb){const pool=shuffle(words.concat(sample(KWORDS.fi
  const draw=()=>{st.innerHTML=`<div class="card"><h3>Touche les mots qui étaient dans ta liste</h3><p class="hint">Attention : il y a aussi des mots qui n'y étaient pas. Tu peux en choisir ${words.length} au maximum (${sel.size} / ${words.length}).</p><div class="g3">${pool.map((w,i)=>`<button class="btn opt${sel.has(i)?' sel':''}" style="text-align:center" data-i="${i}">${w}</button>`).join('')}</div><div class="center" style="margin-top:12px"><button class="btn go" id="rv">✅ Valider</button></div></div>`;
   st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(sel.has(i))sel.delete(i);else if(sel.size<words.length)sel.add(i);draw()});
   st.querySelector('#rv').onclick=()=>{const picked=[...sel].map(i=>pool[i]),found=words.filter(w=>picked.includes(w));cb({found,missed:words.filter(w=>!found.includes(w))})}};draw()}
+/* ---- Vitesse : on se compare à son propre record, jamais à un chrono imposé ---- */
+function vRec(id,ms,ok){const s=Math.round(ms/100)/10,f=x=>x.toFixed(1).replace('.',','),o=(S.vrec||{})[id];let t=`⏱️ ${T('Votre temps','Ton temps')} : <b>${f(s)} s</b>`;
+ if(ok&&!TRIAL){S.vrec=S.vrec||{};if(!o||s<o){S.vrec[id]=s;t+=o?` · 🏆 ${T('Nouveau record !','Nouveau record !')} (${T('avant','avant')} : ${f(o)} s)`:` · 🏆 ${T('Premier record enregistré','Premier record enregistré')}`}else t+=` · ${T('Votre record','Ton record')} : ${f(o)} s`}
+ else if(o)t+=` · ${T('Votre record','Ton record')} : ${f(o)} s`;
+ return t+`<br><small>${T('Ce n\'est pas une course : ce qui compte, c\'est de progresser à votre rythme.','Ce n\'est pas une course : ce qui compte, c\'est de progresser à ton rythme.')}</small>`}
 const EX={
+att1:{mod:'att',ic:'🔭',n:()=>T('Le tableau des départs','Le bateau pirate','Le radar'),
+ run(st,L,done){const N=Math.min(40+4*L,72),dur=tf()*Math.max(900,1500-60*L),ado=K()&&ageG()>=2,tg=ado?'🛸':K()?'🏴‍☠️':'🚆 Grenoble',
+  base=ado?['✈️','🛩️','🚁','🛰️']:K()?['⛵','🚤','🛥️','🛶','🚢']:['🚆 Lyon','🚆 Paris','🚆 Valence','🚆 Annecy','🚆 Chambéry','🚆 Dijon'],
+  near=ado?['🪐','☄️','🌑']:K()?['🏳️','🚩','🏁']:['🚆 Grenade','🚆 Genève','🚆 Gap'],pool=L>=4?base.concat(near,near):base,
+  nT=Math.round(N*.15),TS=new Set();for(const k of shuffle(Array.from({length:N-3},(_,x)=>x+3))){if(TS.size>=nT)break;if(!TS.has(k-1)&&!TS.has(k+1))TS.add(k)}
+  let i=0,hits=0,tgN=0,fa=0,cur=null,resp=false;const h1=[0,0],h2=[0,0];
+  st.innerHTML=`<div class="rule" style="background:var(--att)">${T('Je touche seulement mon train : 🚆 Grenoble','Je touche seulement le bateau pirate 🏴‍☠️','Je touche seulement l\'OVNI 🛸')}</div><div id="gs" class="card stim click" style="font-size:${K()&&ageG()<2?'6rem':K()?'4.5rem':'1.9rem'}"></div><p class="hint" id="pg"></p>`;
+  const box=st.querySelector('#gs'),pg=st.querySelector('#pg'),hit=()=>{if(!cur||resp)return;resp=true;if(!cur.t){fa++;flashFb(false)}else{hits++;(cur.h?h2:h1)[0]++;box.classList.add('got')}};
+  box.onclick=hit;keyH=e=>{if(e.code==='Space'){e.preventDefault();hit()}};
+  const next=()=>{if(i>=N){cur=null;return done(tgN>0&&hits/tgN>=.85&&fa<=2,`${hits} ${T('trains repérés','bateaux pirates repérés','OVNI repérés')} sur ${tgN} · ${fa} clic(s) à tort (objectif : 2 au maximum).<br><small>${T('1re moitié','1re moitié')} : ${h1[0]} / ${h1[1]} · 2e moitié : ${h2[0]} / ${h2[1]}</small>`)}
+   const isT=TS.has(i),half=i>=N/2;i++;cur={t:isT,h:half};resp=false;if(isT){tgN++;(half?h2:h1)[1]++}box.classList.remove('got');box.textContent=isT?tg:pick(pool);pg.textContent=i+' / '+N;
+   later(()=>{box.textContent='';cur=null;later(next,300)},dur)};
+  later(next,900)}},
+att2:{mod:'att',ic:'🔎',n:()=>T('Cherche et trouve','Cherche et trouve'),
+ run(st,L,done){const ado=K()&&ageG()>=2,tg=ado?'💎':K()?'🐞':'🔑',nm=T('clés','coccinelles','diamants'),
+  far=ado?['⚽','🍕','🎧','📱','🌵']:K()?['🌼','🍄','🌳','🐌','🐦']:['📎','✂️','🧷','🖊️','🔋'],
+  near=ado?['🔷','🔹','💠','🧊','🔵']:K()?['🐝','🦋','🐛','🐜','🕷️']:['🗝️','🔧','🪛','🔩','🗡️'],
+  y=K()&&ageG()===0,cols=Math.min((y?3:4)+Math.floor(L/2),y?5:8),rows=Math.min((y?3:4)+Math.floor((L+1)/2),y?5:8),n=cols*rows,
+  nT=Math.min(rnd(3,5)+Math.floor(L/3),Math.floor(n/3)),pool=L<=2?far:L<=5?far.concat(near):near.concat(near,far),
+  cells=shuffle(Array.from({length:n},(_,k)=>k<nT?tg:pick(pool))),found=new Set();let err=0,fin=false;const t0=performance.now();
+  st.innerHTML=`<div class="rule" style="background:var(--att)">${T('Trouvez toutes les clés 🔑','Trouve toutes les coccinelles 🐞','Trouve tous les diamants 💎')}</div><div class="att-grid" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${cells.map((e,k)=>`<button class="att-c" data-k="${k}">${e}</button>`).join('')}</div><div class="center"><button class="btn go" id="fin">✅ ${T('J\'ai fini','J\'ai fini')}</button></div>`;
+  st.querySelectorAll('.att-c').forEach(b=>b.onclick=()=>{if(fin)return;const k=+b.dataset.k;if(found.has(k))return;if(cells[k]===tg){found.add(k);b.classList.add('found')}else{err++;flashFb(false)}});
+  st.querySelector('#fin').onclick=()=>{if(fin)return;fin=true;const miss=nT-found.size,sec=Math.round((performance.now()-t0)/1000);
+   st.querySelectorAll('.att-c').forEach(b=>{const k=+b.dataset.k;if(cells[k]===tg&&!found.has(k))b.classList.add('left')});
+   later(()=>done(miss===0&&err<=1,`${found.size} ${nm} ${T('trouvées','trouvées','trouvés')} sur ${nT} · ${err} erreur(s) (objectif : 1 au maximum) · ${sec} s.${miss?`<br><small>${T('Celles qui manquaient sont en jaune.','Celles qui manquaient sont en jaune.')}</small>`:''}`),miss?1800:500)}}},
+att3:{mod:'att',ic:'🔀',n:()=>T('Deux choses à la fois','Deux choses à la fois'),
+ run(st,L,done){const N=Math.min(24+2*L,40),dur=tf()*Math.max(1000,1700-70*L),ado=K()&&ageG()>=2,tg=ado?'🏆':K()?'🐵':'🚑',cn=ado?'🏀':K()?'🐸':'🚌',
+  base=ado?['⚽','🎾','🏐','🏈','⚾']:K()?['🐶','🐱','🐰','🐻','🦊']:['🚗','🚲','🛵','🚕','🚚'],
+  nT=Math.max(3,Math.round(N*.15)),TS=new Set();for(const k of shuffle(Array.from({length:N-2},(_,x)=>x+2))){if(TS.size>=nT)break;if(!TS.has(k-1)&&!TS.has(k+1))TS.add(k)}
+  const rest=shuffle(Array.from({length:N},(_,x)=>x).filter(x=>!TS.has(x))),cN=rnd(Math.round(N*.18),Math.round(N*.28)),CS=new Set(rest.slice(0,cN)),
+  tgw=T('ambulances','singes','coupes'),cnw=T('bus','grenouilles','ballons de basket');
+  let i=0,hits=0,fa=0,cur=null,resp=false;
+  st.innerHTML=`<div class="rule" style="background:var(--att)">${T('Je touche l\'ambulance 🚑 · Je compte les bus 🚌','Je touche le singe 🐵 · Je compte les grenouilles 🐸','Je touche la coupe 🏆 · Je compte les ballons de basket 🏀')}</div><div id="gs" class="card stim click" style="font-size:${K()&&ageG()<2?'6rem':'4.5rem'}"></div><p class="hint" id="pg"></p>`;
+  const box=st.querySelector('#gs'),pg=st.querySelector('#pg'),hit=()=>{if(!cur||resp)return;resp=true;if(!cur.t){fa++;flashFb(false)}else{hits++;box.classList.add('got')}};
+  box.onclick=hit;keyH=e=>{if(e.code==='Space'){e.preventDefault();hit()}};
+  const ask=()=>{keyH=null;const lo=Math.max(0,cN-rnd(1,2)),opts=Array.from({length:4},(_,k)=>lo+k);
+   st.innerHTML=`<div class="card center"><h3>${T(`Combien de ${cnw} ${cn} sont passés ?`,`Combien de ${cnw} ${cn} sont passées ?`,`Combien de ${cnw} ${cn} sont passés ?`)}</h3><div class="row">${opts.map(v=>`<button class="btn opt" data-v="${v}" style="font-size:1.5rem;min-width:70px">${v}</button>`).join('')}</div></div>`;
+   st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const a=+b.dataset.v,okC=L<3?Math.abs(a-cN)<=1:a===cN,okT=hits/nT>=.8&&fa<=1;
+    done(okT&&okC,`${hits} ${tgw} ${T('touchées','touchés','touchées')} sur ${nT} · ${fa} clic(s) à tort (objectif : 1 au maximum).<br>${cnw[0].toUpperCase()+cnw.slice(1)} : ${T('vous avez dit','tu as dit')} ${a}, il y en avait ${cN}${L<3?' (à 1 près, c\'est bon)':''}.`)})};
+  const next=()=>{if(i>=N){cur=null;return later(ask,400)}const isT=TS.has(i),isC=CS.has(i);i++;cur={t:isT};resp=false;box.classList.remove('got');box.textContent=isT?tg:isC?cn:pick(base);pg.textContent=i+' / '+N;
+   later(()=>{box.textContent='';cur=null;later(next,320)},dur)};
+  later(next,900)}},
+vit1:{mod:'vit',ic:'🔐',n:()=>T('Le code secret','Le code secret'),
+ run(st,L,done){const N=20,k=Math.min(4+Math.floor(L/2),8),ado=K()&&ageG()>=2,SY=ado?['♠️','♥️','♦️','♣️','🔺','🔷','⭐','🌙']:K()?['🐶','🐱','🐰','🐻','🦊','🐸','🐵','🐼']:['☀️','🌙','⭐','☁️','⚡','❄️','🔥','💧'],sy=shuffle(SY).slice(0,k);
+  let i=0,err=0,prev=-1,t0=0,busy=false;
+  const key=`<div class="vit-key">${sy.map((x,j)=>`<span><b>${x}</b><i>${j+1}</i></span>`).join('')}</div>`;
+  const show=()=>{if(i>=N){const ms=performance.now()-t0,ok=err<=2;return done(ok,`${N-err} bonnes réponses sur ${N} (objectif : 2 erreurs au maximum).<br>${vRec('vit1',ms,ok)}`)}
+   let r;do{r=rnd(0,k-1)}while(r===prev);prev=r;i++;busy=false;
+   st.innerHTML=`<div class="card">${key}<div class="vit-sym">${sy[r]}</div><div class="vit-nums">${sy.map((_,j)=>`<button data-v="${j}">${j+1}</button>`).join('')}</div><p class="hint">${i} / ${N}</p></div>`;
+   if(i===1)t0=performance.now();
+   st.querySelectorAll('.vit-nums button').forEach(b=>b.onclick=()=>{if(busy)return;busy=true;const ok=+b.dataset.v===r;if(!ok)err++;flashFb(ok);later(show,ok?120:450)})};
+  show()}},
+vit2:{mod:'vit',ic:'👀',n:()=>T('Pareil ou pas pareil ?','Pareil ou pas pareil ?'),
+ run(st,L,done){const N=20,ado=K()&&ageG()>=2,kd=K()&&!ado,FR=['🍎','🍌','🍓','🍇','🍐','🍊','🍒'],AL='ABCDEFGHJKLMNPRSTUVXYZ23456789'.split('');
+  let i=0,err=0,t0=0,busy=false;
+  const gen=()=>{let a;if(kd)a=Array.from({length:Math.min(3+Math.floor(L/2),7)},()=>pick(FR));else if(ado)a=Array.from({length:Math.min(4+Math.floor(L/2),9)},()=>pick(AL));else a=Array.from({length:Math.min(4+2*Math.floor(L/2),10)},()=>String(rnd(0,9)));
+   const same=Math.random()<.5,b=[...a];if(!same){const p=rnd(0,a.length-1);if(L>=5&&p<a.length-1&&a[p]!==a[p+1]){[b[p],b[p+1]]=[b[p+1],b[p]]}else{let v;do{v=kd?pick(FR):ado?pick(AL):String(rnd(0,9))}while(v===a[p]);b[p]=v}}
+   const f=x=>kd?x.join(' '):ado?x.join(''):x.join('').replace(/(\d{2})(?=\d)/g,'$1 ');return {a:f(a),b:f(b),same:f(a)===f(b)}};
+  const show=()=>{if(i>=N){const ms=performance.now()-t0,ok=err<=2;return done(ok,`${N-err} bonnes réponses sur ${N} (objectif : 2 erreurs au maximum).<br>${vRec('vit2',ms,ok)}`)}
+   const p=gen();i++;busy=false;
+   st.innerHTML=`<div class="card center"><div class="vit-pair"><div>${p.a}</div><div>${p.b}</div></div><div class="vit-yn"><button id="ys" style="background:#16a34a">✅ Pareil</button><button id="no" style="background:#e11d48">✖️ Pas pareil</button></div><p class="hint">${i} / ${N}</p></div>`;
+   if(i===1)t0=performance.now();
+   const ans=v=>{if(busy)return;busy=true;const ok=v===p.same;if(!ok)err++;flashFb(ok);later(show,ok?120:450)};
+   st.querySelector('#ys').onclick=()=>ans(true);st.querySelector('#no').onclick=()=>ans(false)};
+  show()}},
 wm1:{mod:'wm',ic:'🛒',n:()=>T('L\'addition des courses','Le compte de la tirelire','L\'addition des achats'),
  run(st,L,done){const n=Math.min(3+Math.floor(L/2),7),items=sample(K()?KB(KSHOP,TSHOP):SHOP,n).map(p=>({p,c:price(p,L)}));let i=0;
   const tot=items.reduce((s,x)=>s+x.c,0),bill=[1000,2000,5000,10000].find(b=>b>=tot),chg=L>=6;
@@ -1003,6 +1099,16 @@ const cBar=()=>T(`La barre en bas rétrécit : c'est le temps qui reste. Pas de 
 const cPause=s=>T(`Pendant environ ${s} secondes, un petit jeu occupe votre tête : c'est voulu, on vérifie que le souvenir tient.`,`Pendant environ ${s} secondes, un petit jeu occupe ta tête : c'est fait exprès, on vérifie que ton souvenir tient.`);
 const cNum=()=>T(`Un numéro s'affiche sur ce que vous touchez. Erreur ? Touchez une 2<sup>e</sup> fois pour enlever, ou « ↺ Recommencer ».`,`Un numéro s'affiche sur ce que tu touches. Erreur ? Touche une 2<sup>e</sup> fois pour enlever, ou « ↺ Recommencer ».`);
 const CONS={
+att1:L=>({r:1,f:[T(`Des trains s'affichent <b>un par un</b> sur le tableau.`,`Des bateaux passent <b>un par un</b> sur la mer.`,`Des engins passent <b>un par un</b> sur le radar.`),T(`Quand c'est <b>votre train : 🚆 Grenoble</b>, touchez le cadre.`,`Quand c'est le <b>bateau pirate 🏴‍☠️</b>, touche le cadre.`,`Quand c'est l'<b>OVNI 🛸</b>, touche le cadre.`),T(`Pour tous les autres, <b>ne touchez à rien</b>.`,`Pour tous les autres, <b>ne touche à rien</b>.`)],
+ tip:T(`il se passe peu de choses, c'est exprès. Restez prêt jusqu'au bout.`,`il ne se passe pas grand-chose, c'est exprès. Reste prêt jusqu'au bout.`),ok:T(`touché presque tous vos trains, avec 2 erreurs au maximum.`,`touché presque tous les bateaux pirates, avec 2 erreurs au maximum.`,`touché presque tous les OVNI, avec 2 erreurs au maximum.`),w:T(`rester concentré pendant une longue tâche.`,`rester attentif jusqu'au bout.`)}),
+att2:L=>({f:[T(`Cherchez toutes les <b>clés 🔑</b> dans la grille.`,`Cherche toutes les <b>coccinelles 🐞</b> dans la grille.`,`Cherche tous les <b>diamants 💎</b> dans la grille.`),T(`Touchez chaque clé que vous trouvez.`,`Touche chaque coccinelle que tu trouves.`,`Touche chaque diamant que tu trouves.`),T(`Quand vous pensez les avoir toutes, touchez <b>J'ai fini</b>.`,`Quand tu penses les avoir toutes, touche <b>J'ai fini</b>.`,`Quand tu penses les avoir tous, touche <b>J'ai fini</b>.`)],
+ tip:T(`on ne vous dit pas combien il y en a : regardez bien partout.`,`on ne te dit pas combien il y en a : regarde bien partout.`),ok:T(`trouvé toutes les clés, avec 1 erreur au maximum.`,`trouvé toutes les coccinelles, avec 1 erreur au maximum.`,`trouvé tous les diamants, avec 1 erreur au maximum.`),w:T(`retrouver vite une information sans se tromper.`,`repérer ce qui compte sans te tromper.`)}),
+att3:L=>({r:1,f:[T(`Des véhicules passent <b>un par un</b>.`,`Des animaux passent <b>un par un</b>.`,`Des ballons passent <b>un par un</b>.`),T(`Quand c'est l'<b>ambulance 🚑</b>, touchez le cadre.`,`Quand c'est le <b>singe 🐵</b>, touche le cadre.`,`Quand c'est la <b>coupe 🏆</b>, touche le cadre.`),T(`En même temps, <b>comptez les bus 🚌</b> dans votre tête, sans les toucher.`,`En même temps, <b>compte les grenouilles 🐸</b> dans ta tête, sans les toucher.`,`En même temps, <b>compte les ballons de basket 🏀</b> dans ta tête, sans les toucher.`),T(`À la fin, dites combien de bus sont passés.`,`À la fin, dis combien de grenouilles sont passées.`,`À la fin, dis combien de ballons de basket sont passés.`)],
+ tip:T(`deux choses à la fois, c'est difficile pour tout le monde. Allez à votre rythme.`,`deux choses à la fois, c'est difficile pour tout le monde. C'est normal de se tromper au début.`),ok:T(`touché presque toutes les ambulances, et trouvé le bon nombre de bus${L<3?' (à 1 près)':''}.`,`touché presque tous les singes, et trouvé le bon nombre de grenouilles${L<3?' (à 1 près)':''}.`,`touché presque toutes les coupes, et trouvé le bon nombre de ballons${L<3?' (à 1 près)':''}.`),w:T(`faire deux choses à la fois sans en oublier une.`,`faire deux choses à la fois.`)}),
+vit1:L=>({f:[T(`En haut, il y a le <b>code</b> : chaque symbole a son chiffre.`,`En haut, il y a le <b>code secret</b> : chaque image a son chiffre.`,`En haut, il y a le <b>code secret</b> : chaque symbole a son chiffre.`),T(`Un symbole s'affiche. Touchez <b>son chiffre</b>.`,`Une image s'affiche. Touche <b>son chiffre</b>.`,`Un symbole s'affiche. Touche <b>son chiffre</b>.`),T(`Il y en a 20. À la fin, vous voyez votre temps.`,`Il y en a 20. À la fin, tu vois ton temps.`)],
+ tip:T(`ce n'est pas une course : vous essayez seulement de battre votre propre record.`,`ce n'est pas une course : tu essaies juste de battre ton propre record.`),ok:`2 erreurs au maximum`,w:T(`traiter les informations un peu plus vite, sans se tromper.`,`aller un peu plus vite, sans te tromper.`)}),
+vit2:L=>({f:[T(`Deux numéros s'affichent, l'un sous l'autre.`,`Deux suites de fruits s'affichent, l'une sous l'autre.`,`Deux codes s'affichent, l'un sous l'autre.`),T(`Touchez <b>Pareil</b> s'ils sont identiques, <b>Pas pareil</b> sinon.`,`Touche <b>Pareil</b> si elles sont identiques, <b>Pas pareil</b> sinon.`,`Touche <b>Pareil</b> s'ils sont identiques, <b>Pas pareil</b> sinon.`),T(`Il y en a 20. À la fin, vous voyez votre temps.`,`Il y en a 20. À la fin, tu vois ton temps.`)],
+ tip:T(`ce n'est pas une course : vous essayez seulement de battre votre propre record.`,`ce n'est pas une course : tu essaies juste de battre ton propre record.`),ok:`2 erreurs au maximum`,w:T(`vérifier vite un numéro ou un code.`,`recopier vite et juste.`)}),
 wm1:L=>({f:[T(`Des articles passent <b>un par un</b>, avec leur prix.`,`Des choses à acheter passent <b>une par une</b>, avec leur prix.`),T(`<b>Additionnez</b> les prix dans votre tête.`,`<b>Additionne</b> les prix dans ta tête.`),L>=6?T(`À la fin, tapez le <b>total</b>, puis la <b>monnaie</b> rendue.`,`À la fin, tape le <b>total</b>, puis la <b>monnaie</b> rendue.`):T(`À la fin, tapez le <b>total</b>.`,`À la fin, tape le <b>total</b>.`)],
  
  tip:T(`redites le total tout bas après chaque article : « 3 €… 5,50 €… 8 € ».`,`redis le total tout bas après chaque prix : « 3 €… 5 €… 8 € ».`),
@@ -1086,6 +1192,11 @@ const sayBtn=id=>canSay?`<button class="btn" style="background:#0ea5e9;line-heig
 /* ---- Astuces : une astuce propre à chaque exercice (parfois en 2 temps), avec un exemple tiré de l'exercice ---- */
 const ACOL=['#ddd6fe','#fed7aa','#bbf7d0','#bfdbfe','#fbcfe8'];
 const AST={
+att1:L=>[['🎯','Je me redis la cible',T(`Je me répète tout bas : « Grenoble ».`,`Je me répète tout bas : « le pirate ».`,`Je me répète tout bas : « l'OVNI ».`),T(`Exemple : comme quand on attend son numéro à la pharmacie.`,`Exemple : comme quand tu attends ton prénom à l'appel.`)]].concat(L>=4?[['👀','Je regarde jusqu\'au bout',`Les pièges se ressemblent. Je regarde en entier avant de toucher.`,T(`Exemple : « Grenade » n'est pas « Grenoble ».`,`Exemple : un drapeau blanc n'est pas un drapeau pirate.`,`Exemple : une planète n'est pas un OVNI.`)]]:[]),
+att2:L=>[['📖','Je cherche comme en lisant',`Je regarde ligne par ligne, de gauche à droite, sans sauter de case.`,T(`Exemple : comme pour vérifier une facture.`,`Exemple : comme quand tu lis une page.`)]],
+att3:L=>[['🔢','Je redis le compte tout bas',T(`À chaque bus, je dis le nouveau nombre dans ma tête : « 1… 2… 3… ».`,`À chaque grenouille, je dis le nouveau nombre dans ma tête : « 1… 2… 3… ».`,`À chaque ballon, je dis le nouveau nombre dans ma tête : « 1… 2… 3… ».`),T(`Exemple : comme pour compter les arrêts du bus.`,`Exemple : comme pour compter les tours de piste.`)],['👀','Je garde l\'œil sur le cadre',`Je compte sans quitter le cadre des yeux.`,T(`Exemple : comme écouter le GPS sans quitter la route des yeux.`,`Exemple : comme écouter la maîtresse en regardant ton cahier.`,`Exemple : comme écouter le prof en prenant des notes.`)]],
+vit1:L=>[['🔑','J\'apprends quelques codes par cœur',`Au début, je regarde le code. Peu à peu, je retiens ceux qui reviennent souvent.`,T(`Exemple : comme un code de porte qu'on finit par connaître.`,`Exemple : comme le code de ton cadenas.`)]],
+vit2:L=>[['✂️','Je compare morceau par morceau',T(`Je compare les 2 premiers chiffres, puis les 2 suivants.`,`Je compare fruit par fruit, de gauche à droite.`,`Je compare 2 caractères, puis les 2 suivants.`),T(`Exemple : 06 12… et 06 12… → pareil, je continue.`,`Exemple : 🍎 et 🍎 → pareil, je passe au suivant.`,`Exemple : « X7 » et « X7 » → pareil, je continue.`)]],
 wm1:L=>[['🔁','Je répète le total',`Après chaque prix, je redis le total tout bas.`,`Exemple : « 3 €… 5 €… 8 €… »`]],
 wm2:L=>[['🔁','Je répète dans l\'ordre',`À chaque nouvelle heure, je redis tout, du plus tôt au plus tard.`,T(`Exemple : « dentiste 9 h, banque 11 h, coiffeur 15 h ».`,`Exemple : « devoirs 9 h, piscine 11 h, foot 15 h ».`)]],
 wm3:L=>[['🔁','Je répète la liste',`Je redis la liste tout haut avant de la cacher.`,T(`Exemple : « lait, puis savon, puis café ».`,`Exemple : « cahier, puis ballon, puis glace ».`,`Exemple : « classeur, puis stylos, puis manga ».`)]],
@@ -1175,6 +1286,18 @@ function intentDone(v){S.int.done=v;S.hist.push({t:Date.now(),id:'intent',ok:v?1
 /* ---- Vie quotidienne : idées pour utiliser les astuces hors écran, selon l'âge ----
    5 publics : 6-8 ans · 9-11 ans · 12-17 ans · adultes 18-59 ans · 60 ans et plus */
 const VQ={
+att:[
+ [['📖',`Une histoire`,`J'écoute jusqu'à la fin. Puis je raconte ce qui s'est passé.`],['🧩',`Un puzzle`,`Je le finis avant de passer à autre chose.`],['🔎',`Cherche et trouve`,`Je cherche un objet caché dans un livre-jeu.`],['🎨',`Un coloriage`,`Je colorie jusqu'au bout sans me lever.`]],
+ [['📖',`La lecture`,`Je lis 10 minutes sans m'arrêter. Puis je dis ce que j'ai lu.`],['✏️',`Ma copie`,`Je relis avec mon doigt, ligne par ligne.`],['🎧',`Écouter et faire`,`J'écoute une histoire en dessinant ce qui se passe.`],['⏲️',`Le minuteur`,`Je travaille jusqu'à la sonnerie. Puis pause.`]],
+ [['📚',`Les devoirs`,`Je travaille 20 minutes, téléphone loin de moi. Puis pause.`],['✏️',`Un contrôle`,`Je relis chaque réponse une fois avant de rendre.`],['🎧',`En cours`,`J'écoute d'abord. J'écris ensuite les mots importants.`],['🔎',`Un document`,`Je cherche une info précise en suivant ligne par ligne.`]],
+ [['📄',`Un document`,`Je le lis jusqu'au bout, sans me lever.`],['📞',`Au téléphone`,`Je ne fais rien d'autre pendant l'appel.`],['🔎',`Une facture`,`Je vérifie chaque ligne avec mon doigt.`],['⏲️',`Au travail`,`Je travaille 25 minutes au calme. Puis je fais une pause.`]],
+ [['📰',`Le journal`,`Je lis un article en entier, puis je le raconte à quelqu'un.`],['🧶',`Une activité`,`Je fais une activité 20 minutes, télévision éteinte.`],['🔎',`Mes papiers`,`Je cherche une info sur un courrier en suivant avec le doigt.`],['🗣️',`En conversation`,`J'éteins la radio pour bien suivre.`]]],
+vit:[
+ [['🃏',`Les paires`,`Je joue au jeu des paires avec quelqu'un.`],['👕',`M'habiller`,`Je m'habille avant la fin d'une chanson.`],['🧸',`Ranger`,`Je range mes jouets avant la sonnerie du minuteur.`],['👀',`Les différences`,`Je cherche les différences entre deux images.`]],
+ [['🃏',`Un jeu de cartes`,`Je joue à un jeu de cartes rapide, comme la bataille.`],['📖',`La lecture`,`Je relis un texte que je connais, un peu plus vite chaque jour.`],['🎒',`Le cartable`,`Je le prépare en essayant de battre mon record de la veille.`],['🧮',`Les tables`,`Je récite une table en essayant de battre mon record.`]],
+ [['🃏',`Un jeu rapide`,`Je joue à un jeu où il faut réagir vite.`],['📖',`Relire`,`Je relis mes notes une 2e fois : ça va déjà plus vite.`],['⌨️',`Au clavier`,`Je m'entraîne à taper un petit texte.`],['⏱️',`Mon record`,`Je chronomètre une tâche que je fais souvent. J'essaie de faire un peu mieux.`]],
+ [['🛒',`Aux courses`,`Je repère vite dans le rayon les produits de ma liste.`],['🃏',`Un jeu`,`Je joue à un jeu de cartes rapide.`],['📰',`Lire`,`Je lis un court article et j'en raconte l'essentiel.`],['⏱️',`Mon record`,`Je chronomètre une tâche que je fais souvent. J'essaie de faire un peu mieux.`]],
+ [['🃏',`Un jeu de cartes`,`Je joue à la belote ou au rami avec quelqu'un.`],['🛒',`Aux courses`,`Je repère vite les produits de ma liste.`],['🚶',`En promenade`,`Je lis le nom des rues en passant.`],['🧩',`Un jeu`,`Je fais une grille de mots en notant mon temps, sans stress.`]]],
 wm:[
  [['🛒',`Aux courses`,`Un adulte me dit 2 choses à prendre. Je les répète tout bas jusqu'au rayon.`],['🍽️',`Mettre la table`,`Je compte combien on est. Je garde le nombre en tête.`],['🌅',`Le matin`,`On me dit 2 choses à faire. Je les répète, puis je les fais.`],['👂',`Une consigne`,`Je la redis avec mes mots avant de commencer.`]],
  [['🛒',`Aux courses`,`Je retiens 3 choses à prendre, sans liste. Je les répète.`],['💶',`À la boulangerie`,`Je calcule la monnaie dans ma tête avant de payer.`],['🍽️',`Mettre la table`,`Je pense à tout ce qu'il faut. Je fais un seul voyage.`],['👂',`Une consigne`,`Je la redis avec mes mots avant de commencer.`]],
@@ -1217,7 +1340,7 @@ function vqDone(k,key){const y=window.scrollY;S.vq=S.vq||{};if(S.vq[key])delete 
 /* ============ MA VIE : GÊNES DU QUOTIDIEN, PLAN, AIDES, ADAPTATION, MISSIONS ============ */
 const gA4=()=>K()?(ageG()===0?0:ageG()===1?1:2):3; // texte de la gêne : parent (6-8) · enfant (9-11) · ado · adulte
 const gA3=()=>K()?(ageG()<=1?0:1):2;               // aides et adaptations : enfant · ado · adulte
-const TIMED=['wm1','wm2','wm4','wm5','flex1','inh1','inh2','inh3','inh4']; // exercices où le temps compte
+const TIMED=['att1','att3','wm1','wm2','wm4','wm5','flex1','inh1','inh2','inh3','inh4']; // exercices où le temps compte
 // k : clé · m : fonction · t : la gêne (4 publics) · ex : exercices liés · ai : aide (3 publics) · ad : rendre plus facile (3 publics)
 const GEN=[
 {k:'g1',m:'wm',ic:'👂',t:[`Mon enfant oublie une consigne avant d'avoir fini de la faire.`,`J'oublie la consigne pendant que je la fais.`,`J'oublie une consigne longue avant d'avoir fini.`,`J'oublie ce qu'on vient de me dire, le temps de le faire ou de le noter.`],ex:['wm3','epi6'],
@@ -1264,7 +1387,22 @@ const GEN=[
  ad:[`Je range tout de suite, sans poser « en attendant ».`,`Je range tout de suite, sans poser « en attendant ».`,`Je range tout de suite, sans poser « en attendant ».`]},
 {k:'g15',m:'epi',ic:'💬',t:[`Quelques jours après, mon enfant ne se souvient plus de ses leçons ou de ce qu'on lui a raconté.`,`Quelques jours après, je ne me souviens plus de mes leçons.`,`Le lendemain ou le jour du contrôle, j'ai oublié mes cours.`,`Quelques jours après, j'ai oublié une conversation, un film ou ce que j'ai lu.`],ex:['epi4','epi1'],
  ai:[`Un cahier où je dessine ou j'écris ce qui est important.`,`Une fiche courte après chaque cours.`,`Un carnet : je note le jour même ce qui est important.`],
- ad:[`J'apprends un petit bout à la fois, plusieurs fois.`,`J'apprends en plusieurs fois courtes, pas en une seule.`,`Je demande qu'on me le répète ou qu'on me l'écrive.`]}
+ ad:[`J'apprends un petit bout à la fois, plusieurs fois.`,`J'apprends en plusieurs fois courtes, pas en une seule.`,`Je demande qu'on me le répète ou qu'on me l'écrive.`]},
+{k:'g16',m:'att',ic:'🕯️',t:[`Mon enfant décroche avant la fin d'une activité ou d'une histoire.`,`Je décroche avant la fin quand j'écoute ou quand je lis.`,`Je décroche en cours, ou quand je lis longtemps.`,`Je décroche quand je lis, j'écoute ou je travaille longtemps.`],ex:['att1','att2'],
+ ai:[`Un minuteur visible : je sais quand ça s'arrête.`,`Un minuteur sur le bureau pour travailler par petits blocs.`,`Un minuteur pour travailler par blocs courts.`],
+ ad:[`On coupe l'activité en petits morceaux, avec une pause.`,`Je travaille 20 minutes, puis je fais 5 minutes de pause.`,`Je coupe les longues tâches en blocs de 20 à 30 minutes.`]},
+{k:'g17',m:'att',ic:'🤹',t:[`Mon enfant a du mal à faire deux choses à la fois, comme écouter et écrire.`,`J'ai du mal à écouter et à écrire en même temps.`,`J'ai du mal à écouter le prof et à prendre des notes en même temps.`,`J'ai du mal à faire deux choses à la fois, comme parler en cuisinant.`],ex:['att3'],
+ ai:[`Un cahier préparé à l'avance, pour avoir moins à écrire.`,`Un plan du cours ou des notes à compléter.`,`Une seule chose à la fois : je coupe la radio ou je mets la conversation en pause.`],
+ ad:[`On le laisse finir d'écrire avant de reparler.`,`J'écoute d'abord, j'écris ensuite. Je récupère le cours si besoin.`,`Quand c'est important, je fais les choses une par une.`]},
+{k:'g18',m:'att',ic:'🔍',t:[`Mon enfant fait des erreurs d'étourderie, ou ne trouve pas ce qu'il cherche.`,`Je fais des erreurs d'étourderie.`,`Je fais des erreurs d'inattention dans mes copies.`,`Je fais des erreurs d'inattention, ou je ne trouve pas ce que je cherche.`],ex:['att2'],
+ ai:[`Une règle ou un cache pour suivre la ligne.`,`Une liste de vérification pour relire ma copie.`,`Une liste de vérification pour les papiers importants.`],
+ ad:[`Il relit avec son doigt, ligne par ligne.`,`Je garde 5 minutes à la fin pour me relire.`,`Je relis une fois, ligne par ligne, avant d'envoyer.`]},
+{k:'g19',m:'vit',ic:'🐢',t:[`Mon enfant met beaucoup de temps à faire ses devoirs ou à s'habiller.`,`Je mets beaucoup de temps à finir mes exercices.`,`Je n'ai pas le temps de finir mes contrôles.`,`Je suis plus lent qu'avant, ou plus lent que les autres.`],ex:['vit1','vit2'],
+ ai:[`Moins d'exercices, mais bien faits.`,`Le tiers-temps, s'il est prévu dans mes aménagements.`,`Plus de temps prévu dans mon planning.`],
+ ad:[`On commence par le plus important.`,`Je commence par les questions que je sais faire.`,`Je fais les tâches importantes au moment où je suis le plus en forme.`]},
+{k:'g20',m:'vit',ic:'💨',t:[`Mon enfant n'a pas le temps de recopier le tableau.`,`Je n'ai pas le temps de recopier le tableau.`,`J'ai du mal à suivre quand on parle ou qu'on écrit vite.`,`J'ai du mal à suivre une conversation rapide ou des informations qui défilent.`],ex:['vit2','vit1'],
+ ai:[`Une photocopie du tableau ou du cours.`,`Une photo du tableau, si le prof est d'accord.`,`Je demande qu'on me l'écrive ou qu'on me l'envoie.`],
+ ad:[`On lui donne les devoirs déjà écrits.`,`Je demande qu'on répète plus doucement.`,`Je demande qu'on ralentisse ou qu'on répète.`]}
 ];
 const GENK={};GEN.forEach(g=>GENK[g.k]=g);
 const myGen=()=>(S.gen||[]).map(k=>GENK[k]).filter(Boolean);
@@ -2025,7 +2163,8 @@ function gChoose(r){clearAll();queue=null;const s=!K()&&r?3:rSkin(),A=[['🌳','
 function gPick(i){const s=gCS,was=S.rwc,set=()=>{if(s===2)S.cls=i;else if(s===3)S.ath=i;else S.mas=MASC[i]};let r=null;if(was)r=gSwap(set);else set();if(s===3&&i===3){save();gTone(660,.1);return home()}S.rwc=1;save();gTone(660,.1);gTone(880,.14,.1);if(r&&!window.NOGUIDE)return gSwapMsg(r,'home()');home()}
 
 /* Lieu et objets affichés au-dessus de chaque exercice : [adulte, enfant, ado] ou une seule entrée pour tous */
-const GSET={wm1:[['À la caisse','🏪🛒🧾'],['Ma tirelire','🐷🪙✨'],['À la caisse','🏪🛒🧾']],wm2:[['Du matin au soir','🌅☀️🌙']],wm3:[['Les consignes','📋👉✅']],
+const GSET={att1:[['Le tableau des départs','🚉🚆'],['Le phare','🌊⛵'],['Le radar','📡✈️']],att2:[['Le tiroir','🗄️🔑'],['Le jardin','🌼🐞'],['La mine','⛏️💎']],att3:[['Au carrefour','🚦🚑'],['La forêt','🌳🐸'],['Le stade','🏟️🏀']],vit1:[['Le code secret','🔐🔢'],['Le code secret','🕵️🔢'],['Le code secret','🔐🔢']],vit2:[['Pareil ou pas ?','📞👀'],['Pareil ou pas ?','👀🍓'],['Pareil ou pas ?','🔤👀']],
+ wm1:[['À la caisse','🏪🛒🧾'],['Ma tirelire','🐷🪙✨'],['À la caisse','🏪🛒🧾']],wm2:[['Du matin au soir','🌅☀️🌙']],wm3:[['Les consignes','📋👉✅']],
  wm4:[['Dans le frigo','🧊🥛🥚'],['Le coffre au trésor','💰🗝️💎'],['Dans les réserves','📦🥫🧃']],wm5:[['Au téléphone','📞🔢'],['Le code secret','🔐🔢'],['Au téléphone','📱🔢']],
  flex1:[['Au carrefour','🔀🚦']],flex2:[['Plan B','🧭🗺️']],flex3:[['Ça change tout le temps','🔁🔢📅'],['Ça change tout le temps','🔁🔢🔤']],flex4:[['Le rangement','🗃️📦']],
  inh1:[['La boîte aux lettres','📬✉️'],['Le panier de fruits','🧺🍎🍌'],['Les notifications','📱🔔']],inh2:[['Dans le rayon','🏷️🛍️'],['Les gros chiffres','🔢👀']],inh3:[['Jacques a dit','🗣️🙋']],inh4:[['Au feu','🚦🚗']],
@@ -2132,6 +2271,11 @@ function gMastCard(){const s=rSkin();return `<div class="card"><h2 style="margin
 const gWhyT=()=>{const s=rSkin();return s===2?T('Votre quête','Ta quête'):s<=1?'Ta mission':'Votre objectif'};
 /* Ce que dit le guide avant chaque exercice : ce qu'on va faire, puis à quoi ça sert dans la vie. [adulte, enfant, ado (si différent)] */
 const GWHY={
+att1:["Vous allez surveiller un tableau longtemps et réagir seulement quand votre train s'affiche. Cela entraîne à rester concentré jusqu'au bout, par exemple pendant une réunion ou une longue lecture.","Tu vas surveiller la mer et réagir seulement quand le bateau pirate passe. Ça t'entraîne à rester attentif jusqu'au bout, comme quand on t'explique quelque chose.","Tu vas surveiller un radar et réagir seulement quand l'OVNI passe. Ça t'entraîne à rester concentré jusqu'au bout d'un cours ou d'un contrôle."],
+att2:["Vous allez chercher des clés cachées parmi des objets qui leur ressemblent. C'est utile pour trouver vite une information sur un document, ou ses clés dans un tiroir.","Tu vas chercher des coccinelles cachées parmi d'autres petites bêtes. Ça t'aide à repérer ce qui compte, sans te tromper.","Tu vas chercher des diamants cachés parmi des formes qui leur ressemblent. Ça t'aide à repérer vite une info, et à éviter les erreurs d'inattention."],
+att3:["Vous allez faire deux choses à la fois : réagir à l'ambulance et compter les bus. C'est utile quand il faut partager son attention, par exemple conduire en écoutant le GPS.","Tu vas faire deux choses à la fois : attraper le singe et compter les grenouilles. Ça t'aide à écouter et à écrire en même temps.","Tu vas faire deux choses à la fois : attraper la coupe et compter les ballons de basket. Ça t'aide à écouter le prof et à prendre des notes en même temps."],
+vit1:["Vous allez traduire des symboles en chiffres grâce à un code. Pas besoin de vous presser : vous essayez de battre votre propre record. Cela entraîne la vitesse à laquelle la tête traite les informations.","Tu vas traduire des images en chiffres grâce à un code secret. Pas besoin de te presser : tu essaies de battre ton propre record.","Tu vas traduire des symboles en chiffres grâce à un code secret. Pas besoin de te presser : tu essaies de battre ton propre record."],
+vit2:["Vous allez comparer deux numéros et dire s'ils sont pareils. C'est utile pour vérifier vite un numéro de téléphone ou un code, sans erreur.","Tu vas comparer deux suites de fruits et dire si elles sont pareilles. Ça t'aide à recopier vite et juste.","Tu vas comparer deux codes et dire s'ils sont pareils. Ça t'aide à recopier vite et juste, au tableau ou en contrôle."],
 wm1:["Vous allez additionner des prix de tête. C'est utile pour savoir combien vous allez payer avant d'arriver à la caisse.","Tu vas additionner des prix dans ta tête. Comme ça, tu sais si tu as assez d'argent avant de payer."],
 wm2:["Vous allez retenir des rendez-vous, puis les remettre dans l'ordre. C'est ce qui permet d'avoir sa journée en tête sans rouvrir l'agenda.","Tu vas retenir des activités, puis les remettre dans l'ordre. Ça t'aide à savoir ce qui t'attend dans ta journée."],
 wm3:["Vous allez retenir une consigne en plusieurs étapes. C'est ce qu'il faut quand on vous explique quelque chose à l'oral.","Tu vas retenir une consigne en plusieurs étapes. Ça t'aide à faire ce qu'on te demande sans qu'on te le répète."],
@@ -2162,7 +2306,7 @@ function gPath(sm){const pos=queue?QT-queue.filter(q=>EX[q]).length:0;if(!queue|
  return `<div class="g-path${sm?' sm':''}" role="img" aria-label="Exercice ${pos} sur ${QT}">${SQ.map((id,i)=>`${i?'<u></u>':''}<i class="${i<pos-1?'on':i===pos-1?'cur':''}">${i<pos-1?'✔':MODS[EX[id].mod].ic}</i>`).join('')}</div>`}
 
 /* ---- Mission dans la vraie vie proposée par le guide en fin de séance (fonction la moins entraînée) ---- */
-const GART={wm:'la mémoire de travail',flex:'la flexibilité',inh:'l\'inhibition',org:'l\'organisation',epi:'la mémoire des événements'},GDE={wm:'de mémoire de travail',flex:'de flexibilité',inh:'d\'inhibition',org:'d\'organisation',epi:'de mémoire des événements'};
+const GART={wm:'la mémoire de travail',flex:'la flexibilité',inh:'l\'inhibition',org:'l\'organisation',epi:'la mémoire des événements',att:'l\'attention',vit:'la vitesse de traitement'},GDE={wm:'de mémoire de travail',flex:'de flexibilité',inh:'d\'inhibition',org:'d\'organisation',epi:'de mémoire des événements',att:'d\'attention',vit:'de vitesse de traitement'};
 const gWeak=not=>{const c=m=>S.hist.filter(h=>EX[h.id]&&EX[h.id].mod===m).length;return Object.keys(MODS).filter(m=>m!==not).sort((a,b)=>c(a)-c(b))[0]};
 function gMisCard(){const w=gWeak(),d=pick(VQ[w][vqAud()]);
  return `<div class="card" style="background:linear-gradient(120deg,#f59e0b,#db2777);color:#fff"><h2 style="margin-top:0">🌍 ${T('Votre mission dans la vraie vie','Ta mission dans la vraie vie')}</h2>${gSay(T('Je vous propose une mission pour '+GART[w]+', la fonction que vous avez le moins entraînée ici.','Je te propose une mission pour '+GART[w]+', ce que tu as le moins entraîné ici.'))}<div class="ast" style="background:#fff;margin:8px 0"><span class="ai">${d[0]}</span><div style="flex:1"><h3>${d[1]}</h3><p>${d[2]}</p>${misBtn(d[0],d[1],d[2])}</div></div><p class="center" style="margin:0"><button class="btn lite" onclick="misPick()">${T('Voir d\'autres idées','Voir d\'autres idées')}</button></p></div>`}
@@ -2181,6 +2325,16 @@ function gMQStrip(){if(window.NOGUIDE)return '';const q=gMQ(),m=MODS[q.m],n=Math
 function gDemoDef(id){const c=h=>`<div class="card">${h}</div>`,cc=h=>`<div class="card center">${h}</div>`,th=t=>`<div class="g-th">💭 ${t}</div>`,it=(e,n,p)=>c(`<div class="big">${e}</div><div class="flash">${n}<br>${p}</div>`),
  val=`<div class="center"><button class="btn go" id="dv">✅ Valider</button></div>`,q=(h,os)=>cc(`<h3>${h}</h3>${os.map((o,i)=>`<button class="btn opt" id="o${i}">${o}</button>`).join('')}`),k=K(),y=k&&ageG()<2;
  const D={
+ att1:()=>{const tg=T('🚆 Grenoble','🏴‍☠️','🛸'),no=T('🚆 Lyon','⛵','✈️'),r=T('Je touche seulement mon train : 🚆 Grenoble','Je touche seulement le bateau pirate 🏴‍☠️','Je touche seulement l\'OVNI 🛸'),s=x=>`<div class="rule" style="background:var(--att)">${r}</div><div id="gs" class="card stim click" style="font-size:${y?'6rem':k?'4.5rem':'1.9rem'}">${x}</div>`;
+  return [[['h',s(no)],['fin','✋'],['w',1800],['fin','👆']],[['h',s(tg)],['w',700],['tap','#gs','got'],['w',900]],[['h',s(no)],['fin','✋'],['w',1300],['fin','👆'],['h',s(tg)],['w',500],['tap','#gs','got'],['w',800]]]},
+ att2:()=>{const tg=T('🔑','🐞','💎'),o=T(['🗝️','🔧','📎','✂️'],['🐝','🦋','🌼','🐛'],['🔷','💠','⚽','🔹']),cells=[o[0],o[1],tg,o[2],o[3],tg,o[1],o[0]],g=f=>cc(`<div class="att-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">${cells.map((e,i)=>`<button class="att-c${f.includes(i)?' found':''}" id="c${i}">${e}</button>`).join('')}</div><button class="btn go" id="dv">✅ J'ai fini</button>`);
+  return [[['h',g([])],['w',1600]],[['h',g([])],['w',500],['tap','#c2','found'],['w',500],['tap','#c5','found'],['w',900]],[['h',g([2,5])],['w',600],['tap','#dv'],['w',900]]]},
+ att3:()=>{const tg=T('🚑','🐵','🏆'),cn=T('🚌','🐸','🏀'),r=T('Je touche l\'ambulance 🚑 · Je compte les bus 🚌','Je touche le singe 🐵 · Je compte les grenouilles 🐸','Je touche la coupe 🏆 · Je compte les ballons 🏀'),s=x=>`<div class="rule" style="background:var(--att)">${r}</div><div id="gs" class="card stim click" style="font-size:${y?'6rem':'4.5rem'}">${x}</div>`;
+  return [[['h',s(cn)+th('1…')],['fin','✋'],['w',1500],['h',s(cn)+th('1… 2…')],['w',1500],['fin','👆']],[['h',s(tg)+th('2…')],['w',600],['tap','#gs','got'],['w',900]],[['h',q(T('Combien de bus ?','Combien de grenouilles ?','Combien de ballons de basket ?'),['1','2','3'])],['w',700],['tap','#o1','sel'],['w',900]]]},
+ vit1:()=>{const sy=T(['☀️','🌙','⭐','💧'],['🐶','🐱','🐰','🐸'],['♠️','♥️','🔺','⭐']),key=`<div class="vit-key">${sy.map((x,j)=>`<span><b>${x}</b><i>${j+1}</i></span>`).join('')}</div>`,s=r=>c(`${key}<div class="vit-sym">${sy[r]}</div><div class="vit-nums">${sy.map((_,j)=>`<button id="b${j}">${j+1}</button>`).join('')}</div>`);
+  return [[['h',s(2)],['w',1800]],[['h',s(2)+th(sy[2]+' = 3')],['w',800],['tap','#b2'],['w',700]],[['h',s(0)],['w',700],['tap','#b0'],['w',900]]]},
+ vit2:()=>{const P=T([['06 12 48 73','06 12 48 73'],['04 57 21 90','04 57 12 90']],[['🍎 🍌 🍓','🍎 🍌 🍓'],['🍇 🍐 🍊','🍇 🍊 🍐']],[['X7K2','X7K2'],['M4PZ','M4ZP']]),s=p=>cc(`<div class="vit-pair"><div>${p[0]}</div><div>${p[1]}</div></div><div class="vit-yn"><button id="ys" style="background:#16a34a">✅ Pareil</button><button id="no" style="background:#e11d48">✖️ Pas pareil</button></div>`);
+  return [[['h',s(P[0])],['w',1800]],[['h',s(P[0])],['w',600],['tap','#ys'],['w',900]],[['h',s(P[1])+th(T('48 ≠ 12…','🍐 ≠ 🍊…','PZ ≠ ZP…'))],['w',900],['tap','#no'],['w',900]]]},
  wm1:()=>{const a=k?['🎈','Ballon','2,00 €']:['☕','Café','3,00 €'],b=k?['🖍️','Feutres','3,00 €']:['🥖','Pain','1,50 €'],t=k?'5,00':'4,50';
   return [[['h',it(...a)],['w',1300],['h',c('<div class="big">➕</div>')],['w',400],['h',it(...b)],['w',1300]],
    [['h',it(...a)+th(a[2])],['w',1400],['h',it(...b)+th(a[2]+' + '+b[2]+' = '+t+' €')],['w',1900]],
@@ -2314,7 +2468,9 @@ function gGenCard(){const G=myGen(),par=gA4()===0,d=Math.floor((Date.now()-(S.ge
 
 /* ---- Chaque fonction cognitive a sa petite scène : ce qu'elle fait dans la vie de tous les jours ---- */
 function gFnDemo(k){const c=h=>`<div class="card center">${h}</div>`,th=t=>`<div class="g-th">💭 ${t}</div>`,kd=K(),big=(e,t)=>c(`<div class="big">${e}</div><div class="flash" style="font-size:1.5rem">${t}</div>`);
- return {wm:[['h',big('🔢',kd?'Le code du cadenas : 4 7 2':'Le code de la porte : 4 7 2')],['w',1700],['h',big('🙈','Le code est caché')+th('4… 7… 2…')],['w',1700],['h',c(`<h3>Le code ?</h3><p><input class="num" id="d1" type="text" readonly></p>`)],['txt','#d1','472'],['w',1200]],
+ return {att:[['h',big('📖',kd?'On te lit une histoire':'Un long article à lire')],['w',1700],['h',big('📱','Bip ! Une notification')+th(kd?'Je reste avec l\'histoire':'Je reste sur ma lecture')],['w',1900],['h',big('✅',kd?'Écoutée jusqu\'au bout !':'Lu jusqu\'au bout')],['w',1400]],
+  vit:[['h',big('🪧',kd?'Le tableau va être effacé':'Un panneau au bord de la route')],['w',1600],['h',big('⚡','…')+th(kd?'Je lis, je recopie':'Je lis : « Sortie 12 »')],['w',1700],['h',big('✅',kd?'Recopié à temps':'Lu avant de le dépasser')],['w',1400]],
+  wm:[['h',big('🔢',kd?'Le code du cadenas : 4 7 2':'Le code de la porte : 4 7 2')],['w',1700],['h',big('🙈','Le code est caché')+th('4… 7… 2…')],['w',1700],['h',c(`<h3>Le code ?</h3><p><input class="num" id="d1" type="text" readonly></p>`)],['txt','#d1','472'],['w',1200]],
   flex:[['h',big('🚧',kd?'Il pleut : la sortie est annulée':'La rue est barrée')],['w',1800],['h',big('🤔','…')+th(kd?'Je trouve un autre jeu':'Je prends un autre chemin')],['w',1900],['h',big(kd?'🎲':'↪️',kd?'Un jeu de société !':'Par l\'autre rue')],['w',1500]],
   inh:[['h',big('🙋',kd?'« Quelle est la couleur… »':'« Pouvez-vous me dire… »')],['fin','✋'],['w',1700],['h',big('👂',kd?'« … du ciel ? »':'« … l\'heure du rendez-vous ? »')+th('J\'attends la fin de la question')],['w',1900],['fin','👆'],['h',big('✅',kd?'« Bleu ! »':'« À 14 h. »')],['w',1400]],
   org:[['h',c(`<h3>🎯 ${kd?'Préparer mon cartable':'Préparer un repas'}</h3><button class="btn opt" id="o0">${kd?'Regarder l\'emploi du temps':'Faire la liste'}</button>`)],['w',900],['h',c(`<h3>🎯 ${kd?'Préparer mon cartable':'Préparer un repas'}</h3><button class="btn opt sel" id="o0">1. ${kd?'Regarder l\'emploi du temps':'Faire la liste'}</button><button class="btn opt" id="o1">${kd?'Prendre les bons cahiers':'Acheter'}</button>`)],['w',900],['tap','#o1','sel'],['set','#o1','2. '+(kd?'Prendre les bons cahiers':'Acheter')],['h',c(`<h3>🎯 ${kd?'Préparer mon cartable':'Préparer un repas'}</h3><button class="btn opt sel">1. ${kd?'Regarder l\'emploi du temps':'Faire la liste'}</button><button class="btn opt sel">2. ${kd?'Prendre les bons cahiers':'Acheter'}</button><button class="btn opt sel">3. ${kd?'Fermer le cartable':'Cuisiner'}</button>`)],['w',1600]],
@@ -2337,7 +2493,7 @@ function gBuildSession(){const n=(ageG()===0||(!K()&&S.ageA===3))?4:5,G=myGen(),
  const P=shuffle(pri).sort((a,b)=>last(a[0])-last(b[0])),add=p=>{q.push(p[0]);SWHY[p[0]]=p[1]},gs=()=>Object.values(SWHY);
  P.forEach(p=>{if(q.length<4&&!gs().includes(p[1])&&!q.slice(1).some(x=>EX[x].mod===EX[p[0]].mod))add(p)});/* une gêne, un exercice */
  P.forEach(p=>{if(q.length<3&&!q.includes(p[0]))add(p)});/* peu de gênes : un deuxième exercice */
- ['wm','flex','inh','org','epi'].forEach(m=>{if(q.length<n&&!q.slice(1).some(x=>EX[x].mod===m)){const c=shuffle(idsOf(m).filter(x=>!q.includes(x))).sort((a,b)=>last(a)-last(b));if(c.length)q.push(c[0])}});
+ shuffle(['wm','flex','inh','org','epi','att','vit']).forEach(m=>{if(q.length<n&&!q.slice(1).some(x=>EX[x].mod===m)){const c=shuffle(idsOf(m).filter(x=>!q.includes(x))).sort((a,b)=>last(a)-last(b));if(c.length)q.push(c[0])}});
  while(q.length<n){const c=shuffle(Object.keys(EX).filter(x=>!q.includes(x)));q.push(c[0])}
  return q}
 function gStartQueue(min){queue=gBuildSession().concat(['recall','end']);QT=queue.filter(q=>EX[q]).length;SQ=queue.filter(q=>EX[q]);pmStart(min);nextInQueue()}
@@ -2410,6 +2566,7 @@ const gWords=(all,found)=>`<div class="g-wd">${all.map(w=>found.includes(w)?`<sp
    (numéro suivant, date, phrases courtes, puis 'c' pour une correction ou 'n' pour une nouveauté). Le guide l'annonce alors
    à chaque personne, une seule fois, à sa prochaine ouverture. */
 const NQNEWS=[
+ [7,'29 novembre 2026',['Deux nouvelles familles d\'exercices : l\'attention (rester concentré, chercher, faire deux choses à la fois) et la vitesse de traitement (battre son propre record, sans se presser).'],'n'],
  [6,'29 novembre 2026',['Une petite faute d\'orthographe, un pluriel oublié ou un nombre écrit en chiffres ne fait plus compter une réponse comme fausse : on entraîne la mémoire, pas l\'orthographe.'],'c'],
  [5,'29 novembre 2026',['On peut continuer sa partie sur un autre appareil sans fichier : il suffit de viser un QR code avec le téléphone, ou de s\'envoyer un lien.'],'n'],
  [4,'27 novembre 2026',['On peut sauvegarder sa partie dans un fichier, depuis « Mon suivi », et la reprendre sur un autre appareil.','Une gêne du quotidien qui gêne beaucoup moins devient une victoire, et on en choisit une nouvelle.']],
