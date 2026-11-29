@@ -2438,12 +2438,14 @@ function gSpeak(){const b=document.getElementById('gtx');if(gQuiet){gQuiet=0;ret
 let gTI=null,gTS=0;
 function gIcon(h,def){const t=h.replace(/<[^>]+>/g,' ').toLowerCase(),R=[[/cloche/,'🔔'],[/stop|ne (touch|cliqu|répond|tap)\S*( à)? (pas|rien)|sauf|piège|inutile/,'✋'],[/\btap|écri|\bnote|saisi/,'⌨️'],[/touch|cliqu|appu|choisi|sélectionn|coche/,'👆'],[/chrono|vite|rapide|le temps/,'⏱️'],[/additionn|calcul|\bcompte|total/,'➕'],[/retien|mémoris|en tête|rappel|souvien|retrouv|par cœur/,'🧠'],[/histoire|imagin|invent|\bimage/,'💭'],[/écout|entend/,'👂'],[/ordre|rang|class|\btri|étape/,'🔢'],[/chang|règle/,'🔀'],[/\blis|lire|regard|observ|passent|apparaî|affich|montr/,'👀'],[/à la fin|ensuite|puis/,'🏁']];
  const r=R.find(x=>x[0].test(t));return r?r[1]:def}
-function play(id,st){clearAll();TRIAL=false;PRED=null;const ex=EX[id],m=MODS[ex.mod],L=lvOf(id),x=CONS[id](L),F=x.f.filter(Boolean),known=S.hist.some(h=>h.id===id);
- const P=[...(queue?[['fn']]:[]),['but'],...F.map((s,i)=>['st',i]),['ok']],N=P.length;/* en séance : la fonction, puis la quête, puis les étapes. Hors séance, la fonction est déjà expliquée dans le chapitre. *//* la fonction d'abord, puis la quête, puis les étapes */
+const COMPACT=['wm4','epi1','flex1'];
+function play(id,st){clearAll();TRIAL=false;PRED=null;const ex=EX[id],m=MODS[ex.mod],L=lvOf(id),x=CONS[id](L),F=x.f.filter(Boolean),known=S.hist.some(h=>h.id===id),cp=COMPACT.includes(id);
+ const P=cp?[['but'],['all'],['ok']]:[...(queue?[['fn']]:[]),['but'],...F.map((s,i)=>['st',i]),['ok']],N=P.length;/* en séance : la fonction, puis la quête, puis les étapes. Hors séance, la fonction est déjà expliquée dans le chapitre. *//* la fonction d'abord, puis la quête, puis les étapes */
  if(st!=null)gTS=st;else if(gTI!==id)gTS=window.NOGUIDE?N-1:0;gTI=id;gTS=Math.max(0,Math.min(N-1,gTS));const k=P[gTS],last=gTS===N-1;
  const vis=(ic,lab)=>`<div class="g-tv" style="--c:${m.c}"><span>${ic}</span>${lab?`<b class="g-t">${lab}</b>`:''}</div>`;
  let body='',dm=null,fd=null;
- if(k[0]==='but')body=`<div class="card g-quest" style="background:${m.c};color:#fff;text-align:center;margin-top:0">${gPath()}<div style="font-size:3.4rem;line-height:1.15">${ex.ic}</div><h2 style="margin:.1em 0;font-size:1.9rem">${ex.n()}</h2></div>${gSay(gWhy(id),gWhyT(),'gtx')}${gWhyGen(id)}`;
+ if(k[0]==='but')body=`<div class="card g-quest" style="background:${m.c};color:#fff;text-align:center;margin-top:0">${gPath()}<div style="font-size:3.4rem;line-height:1.15">${ex.ic}</div><h2 style="margin:.1em 0;font-size:1.9rem">${ex.n()}</h2>${cp?`<p style="margin:.2em 0 0;font-weight:700">${m.ic} ${m.n} : ${m.sub()}</p>`:''}</div>${gSay(gWhy(id),gWhyT(),'gtx')}${gWhyGen(id)}`;
+ else if(k[0]==='all'){dm=gDemoDef(id);body=gSay(`<ol style="margin:0;padding-left:1.2em">${F.map(f=>`<li style="margin:0 0 4px">${f}</li>`).join('')}</ol>`,'Comment faire','gtx')+(dm?gDemoHTML(id):'')}
  else if(k[0]==='fn')body=vis(m.ic,'')+gSay(m.topo(),m.n,'gtx');
  else if(k[0]==='st'){dm=gDemoDef(id);const sy=gSay(F[k[1]],x.r?T('À savoir','À savoir'):'Comment faire'+(F.length>1?' ('+(k[1]+1)+' sur '+F.length+')':''),'gtx');body=dm?sy+gDemoHTML(id):vis(gIcon(F[k[1]],ex.ic),'')+sy}
  else body=vis('🏁','')+gSay(gOk(x),'Pour réussir','gtx')+`<div class="cbox" style="background:#fff7ed;border:3px solid #fdba74"><b style="font-size:1.1rem">⚙️ La difficulté : niveau ${L} sur 8</b> ${dots(L)}<br>${T('NeuroQuête la règle tout seul. Vous pouvez aussi la changer :','NeuroQuête la règle tout seul. Tu peux aussi la changer :')}<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 0"><button class="btn lite" style="padding:9px 6px;margin:0" id="lm"${L<=1?' disabled':''}>➖ Plus facile</button><button class="btn lite" style="padding:9px 6px;margin:0" id="lp"${L>=8?' disabled':''}>➕ Plus difficile</button>${TIMED.includes(id)?`<button class="btn lite" style="padding:9px 6px;margin:0;grid-column:1 / 3${S.slow?';background:#bae6fd':''}" id="sl">🐢 Plus de temps pour répondre : ${S.slow?'OUI ✔':'non'}</button>`:''}</div></div>`;
@@ -2456,7 +2458,7 @@ function play(id,st){clearAll();TRIAL=false;PRED=null;const ex=EX[id],m=MODS[ex.
  if($('nx'))$('nx').onclick=()=>playCons(id);
  if($('lm')){$('lm').onclick=()=>setLv(id,-1);$('lp').onclick=()=>setLv(id,1)}
  if($('sl'))$('sl').onclick=()=>{const y=window.scrollY;S.slow=S.slow?0:1;save();gQuiet=1;play(id);window.scrollTo(0,y)};
- if(dm)gDemoRun(dm[gDemoMap(id,F,k[1])]||dm[1]);if(fd)gDemoRun(fd);
+ if(dm)gDemoRun(k[0]==='all'?dm[0].concat(dm[1],dm[2]):(dm[gDemoMap(id,F,k[1])]||dm[1]));if(fd)gDemoRun(fd);
  gSpeak()}
 
 /* ---- Gênes quotidiennes : demandées une fois, juste après le prénom ; ensuite elles se mettent à jour dans « Mon suivi » ---- */
