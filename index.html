@@ -735,7 +735,7 @@ att1:{mod:'att',ic:'🔭',n:()=>T('Le tableau des départs','Le bateau pirate','
   box.onclick=hit;keyH=e=>{if(e.code==='Space'){e.preventDefault();hit()}};
   const next=()=>{if(i>=N){cur=null;return done(tgN>0&&hits/tgN>=.85&&fa<=2,`${hits} ${T('trains repérés','bateaux pirates repérés','OVNI repérés')} sur ${tgN} · ${fa} clic(s) à tort (objectif : 2 au maximum).<br><small>${T('1re moitié','1re moitié')} : ${h1[0]} / ${h1[1]} · 2e moitié : ${h2[0]} / ${h2[1]}</small>`)}
    const isT=TS.has(i),half=i>=N/2;i++;cur={t:isT,h:half};resp=false;if(isT){tgN++;(half?h2:h1)[1]++}box.classList.remove('got');box.textContent=isT?tg:pick(pool);pg.textContent=i+' / '+N;
-   later(()=>{box.textContent='';later(()=>{cur=null;next()},400)},dur)};
+   later(()=>{box.textContent='';later(()=>{cur=null;later(next,rnd(0,1000))},400)},dur)};
   later(next,900)}},
 att2:{mod:'att',ic:'🔎',n:()=>T('Cherche et trouve','Cherche et trouve'),
  run(st,L,done){const ado=K()&&ageG()>=2,tg=ado?'💎':K()?'🐞':'🔑',nm=T('clés','coccinelles','diamants'),
@@ -2858,7 +2858,7 @@ window.addEventListener('load',()=>setTimeout(nqLocal,50));
 /* grilles à 3 colonnes : si un mot ne tient pas dans sa case, on passe à 2 colonnes (jamais de mot coupé) */
 (()=>{let q=0;const fit=()=>{q=0;document.querySelectorAll('.g3:not([data-fit])').forEach(d=>{d.dataset.fit=1;if([...d.children].some(b=>b.scrollWidth>b.clientWidth+1)){d.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';if([...d.children].some(b=>b.scrollWidth>b.clientWidth+1)){d.style.gridTemplateColumns='1fr'}}})};new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(fit)}}).observe(document.body,{childList:true,subtree:true})})();
 </script>
-<script>window.NQB='nq-a4af969e';
+<script>window.NQB='nq-60dcbe0b';
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 /* Si une nouvelle version est mise en ligne pendant que NeuroQuête est ouvert, un bandeau le dit. */
 function nqChk(){if(location.protocol!=='https:'||document.getElementById('nq-up')||Date.now()<(window.nqLater||0))return;
