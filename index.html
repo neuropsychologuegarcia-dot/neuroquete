@@ -499,7 +499,7 @@ body:has(#pm[style*="flex"]) #app{padding-top:62px}
 .g-prev li{margin:2px 0}
 .g-tipbox{background:#fef9c3;border:3px solid #f59e0b;border-radius:16px;padding:8px 12px;margin:8px 0;font-size:1.02rem;color:#1e1b4b}
 .g-tipbar{background:#fef9c3;border:3px solid #f59e0b;border-radius:14px;padding:6px 12px;font-weight:800;margin:0 0 8px;text-align:center;color:#1e1b4b}
-</style>
+.g-hud>.g-pill{align-self:flex-start;margin-top:3px}.rx-band{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;border:3px solid #fff;border-radius:18px;background:linear-gradient(120deg,#0891b2,#22c55e);color:#fff;font-size:1.05rem;padding:10px 14px;box-shadow:0 4px 0 rgba(10,4,40,.35);cursor:pointer;font-family:inherit}</style>
 </head>
 <body>
 <div id="app"></div><div id="fb"></div><div id="pm"><span></span><button onclick="pmClick()">🔔</button></div>
@@ -1530,7 +1530,7 @@ const tile=(bg,fn,ic,ti,sub)=>`<button class="mod" style="background:${bg}" oncl
 function exos(){clearAll();queue=null;setTimeout(()=>gTourPage('exos'),500);
  app.innerHTML=tabs('exos')+`${ban('🏋️ Je choisis mes exercices','linear-gradient(120deg,#7c3aed,#2563eb)',T('Touchez ce que vous voulez entraîner.','Touche ce que tu veux entraîner.'))}<div class="g2">${Object.entries(MODS).map(([k,m])=>tile(m.c,`openMod('${k}')`,m.ic,m.n,m.sub()+'<br>'+dots(gMast(k)))).join('')}${S.last?tile('#1d4ed8','recallLast()','🔁','La liste, plus tard','Liste apprise il y a '+ago(S.last.t)):''}</div>`}
 function vie(){clearAll();queue=null;const G=myGen();setTimeout(()=>gTourPage('vie'),500);
- app.innerHTML=tabs('vie')+`${ban('🌍 Vie quotidienne','linear-gradient(120deg,#be185d,#f59e0b)',T('Ce qui aide le plus, c\'est ce que vous faites en dehors de l\'écran.','Ce qui aide le plus, c\'est ce que tu fais en dehors de l\'écran.'))}<div class="g2">${tile('#be123c',G.length?'plan()':'genForm()','🎯',G.length?'Mon plan':'Mes gênes quotidiennes',G.length?'Mes gênes et mes solutions':'Choisir mes priorités')}${tile('#b45309','misPick()','⭐','Ma mission','Une chose à faire chaque jour')}${tile('#0369a1','aids()','🧰','Mes aides','Agenda, alarmes, listes…')}${tile('#047857','adapt()','🔧','Rendre plus facile','Quand une tâche est trop dure')}${tile('#be185d','vq()','💡','Des idées','À faire chaque jour, par fonction')}</div>`}
+ app.innerHTML=tabs('vie')+`${ban('🌍 Vie quotidienne','linear-gradient(120deg,#be185d,#f59e0b)',T('Ce qui aide le plus, c\'est ce que vous faites en dehors de l\'écran.','Ce qui aide le plus, c\'est ce que tu fais en dehors de l\'écran.'))}<div class="g2">${tile('#0891b2','relaxHome()','🌿','Pause détente','Respirer, se détendre')}${tile('#be123c',G.length?'plan()':'genForm()','🎯',G.length?'Mon plan':'Mes gênes quotidiennes',G.length?'Mes gênes et mes solutions':'Choisir mes priorités')}${tile('#b45309','misPick()','⭐','Ma mission','Une chose à faire chaque jour')}${tile('#0369a1','aids()','🧰','Mes aides','Agenda, alarmes, listes…')}${tile('#047857','adapt()','🔧','Rendre plus facile','Quand une tâche est trop dure')}${tile('#be185d','vq()','💡','Des idées','À faire chaque jour, par fonction')}</div>`}
 
 /* ---- Ce qui me gêne : choix de 1 à 3 difficultés du quotidien ---- */
 function genForm(){clearAll();queue=null;const a=gA4(),sel=new Set(S.gen||[]),par=a===0,M=Object.entries(MODS);let st=0;
@@ -2225,7 +2225,7 @@ function sceneHTML(){gInit();const s=rSkin(),p=palOf(S.xp),nx=PAL()[p],pv=p?PAL(
  return `<div class="g-scn"><svg viewBox="0 0 400 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s===2?gAdo():s===3?gAdult():gKid()}</svg>
  <div class="g-hud"><button class="g-me rw" onclick="rewards()" aria-label="Voir mes récompenses"><span class="ra">${avatar()}</span><span style="flex:1;min-width:0"><span class="g-t">${palName()}${gStars()}</span><span class="g-bar"><i style="width:${pc}%"></i></span></span></button><span class="g-pill">${S.xp||0} ${unitI()}</span>${st.cur>1?`<span class="g-pill">🔥 ${st.cur}</span>`:''}</div>
  <button class="g-rb g-snd" onclick="gMute(event)" aria-label="Couper ou remettre les sons">${S.mute?'🔇':'🔊'}</button>
- ${g?`<button class="g-rb g-help" onclick="gTourPage('home',1)" aria-label="Demander à ${g.n}">${g.s}</button>`:''}</div>${gNewsStrip()}${gMQStrip()}`}
+ ${g?`<button class="g-rb g-help" onclick="gTourPage('home',1)" aria-label="Demander à ${g.n}">${g.s}</button>`:''}</div>${gNewsStrip()}`}
 
 /* Le guide dit une phrase dans la page (sans fenêtre) ; id facultatif pour la bulle */
 /* Bouton pour couper ou remettre les petits sons du guide et des récompenses, présent sur chaque bulle */
@@ -2610,18 +2610,20 @@ function gMisIntro(st){const c=h=>`<div class="card">${h}</div>`,idea=(on)=>`<di
 function gTourDef(p){const s=rSkin(),u=unitN(2),t=T;
  if(p==='home')return [[gIntro()[0],null],
   [s===2?t('Ici, votre rang et vos éclairs. Chaque exercice en rapporte, même raté. Touchez pour voir votre aventurier et vos capacités maîtrisées.','Ici, ton rang et tes éclairs. Chaque exercice en rapporte, même raté. Touche pour voir ton aventurier et tes capacités maîtrisées.'):s===3?'Ici, votre progression. Chaque exercice vous rapporte des '+u+', même quand il est raté. Touchez pour voir votre récompense.':s===1?'Ici, tu vois ta créature et tes étoiles. Chaque jeu t\'en fait gagner, même si tu te trompes. Touche pour voir comment elle grandit.':'Ici, tu vois ton ami et tes étoiles. Chaque jeu t\'en fait gagner, même si tu te trompes. Touche pour voir ses cadeaux.',['.g-me',0]],
-  [t('Chaque semaine, je vous donne un objectif : réussir trois exercices d\'une même fonction.','Chaque semaine, je te donne un défi : réussir trois exercices du même genre.'),['.g-mq',0]],
+  [t('Quand vous vous sentez stressé ou tendu, venez ici : une pause détente de quelques minutes pour souffler.','Quand tu te sens stressé ou énervé, viens ici : une pause détente de quelques minutes pour souffler.'),['.rx-band',0]],
   [t('Votre séance du jour est ici. Elle dure environ 20 minutes.','Ta séance du jour est ici. Elle dure environ 20 minutes.'),['.card.stp',0]],
   [t('En dessous, votre mission dans la vraie vie. C\'est une petite chose à faire chaque jour, sans écran.','En dessous, ta mission dans la vraie vie. C\'est une petite chose à faire chaque jour, sans écran.'),['.card.stp',1]],
+  [t('Chaque semaine, je vous donne un objectif : réussir trois exercices d\'une même fonction.','Chaque semaine, je te donne un défi : réussir trois exercices du même genre.'),['.g-mq',0]],
   [t('En bas, cinq boutons : l\'accueil, les exercices au choix, la vie quotidienne, votre suivi et vos récompenses.','En bas, cinq boutons : l\'accueil, les exercices au choix, la vie quotidienne, ton suivi et tes récompenses.'),['.tabs.nav',0]]];
  if(p==='exos')return [[t('Ici, vous choisissez vous-même ce que vous voulez entraîner. Chaque carte est une fonction du cerveau.','Ici, tu choisis toi-même ce que tu veux entraîner. Chaque carte est une fonction du cerveau.'),['.g2 .mod',0]],
   [t('Les points orange montrent votre niveau dans cette fonction.','Les points orange montrent ton niveau dans cette fonction.'),['.g2 .mod .lv',0]],
   [t('Touchez une carte : je vous explique la fonction, puis vous choisissez un exercice.','Touche une carte : je t\'explique la fonction, puis tu choisis un exercice.'),['.g2 .mod',1]]];
  if(p==='vie')return [[t('Ici, on sort de l\'écran. Ce que vous faites dans la vraie vie compte plus que les exercices.','Ici, on sort de l\'écran. Ce que tu fais dans la vraie vie compte plus que les exercices.'),null],
-  [myGen().length?t('Votre plan : vos gênes, et ce que NeuroQuête vous propose pour chacune.','Ton plan : ce qui te gêne, et ce que NeuroQuête te propose pour ça.'):t('Commencez par indiquer vos gênes quotidiennes.','Commence par dire ce qui te gêne.'),['.g2 .mod',0]],
-  [t('Votre mission : une seule petite chose, à faire chaque jour.','Ta mission : une seule petite chose, à faire chaque jour.'),['.g2 .mod',1]],
-  [t('Vos aides : l\'agenda, les alarmes, les listes. Elles soulagent la mémoire.','Tes aides : l\'agenda, les alarmes, les listes. Elles soulagent ta mémoire.'),['.g2 .mod',2]],
-  [t('Et là, comment rendre une tâche plus facile, et des idées à faire chaque jour.','Et là, comment rendre une tâche plus facile, et des idées à faire chaque jour.'),['.g2 .mod',3]]];
+  [t('La pause détente : quelques minutes pour respirer et se détendre, quand le stress monte.','La pause détente : quelques minutes pour respirer et te détendre, quand tu es stressé ou énervé.'),['.g2 .mod',0]],
+  [myGen().length?t('Votre plan : vos gênes, et ce que NeuroQuête vous propose pour chacune.','Ton plan : ce qui te gêne, et ce que NeuroQuête te propose pour ça.'):t('Commencez par indiquer vos gênes quotidiennes.','Commence par dire ce qui te gêne.'),['.g2 .mod',1]],
+  [t('Votre mission : une seule petite chose, à faire chaque jour.','Ta mission : une seule petite chose, à faire chaque jour.'),['.g2 .mod',2]],
+  [t('Vos aides : l\'agenda, les alarmes, les listes. Elles soulagent la mémoire.','Tes aides : l\'agenda, les alarmes, les listes. Elles soulagent ta mémoire.'),['.g2 .mod',3]],
+  [t('Et là, comment rendre une tâche plus facile, et des idées à faire chaque jour.','Et là, comment rendre une tâche plus facile, et des idées à faire chaque jour.'),['.g2 .mod',4]]];
  if(p==='progress')return [[t('Voici votre suivi. En haut, vos gênes quotidiennes : vous pouvez les modifier ou faire le point.','Voici ton suivi. En haut, ce qui te gêne : tu peux le modifier ou faire le point.'),['.card[style*="be123c"]',0]],
   [t('Ici, vos jours d\'entraînement, vos séances et vos exercices.','Ici, tes jours d\'entraînement, tes séances et tes exercices.'),['.grid',0]],
   [t('Plus bas, ce qui vous aide le plus, et vos progrès exercice par exercice.','Plus bas, ce qui t\'aide le plus, et tes progrès exercice par exercice.'),null]];
@@ -2740,11 +2742,11 @@ function home(){clearAll();queue=null;MB=[];if(pm)pmStop();if(!S.profile)return 
  const G=myGen(),a=gA4(),ses=S.sesDay===DAY();let first='';
  if(!G.length)first=stepBox('#be123c',false,a===0?'Parent : les gênes quotidiennes de mon enfant':'Mes gênes quotidiennes',`<p style="font-size:1.15rem;margin:0 0 10px">${a===0?'NeuroQuête choisira les exercices pour votre enfant. 2 minutes, une seule fois.':T('NeuroQuête choisira les exercices pour vous. 2 minutes, une seule fois.','NeuroQuête choisira les exercices pour toi. 2 minutes, une seule fois.')}</p><button class="btn go" style="width:100%;margin:0" onclick="genForm()">▶ Commencer</button>`,'🎯');
  else if(Date.now()-(S.genPt||S.genT||Date.now())>6048e5)first=stepBox('#7c3aed',false,'Le point sur mes gênes',`<p style="font-size:1.15rem;margin:0 0 10px">${a===0?'Parent : est-ce que cela gêne toujours autant votre enfant ? 1 minute.':T('Est-ce que cela vous gêne toujours autant ? 1 minute.','Est-ce que ça te gêne toujours autant ? 1 minute.')}</p><button class="btn go" style="width:100%;margin:0" onclick="genPoint()">▶ Répondre</button>`,'📊');
- applyTheme();app.innerHTML=tabs('home')+`${gBar()}${sceneHTML()}${gainsHTML()}${newsHTML()}
+ applyTheme();app.innerHTML=tabs('home')+`${gBar()}${sceneHTML()}<button class="rx-band" onclick="relaxHome()"><span style="font-size:2.1rem">🌿</span><span style="flex:1;text-align:left"><b style="font-size:1.2rem">Pause détente</b><br><small>${T('Stressé, tendu ? 2 à 5 minutes pour souffler.','Stressé, énervé ? 2 à 5 minutes pour souffler.')}</small></span><span style="font-size:1.4rem">▶</span></button>${gainsHTML()}${newsHTML()}
  <div class="g-ttl g-t">${rSkin()===2?T('Vos quêtes du jour','Tes quêtes du jour'):'Aujourd\'hui'}</div><p class="g-sub">${T('À faire dans l\'ordre, de haut en bas.','À faire dans l\'ordre, de haut en bas.')}</p>
  ${stepBox('#4f46e5',ses,'Ma séance du jour',`<p style="font-size:1.15rem;margin:0 0 10px">${ses?T('Séance faite aujourd\'hui. À demain !','Séance faite aujourd\'hui. À demain !'):T('5 exercices sur l\'écran. Environ 20 minutes.','5 exercices sur l\'écran. Environ 20 minutes.')}<br><small>${gSesFor()}</small></p><button class="btn${ses?' lite':' go'}" style="width:100%;margin:0" onclick="startSession()">${ses?'Refaire une séance':'▶ Commencer ma séance'}</button>`,'⭐')}
  ${misCard()}
- ${stepBox('#0d9488',false,T('Pause détente','Pause détente'),`<p style="font-size:1.15rem;margin:0 0 10px">${T('Quand vous êtes stressé ou tendu : 2 à 5 minutes pour respirer et se détendre.','Quand tu es stressé ou énervé : 2 à 5 minutes pour respirer et te détendre.')}</p><button class="btn go" style="width:100%;margin:0" onclick="relaxHome()">🌿 ${T('Faire une pause','Faire une pause')}</button>`,'🌿')}
+ ${gMQStrip()}
 
  <p class="foot"><a href="#" onclick="gNewsAll();return false">✨ Les nouveautés</a> · <a href="#" onclick="gAbout();return false">ℹ️ À propos</a></p>${CREDIT}`;
  const mw=document.getElementById('mw');if(mw)mw.onclick=e=>{e.preventDefault();const x=curMis();misWhen(x.ic,x.ti,x.tx)}}
@@ -2953,7 +2955,7 @@ window.addEventListener('load',()=>setTimeout(nqLocal,50));
 /* grilles à 3 colonnes : si un mot ne tient pas dans sa case, on passe à 2 colonnes (jamais de mot coupé) */
 (()=>{let q=0;const fit=()=>{q=0;document.querySelectorAll('.g3:not([data-fit])').forEach(d=>{d.dataset.fit=1;if([...d.children].some(b=>b.scrollWidth>b.clientWidth+1)){d.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';if([...d.children].some(b=>b.scrollWidth>b.clientWidth+1)){d.style.gridTemplateColumns='1fr'}}})};new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(fit)}}).observe(document.body,{childList:true,subtree:true})})();
 </script>
-<script>window.NQB='nq-bdad539d';
+<script>window.NQB='nq-1b81e5ed';
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 /* Si une nouvelle version est mise en ligne pendant que NeuroQuête est ouvert, un bandeau le dit. */
 function nqChk(){if(location.protocol!=='https:'||document.getElementById('nq-up')||Date.now()<(window.nqLater||0))return;
