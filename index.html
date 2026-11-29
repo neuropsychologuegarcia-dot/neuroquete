@@ -515,7 +515,7 @@ const num=s=>{s=String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').
  return parseFloat(s.replace(/\s/g,'').replace(',','.').replace(/[^0-9.\-]/g,''))};
 let timers=[],keyH=null,sayId=0;
 const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t};
-const clearAll=()=>{try{if(typeof speechSynthesis!=='undefined')speechSynthesis.cancel()}catch(e){}applyTheme();gCur='';if(typeof gPoint==='function'&&document.getElementById('gpt'))gPoint(null);window.scrollTo(0,0);sayId++;try{speechSynthesis.cancel()}catch(e){}timers.forEach(clearTimeout);timers=[];keyH=null;fbEl.className=''};
+const clearAll=()=>{applyTheme();gCur='';if(typeof gPoint==='function'&&document.getElementById('gpt'))gPoint(null);window.scrollTo(0,0);sayId++;try{speechSynthesis.cancel()}catch(e){}timers.forEach(clearTimeout);timers=[];keyH=null;fbEl.className=''};
 document.addEventListener('keydown',e=>{if(keyH)keyH(e)});
 function flashFb(ok){fbEl.textContent=ok?'✔':'✘';fbEl.className='on '+(ok?'ok':'ko');setTimeout(()=>{fbEl.className=''},ok?220:520)}
 
@@ -535,7 +535,7 @@ const KB=(k,t)=>ageG()>=2?t:k; // banque enfants (6-11) ou ados (12-17)
 const Y=()=>K()&&ageG()===0; // 6-8 ans : pas d'écriture
 const ageG=()=>!K()?3:S.age<=8?0:S.age<=11?1:S.age<=14?2:3; // tranche d'âge : 6-8, 9-11, 12-14, 15+
 const AGES=['18-39 ans','40-59 ans','60-74 ans','75 ans et plus'];
-const tf=()=>(S.slow?1.4:1)*(TRIAL?1.3:1)*(K()?[1.7,1.35,1.15,1][ageG()]:[1,1.1,1.25,1.5][S.ageA||0]); // temps accordé, plus large pour les plus jeunes
+const tf=()=>(S.slow?1.4:1)*(K()?[1.7,1.35,1.15,1][ageG()]:[1,1.1,1.25,1.5][S.ageA||0]); // temps accordé, plus large pour les plus jeunes
 
 /* ============ BANQUES DE DONNÉES ============ */
 // [emoji, nom, prix min, prix max, se mange ?]
@@ -719,16 +719,16 @@ function vRec(id,ms,ok){const s=Math.round(ms/100)/10,f=x=>x.toFixed(1).replace(
  return t+`<br><small>${T('Ce n\'est pas une course : ce qui compte, c\'est de progresser à votre rythme.','Ce n\'est pas une course : ce qui compte, c\'est de progresser à ton rythme.')}</small>`}
 const EX={
 att1:{mod:'att',ic:'🔭',n:()=>T('Le tableau des départs','Le bateau pirate','Le radar'),
- run(st,L,done){const G=TRIAL&&SIMPLE.includes('att1'),N=G?20:Math.min(40+4*L,72),dur=(G?1.5:1)*tf()*Math.max(900,1500-60*L),ado=K()&&ageG()>=2,tg=ado?'🛸':K()?'🏴‍☠️':'🚆 Grenoble',
+ run(st,L,done){const N=Math.min(40+4*L,72),dur=tf()*Math.max(900,1500-60*L),ado=K()&&ageG()>=2,tg=ado?'🛸':K()?'🏴‍☠️':'🚆 Grenoble',
   base=ado?['✈️','🛩️','🚁','🛰️']:K()?['⛵','🚤','🛥️','🛶','🚢']:['🚆 Lyon','🚆 Paris','🚆 Valence','🚆 Annecy','🚆 Chambéry','🚆 Dijon'],
   near=ado?['🪐','☄️','🌑']:K()?['🏳️','🚩','🏁']:['🚆 Grenade','🚆 Genève','🚆 Gap'],pool=L>=4?base.concat(near,near):base,
   nT=Math.round(N*.15),TS=new Set();for(const k of shuffle(Array.from({length:N-3},(_,x)=>x+3))){if(TS.size>=nT)break;if(!TS.has(k-1)&&!TS.has(k+1))TS.add(k)}
   let i=0,hits=0,tgN=0,fa=0,cur=null,resp=false;const h1=[0,0],h2=[0,0];
-  st.innerHTML=`<div class="rule" style="background:var(--att)">${T('Je touche seulement mon train : 🚆 Grenoble','Je touche seulement le bateau pirate 🏴‍☠️','Je touche seulement l\'OVNI 🛸')}</div><div id="gs" class="card stim click" style="font-size:${K()&&ageG()<2?'6rem':K()?'4.5rem':'1.9rem'}"></div>${G?'<div class="g-th" id="gh" style="text-align:center">💭 …</div>':''}<p class="hint" id="pg"></p>`;
-  const box=st.querySelector('#gs'),pg=st.querySelector('#pg'),gh=st.querySelector('#gh'),hit=()=>{if(!cur||resp)return;resp=true;if(!cur.t){fa++;flashFb(false)}else{hits++;(cur.h?h2:h1)[0]++;box.classList.add('got')}};
+  st.innerHTML=`<div class="rule" style="background:var(--att)">${T('Je touche seulement mon train : 🚆 Grenoble','Je touche seulement le bateau pirate 🏴‍☠️','Je touche seulement l\'OVNI 🛸')}</div><div id="gs" class="card stim click" style="font-size:${K()&&ageG()<2?'6rem':K()?'4.5rem':'1.9rem'}"></div><p class="hint" id="pg"></p>`;
+  const box=st.querySelector('#gs'),pg=st.querySelector('#pg'),hit=()=>{if(!cur||resp)return;resp=true;if(!cur.t){fa++;flashFb(false)}else{hits++;(cur.h?h2:h1)[0]++;box.classList.add('got')}};
   box.onclick=hit;keyH=e=>{if(e.code==='Space'){e.preventDefault();hit()}};
   const next=()=>{if(i>=N){cur=null;return done(tgN>0&&hits/tgN>=.85&&fa<=2,`${hits} ${T('trains repérés','bateaux pirates repérés','OVNI repérés')} sur ${tgN} · ${fa} clic(s) à tort (objectif : 2 au maximum).<br><small>${T('1re moitié','1re moitié')} : ${h1[0]} / ${h1[1]} · 2e moitié : ${h2[0]} / ${h2[1]}</small>`)}
-   const isT=TS.has(i),half=i>=N/2;i++;cur={t:isT,h:half};resp=false;if(isT){tgN++;(half?h2:h1)[1]++}box.classList.remove('got');box.textContent=isT?tg:pick(pool);pg.textContent=i+' / '+N;if(gh)gh.textContent=isT?T('👉 C\'est votre train : touchez !','👉 C\'est le pirate : touche !','👉 C\'est l\'OVNI : touche !'):T('✋ Pas celui-là : on attend.','✋ Pas celui-là : on attend.');
+   const isT=TS.has(i),half=i>=N/2;i++;cur={t:isT,h:half};resp=false;if(isT){tgN++;(half?h2:h1)[1]++}box.classList.remove('got');box.textContent=isT?tg:pick(pool);pg.textContent=i+' / '+N;
    later(()=>{box.textContent='';cur=null;later(next,300)},dur)};
   later(next,900)}},
 att2:{mod:'att',ic:'🔎',n:()=>T('Cherche et trouve','Cherche et trouve'),
@@ -909,9 +909,9 @@ wm3:{mod:'wm',ic:'👉',n:()=>'Les consignes en chaîne',
   st.innerHTML=`<div class="card center"><div class="flash" style="font-size:1.5rem">${txt}</div><p><button class="btn go" id="v">${T('J\'ai retenu : cacher la consigne','J\'ai retenu : cache la consigne')}</button></p></div>`;
   st.querySelector('#v').onclick=()=>orderPick(st,T('Touchez les objets dans l\'ordre de la consigne','Touche les objets dans l\'ordre de la consigne'),bank.map(p=>`<span style="font-size:2.2rem">${p[0]}</span><br>${p[1]}`),ord=>done(ord.length===n&&ord.every((i,k)=>bank[i]===seq[k]),'La consigne était : '+txt),true)}},
 wm4:{mod:'wm',ic:'🧊',n:()=>T('Le frigo en tête','Le trésor qui change','Les réserves en tête'),
- run(st,L,done){const th=sample(K()?KB([['🔵','billes'],['🃏','cartes'],['⭐','autocollants'],['🍬','bonbons']],[['🎟️','tickets de bus'],['🍫','barres de céréales'],['📒','cahiers'],['🖊️','stylos']]):[['🥛','yaourts'],['🥚','œufs'],['🍎','pommes'],['🧃','briques de jus'],['🧀','portions de fromage']],L>=5?3:L>=3?2:1),cnt=th.map(()=>rnd(2,6)),start=cnt.slice(),ev=[],snap=[],G=TRIAL&&SIMPLE.includes('wm4');
-  for(let i=0;i<3+L;i++){const j=rnd(0,th.length-1),d=rnd(1,3),minus=cnt[j]>=d&&Math.random()<.5;cnt[j]+=minus?-d:d;ev.push(`${th[j][0]} ${minus?T('Vous utilisez','Tu donnes','Tu utilises'):T('Vous achetez','Tu gagnes','Tu achètes')} <b>${d}</b> ${th[j][1]}`);snap.push(cnt.slice())}
-  let i=0;const show=()=>{if(i<ev.length){const sn=snap[i];st.innerHTML=`<div class="card"><div class="flash">${ev[i++]}</div>${G?`<div class="g-th">💭 ${T('Maintenant, il y a','Maintenant, tu as')} : ${th.map((t,k)=>`${t[0]} <b>${sn[k]}</b>`).join(' · ')}</div>`:''}<p class="hint">${i} sur ${ev.length}</p></div>`;later(()=>{st.innerHTML='<div class="card"><div class="big">…</div></div>';later(show,300)},(G?1.6:1)*tf()*Math.max(1800,3300-170*L))}
+ run(st,L,done){const th=sample(K()?KB([['🔵','billes'],['🃏','cartes'],['⭐','autocollants'],['🍬','bonbons']],[['🎟️','tickets de bus'],['🍫','barres de céréales'],['📒','cahiers'],['🖊️','stylos']]):[['🥛','yaourts'],['🥚','œufs'],['🍎','pommes'],['🧃','briques de jus'],['🧀','portions de fromage']],L>=5?3:L>=3?2:1),cnt=th.map(()=>rnd(2,6)),start=cnt.slice(),ev=[];
+  for(let i=0;i<3+L;i++){const j=rnd(0,th.length-1),d=rnd(1,3),minus=cnt[j]>=d&&Math.random()<.5;cnt[j]+=minus?-d:d;ev.push(`${th[j][0]} ${minus?T('Vous utilisez','Tu donnes','Tu utilises'):T('Vous achetez','Tu gagnes','Tu achètes')} <b>${d}</b> ${th[j][1]}`)}
+  let i=0;const show=()=>{if(i<ev.length){st.innerHTML=`<div class="card"><div class="flash">${ev[i++]}</div><p class="hint">${i} sur ${ev.length}</p></div>`;later(()=>{st.innerHTML='<div class="card"><div class="big">…</div></div>';later(show,300)},tf()*Math.max(1800,3300-170*L))}
    else{st.innerHTML=`<div class="card center"><h3>${T('Combien en reste-t-il ?','Combien il en reste ?')}</h3>${th.map(t=>`<p>${t[0]} ${t[1]} : <input class="num q" type="text" inputmode="numeric" autocomplete="off"></p>`).join('')}<button class="btn go" id="v">✅ Valider</button></div>`;st.querySelector('.q').focus();
     st.querySelector('#v').onclick=()=>{const a=[...st.querySelectorAll('.q')].map(x=>num(x.value));done(a.every((v,j)=>v===cnt[j]),'Réponse : '+th.map((t,j)=>`${t[0]} ${start[j]} au départ → <b>${cnt[j]}</b> ${t[1]}`).join(' · '))}}};
   st.innerHTML=`<div class="card center"><h3>Au départ</h3><div class="flash">${th.map((t,j)=>`${t[0]} ${start[j]} ${t[1]}`).join('<br>')}</div><p><button class="btn go" id="v">${T('C\'est en tête','C\'est dans ma tête')}</button></p></div>`;st.querySelector('#v').onclick=show}},
@@ -1240,8 +1240,8 @@ function runEx(id,trial){clearAll();TRIAL=trial;const ex=EX[id],m=MODS[ex.mod],L
  if(trial)document.getElementById('stp').onclick=()=>playCons(id);
  ex.run(st,L,(ok,msg)=>{if(ended)return;ended=true;if(!trial)return finish(id,ok,msg);
   clearAll();TRIAL=false;document.getElementById('runx').remove();
-  st.innerHTML=`<div class="card center"><div class="big">🧪</div><h2>${T('Essai terminé','Essai terminé')}</h2><p class="res">${msg}</p>${SIMPLE.includes(id)?`<p class="cbox" style="background:#ecfeff;text-align:left">🎯 <b>${T('À quoi ça sert ?','À quoi ça sert ?')}</b> ${gWhy(id)}</p><p><b>${T('Maintenant, une astuce pour réussir, puis on y va pour de vrai.','Maintenant, une astuce pour réussir, puis on y va pour de vrai.')}</b></p>`:`<p><b>${T('Cet essai ne compte pas. Prêt·e pour le vrai ?','Cet essai ne compte pas. Prêt·e pour le vrai ?')}</b></p>`}<div class="row"><button class="btn go" id="s2">▶ ${SIMPLE.includes(id)?T('Voir l\'astuce et commencer','Voir l\'astuce et commencer'):T('Commencer pour de vrai','Commencer pour de vrai')}</button><button class="btn lite" id="t2">🔁 ${T('Refaire un essai','Refaire un essai')}</button><button class="btn lite" id="c2">📋 ${T('Revoir la consigne','Revoir la consigne')}</button></div></div>`;
-  st.querySelector('#s2').onclick=()=>SIMPLE.includes(id)?playCons(id):runEx(id,false);st.querySelector('#t2').onclick=()=>runEx(id,true);st.querySelector('#c2').onclick=()=>play(id)})}
+  st.innerHTML=`<div class="card center"><div class="big">🧪</div><h2>${T('Essai terminé','Essai terminé')}</h2><p class="res">${msg}</p><p><b>${T('Cet essai ne compte pas. Prêt·e pour le vrai ?','Cet essai ne compte pas. Prêt·e pour le vrai ?')}</b></p><div class="row"><button class="btn go" id="s2">▶ ${T('Commencer pour de vrai','Commencer pour de vrai')}</button><button class="btn lite" id="t2">🔁 ${T('Refaire un essai','Refaire un essai')}</button><button class="btn lite" id="c2">📋 ${T('Revoir la consigne','Revoir la consigne')}</button></div></div>`;
+  st.querySelector('#s2').onclick=()=>runEx(id,false);st.querySelector('#t2').onclick=()=>runEx(id,true);st.querySelector('#c2').onclick=()=>play(id)})}
 /* ---- Séance du jour ---- */
 const idsOf=(...m)=>Object.keys(EX).filter(id=>m.includes(EX[id].mod));
 function startSessionOld(){clearAll();const min=pick([4,5,6]);
@@ -1579,7 +1579,7 @@ function finish(id,ok,msg){clearAll();MB=[];const ex=EX[id],m=MODS[ex.mod],L=lvO
  <div class="card" id="stc"${queue?'':' style="display:none"'}>${gSay(T('Vous pouvez toucher plusieurs réponses.','Tu peux toucher plusieurs réponses.'),gStratQ())}<div id="sc">${chips.map((c,i)=>`<button class="btn opt sq" data-i="${i}">${gChip(c)}</button>`).join('')}<button class="btn opt sq" data-i="-1">${gChip('🤷 Rien de spécial')}</button></div><div class="center"><button class="btn" id="sv" style="background:#7c3aed" disabled>✅ Valider ma réponse</button></div><div id="after"></div></div>
  <div class="row" id="rrow"${queue?'':' style="display:none"'}>${queue?`<button class="btn go" onclick="nextInQueue()">Continuer ▶</button>`:`<button class="btn go" onclick="play('${id}')">🔄 Rejouer</button><button class="btn" onclick="openMod('${ex.mod}')">Retour au chapitre</button>`}</div>`;
  const sv=document.getElementById('sv'),bs=[...app.querySelectorAll('.sq')];if(queue)sv.closest('.card').remove();
- else document.getElementById('gonx').onclick=()=>{['rsc','rnx'].forEach(x=>{const e=document.getElementById(x);if(e)e.style.display='none'});app.querySelectorAll('.g-news,.news').forEach(e=>e.style.display='none');['stc','rrow'].forEach(x=>document.getElementById(x).style.display='');window.scrollTo(0,0)};
+ else document.getElementById('gonx').onclick=()=>{['rsc','rnx'].forEach(x=>{const e=document.getElementById(x);if(e)e.style.display='none'});['stc','rrow'].forEach(x=>document.getElementById(x).style.display='');window.scrollTo(0,0)};
  bs.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i<0){sel.clear();sel.add(-1)}else{sel.delete(-1);if(sel.has(i))sel.delete(i);else sel.add(i)}bs.forEach(x=>x.classList.toggle('sel',sel.has(+x.dataset.i)));sv.disabled=!sel.size});
  sv.onclick=()=>{if(!sel.size)return;const used=[...sel].filter(i=>i>=0),uA=used.some(i=>i<A.length);H.st=used.map(i=>chips[i]);H.s=uA?2:used.length?1:0;save();GL=[];if(used.length)gain(1,'astuce utilisée');
   bs.forEach(b=>b.disabled=true);sv.style.display='none';
@@ -2429,7 +2429,6 @@ function gDemoRun(acts){const st=document.getElementById('stage'),fin=document.g
 /* Le guide « parle » : le texte s'écrit pendant que sa bouche bouge. Un toucher sur la bulle l'affiche d'un coup. */
 let gQuiet=0;
 function gSpeak(){const b=document.getElementById('gtx');if(gQuiet){gQuiet=0;return}if(!b||window.NOGUIDE)return;const t=b.querySelector('.g-t'),hd=t?t.outerHTML:'',full=b.innerHTML.slice(hd.length),tmp=document.createElement('div');tmp.innerHTML=full.replace(/<br\s*\/?>/g,' ');const plain=tmp.textContent,por=b.parentNode.querySelector('.g-por');
- if(canSay&&!S.mute){try{speechSynthesis.cancel();say(full)}catch(e){}}
  b.style.minHeight=b.offsetHeight+'px';let n=0,done=false;const end=()=>{if(done)return;done=true;b.innerHTML=hd+full;if(por)por.classList.remove('talk')};
  if(por)por.classList.add('talk');b.innerHTML=hd+'<span id="gty"></span>';b.onclick=end;
  const ty=()=>{if(done||!document.body.contains(b))return;n+=2;const s=document.getElementById('gty');if(!s)return;s.textContent=plain.slice(0,n);if(n%6===0)gTone(420+Math.random()*120,.04,0,.04);if(n>=plain.length)return end();later(ty,S.slow?55:34)};later(ty,150)}
@@ -2439,46 +2438,7 @@ function gSpeak(){const b=document.getElementById('gtx');if(gQuiet){gQuiet=0;ret
 let gTI=null,gTS=0;
 function gIcon(h,def){const t=h.replace(/<[^>]+>/g,' ').toLowerCase(),R=[[/cloche/,'🔔'],[/stop|ne (touch|cliqu|répond|tap)\S*( à)? (pas|rien)|sauf|piège|inutile/,'✋'],[/\btap|écri|\bnote|saisi/,'⌨️'],[/touch|cliqu|appu|choisi|sélectionn|coche/,'👆'],[/chrono|vite|rapide|le temps/,'⏱️'],[/additionn|calcul|\bcompte|total/,'➕'],[/retien|mémoris|en tête|rappel|souvien|retrouv|par cœur/,'🧠'],[/histoire|imagin|invent|\bimage/,'💭'],[/écout|entend/,'👂'],[/ordre|rang|class|\btri|étape/,'🔢'],[/chang|règle/,'🔀'],[/\blis|lire|regard|observ|passent|apparaî|affich|montr/,'👀'],[/à la fin|ensuite|puis/,'🏁']];
  const r=R.find(x=>x[0].test(t));return r?r[1]:def}
-/* ---- Version test : « je te montre, puis tu essaies ». Une phrase, la démonstration, un essai guidé ;
-   l'astuce et la prévision viennent après l'essai. Exercices concernés : */
-const SIMPLE=Object.keys(EX);
-const SIMPLE_T={wm4:()=>T('Des produits entrent et sortent du frigo. Comptez-les dans votre tête.','Ton trésor change. Compte-le dans ta tête.','Tes réserves changent. Compte-les dans ta tête.'),
- att1:()=>T('Touchez seulement quand votre train « Grenoble » s\'affiche.','Touche seulement quand le bateau pirate passe.','Touche seulement quand l\'OVNI passe.'),
- att2:()=>T('Trouvez toutes les clés 🔑 cachées dans la grille.','Trouve toutes les coccinelles 🐞 cachées dans la grille.','Trouve tous les diamants 💎 cachés dans la grille.'),
- att3:()=>T('Touchez l\'ambulance 🚑 et comptez les bus 🚌 dans votre tête.','Touche le singe 🐵 et compte les grenouilles 🐸 dans ta tête.','Touche la coupe 🏆 et compte les ballons de basket 🏀 dans ta tête.'),
- vit1:()=>T('Grâce au code, trouvez le chiffre de chaque symbole.','Grâce au code secret, trouve le chiffre de chaque image.','Grâce au code secret, trouve le chiffre de chaque symbole.'),
- vit2:()=>T('Les deux numéros sont-ils pareils ? Touchez Pareil ou Pas pareil.','Les deux suites sont-elles pareilles ? Touche Pareil ou Pas pareil.','Les deux codes sont-ils pareils ? Touche Pareil ou Pas pareil.'),
- wm1:()=>T('Additionnez les prix dans votre tête, puis tapez le total.','Additionne les prix dans ta tête, puis tape le total.'),
- wm2:()=>T('Retenez l\'heure de chaque rendez-vous, puis remettez-les dans l\'ordre.','Retiens l\'heure de chaque activité, puis remets-les dans l\'ordre.'),
- wm3:()=>T('Lisez la consigne, puis touchez les objets dans le bon ordre.','Lis la consigne, puis touche les objets dans le bon ordre.'),
- wm5:()=>T('Un numéro s\'affiche. Retenez-le, puis tapez-le.','Un code s\'affiche. Retiens-le, puis tape-le.'),
- flex1:()=>T('Répondez à la question du bandeau. Attention : elle change !','Réponds à la question du bandeau. Attention : elle change !'),
- flex2:()=>T('Trouvez plusieurs solutions à un petit problème.','Trouve plusieurs idées pour un petit problème.'),
- flex3:()=>T('Touchez les cases en alternant un chiffre, puis un jour.','Touche les cases en alternant un chiffre, puis une lettre.'),
- flex4:()=>T('Rangez les objets selon une règle, puis selon une autre.','Range les choses selon une règle, puis selon une autre.'),
- inh1:()=>T('Touchez vite les bons messages, mais jamais les pubs.','Attrape les fruits, mais jamais les bonbons.','Touche vite les bonnes notifications, mais jamais les pubs.'),
- inh2:()=>T('Touchez le prix demandé. Attention : les gros chiffres trompent !','Touche le nombre demandé. Attention : les gros chiffres trompent !'),
- inh3:()=>T('Faites ce qu\'on dit, mais seulement après « Jacques a dit ».','Fais ce qu\'on dit, mais seulement après « Jacques a dit ».'),
- inh4:()=>T('Feu vert : touchez vite. Feu rouge : on ne touche pas.','Feu vert : touche vite. Feu rouge : on ne touche pas.'),
- org1:()=>T('Placez chaque activité dans la journée, en suivant les règles.','Place chaque activité dans ta journée, en suivant les règles.'),
- org2:()=>T('Touchez les étapes dans l\'ordre où on les fait.','Touche les étapes dans l\'ordre où on les fait.'),
- org3:()=>T('Préparez un repas qui respecte le budget et les règles.','Prépare un goûter qui respecte le budget et les règles.','Prépare une soirée qui respecte le budget et les règles.'),
- org4:()=>T('Trouvez le chemin le plus court pour passer partout.','Trouve le chemin le plus court pour passer partout.'),
- org5:()=>T('Mettez dans le sac seulement ce qui est utile.','Mets dans ton sac seulement ce qui est utile.'),
- epi1:()=>T('Apprenez des mots en inventant une petite histoire avec eux.','Apprends des mots en inventant une petite histoire avec eux.'),
- epi2:()=>T('Retenez qui est qui : le prénom et le métier.','Retiens qui est qui : le prénom et ce que la personne aime.'),
- epi3:()=>T('Retenez où est rangé chaque objet.','Retiens où est rangé chaque objet.'),
- epi4:()=>T('Lisez une petite histoire, puis répondez aux questions.','Lis une petite histoire, puis réponds aux questions.'),
- epi5:()=>T('Notez le rendez-vous dans l\'agenda dès qu\'on vous le donne.','Note l\'activité dans ton agenda dès qu\'on te la donne.'),
- epi6:()=>T('Écoutez le message, puis répondez aux questions.','Écoute le message, puis réponds aux questions.')};
-function playSimple(id){clearAll();TRIAL=false;PRED=null;const ex=EX[id],m=MODS[ex.mod],dm=gDemoDef(id),known=S.hist.some(h=>h.id===id);
- app.innerHTML=head(queue?'⭐ Ma séance':`${m.ic} ${m.n}`,m.c,true)+`<div class="card g-quest" style="background:${m.c};color:#fff;text-align:center;margin-top:0">${gPath()}<div style="font-size:3.4rem;line-height:1.15">${ex.ic}</div><h2 style="margin:.1em 0;font-size:1.9rem">${ex.n()}</h2></div>${gSay(SIMPLE_T[id]?SIMPLE_T[id]():CONS[id](lvOf(id)).f.filter(Boolean)[0],T('Ce qu\'on va faire','Ce qu\'on va faire'),'gtx')}${dm?gDemoHTML(id):''}
- <div class="center"><button class="btn go" id="tr" style="font-size:1.3rem;padding:16px 26px">▶ ${T('J\'essaie','J\'essaie')}</button><p class="hint" style="margin:.3em 0">${T('Cet essai ne compte pas. Je vous aide pendant l\'essai.','Cet essai ne compte pas. Je t\'aide pendant l\'essai.')}</p>${known?`<p style="margin:.4em 0"><button class="btn lite" id="gk">⏩ ${T('Je connais déjà : je commence','Je connais déjà : je commence')}</button></p>`:''}${sayBtn('sy')}</div>`;
- const $=i=>document.getElementById(i),sy=$('sy');if(sy)sy.onclick=()=>say($('gtx').innerHTML);
- $('tr').onclick=()=>{app.innerHTML=head(`${m.ic} ${m.n}`,m.c,true)+'<div id="intro" style="display:none"></div><div id="stage"></div>';runEx(id,true)};
- if($('gk'))$('gk').onclick=()=>playCons(id);
- if(dm)gDemoRun(dm[0].concat(dm[1],dm[2]));gSpeak()}
-function play(id,st){if(SIMPLE.includes(id)&&st==null)return playSimple(id);clearAll();TRIAL=false;PRED=null;const ex=EX[id],m=MODS[ex.mod],L=lvOf(id),x=CONS[id](L),F=x.f.filter(Boolean),known=S.hist.some(h=>h.id===id);
+function play(id,st){clearAll();TRIAL=false;PRED=null;const ex=EX[id],m=MODS[ex.mod],L=lvOf(id),x=CONS[id](L),F=x.f.filter(Boolean),known=S.hist.some(h=>h.id===id);
  const P=[...(queue?[['fn']]:[]),['but'],...F.map((s,i)=>['st',i]),['ok']],N=P.length;/* en séance : la fonction, puis la quête, puis les étapes. Hors séance, la fonction est déjà expliquée dans le chapitre. *//* la fonction d'abord, puis la quête, puis les étapes */
  if(st!=null)gTS=st;else if(gTI!==id)gTS=window.NOGUIDE?N-1:0;gTI=id;gTS=Math.max(0,Math.min(N-1,gTS));const k=P[gTS],last=gTS===N-1;
  const vis=(ic,lab)=>`<div class="g-tv" style="--c:${m.c}"><span>${ic}</span>${lab?`<b class="g-t">${lab}</b>`:''}</div>`;
@@ -2540,13 +2500,15 @@ function gBuildSession(){const n=(ageG()===0||(!K()&&S.ageA===3))?4:5,G=myGen(),
 function gStartQueue(min){queue=gBuildSession().concat(['recall','end']);QT=queue.filter(q=>EX[q]).length;SQ=queue.filter(q=>EX[q]);pmStart(min);nextInQueue()}
 const gWhyGen=id=>{const w=queue&&SWHY[id];return w?`<p class="center" style="margin:10px 0 0"><span class="pill" style="font-size:1rem;white-space:normal;display:inline-block;line-height:1.3;border-radius:18px;padding:6px 14px">🎯 ${gA4()===0?'Choisi pour votre enfant':T('Choisi pour vous','Choisi pour toi')} : « ${w.t[gA4()]} »</span></p>`:''};
 const gSesFor=()=>{const n=myGen().length;return n?(S.name?'Préparée pour '+esc(S.name)+', à partir de ':'Préparée à partir de ')+(n>1?(gA4()===0?'ses ':T('vos ','tes '))+n+' gênes quotidiennes.':(gA4()===0?'sa ':T('votre ','ta '))+'gêne quotidienne.'):T('Remplissez vos gênes dans « Mon suivi » pour une séance faite pour vous.','Remplis tes gênes dans « Mon suivi » pour une séance faite pour toi.')};
-function startSession(st){if(st==null){gBM=pick([4,5,6]);st=window.NOGUIDE?1:0}const min=gBM,c=h=>`<div class="card center">${h}</div>`,chip=(t,id)=>`<span style="display:inline-flex;align-items:center;gap:8px;background:#1e1b4b;color:#fff;border-radius:99px;padding:6px 8px 6px 14px;font-weight:800;font-size:1.4rem">⏱️ <span id="ct">${t}</span> <span id="cb" style="background:#fbbf24;border-radius:99px;padding:4px 12px">🔔</span></span>`;
- gScreens({head:head('🔔 Mission cloche','#b45309'),n:2,i:st,go:startSession,lastId:'v',lastLabel:'▶ '+T('C\'est parti','C\'est parti'),end:()=>gStartQueue(min),sc:i=>[
-  {ti:'La cloche',say:T(`Quand le chrono affiche <b>${min}:00</b>, touchez la cloche 🔔. Une seule fois.`,`Quand le chrono affiche <b>${min}:00</b>, touche la cloche 🔔. Une seule fois.`),
+function startSession(st){if(st==null){gBM=pick([4,5,6]);st=window.NOGUIDE?3:0}const min=gBM,c=h=>`<div class="card center">${h}</div>`,chip=(t,id)=>`<span style="display:inline-flex;align-items:center;gap:8px;background:#1e1b4b;color:#fff;border-radius:99px;padding:6px 8px 6px 14px;font-weight:800;font-size:1.4rem">⏱️ <span id="ct">${t}</span> <span id="cb" style="background:#fbbf24;border-radius:99px;padding:4px 12px">🔔</span></span>`;
+ gScreens({head:head('🔔 Mission cloche','#b45309'),n:4,i:st,go:startSession,lastId:'v',lastLabel:'▶ '+T('J\'ai compris, c\'est parti','J\'ai compris, c\'est parti'),end:()=>gStartQueue(min),sc:i=>[
+  {ti:T('Votre mission','Ta mission'),say:T('Avant de commencer, je vous confie une mission. Dans la vie, il faut souvent penser tout seul à faire une chose au bon moment, comme sortir un plat du four.','Avant de commencer, je te donne une mission. Dans la vie, il faut souvent penser tout seul à faire une chose au bon moment, comme donner un mot à la maîtresse.','Avant de commencer, je te donne une mission. Dans la vie, il faut souvent penser tout seul à faire une chose au bon moment, comme partir à l\'heure pour le bus.'),
+   demo:[['h',c(`<div class="big">${T('🍲','✉️','🚌')}</div><div class="flash" style="font-size:1.4rem">${T('Le plat sera cuit à 12 h 30','Le mot est dans mon cartable','Le bus part à 8 h 10')}</div>`)],['w',1600],['h',c(`<div class="big">⏰</div><div class="flash" style="font-size:1.4rem">${T('12 h 30 !','En classe !','8 h 05 !')}</div>`)+`<div class="g-th">💭 ${T('Je sors le plat du four','Je donne le mot à la maîtresse','Je pars maintenant')}</div>`],['w',2200]]},
+  {ti:'La cloche',say:T(`Ici, on s'entraîne à ça avec une cloche. Elle remplace le plat à sortir du four : quand le chrono affiche <b>${min}:00</b>, touchez-la. Une seule fois.`,`Ici, on s'entraîne à ça avec une cloche. Elle remplace le mot à donner : quand le chrono affiche <b>${min}:00</b>, touche-la. Une seule fois.`,`Ici, on s'entraîne à ça avec une cloche. Elle remplace le bus à ne pas rater : quand le chrono affiche <b>${min}:00</b>, touche-la. Une seule fois.`),
    demo:[['h',c(chip((min-1)+':57'))],['w',700],['set','#ct',(min-1)+':58'],['w',700],['set','#ct',(min-1)+':59'],['w',700],['set','#ct',min+':00'],['tap','#cb','g-okc'],['w',1300]]},
-  {ti:'Le chrono',say:T('Il est en haut à droite. Personne ne vous prévient : regardez-le après chaque exercice.','Il est en haut à droite. Personne ne te prévient : regarde-le après chaque exercice.'),
-   demo:[['h',`<p style="text-align:right;margin:0 0 10px">${chip('2:40')}</p>`+c(`<div class="big">🎉</div><h3>Exercice terminé</h3>`)],['w',900],['look','#ct',1800],['w',600]],h:270,
-   extra:`<div class="card"><p class="flash" style="font-size:1.6rem;margin:0">À retenir : 🔔 à ${min}:00</p><p class="hint" style="margin:.4em 0 0">🌍 ${T('Pourquoi ? Pour penser tout seul à faire une chose au bon moment, comme sortir un plat du four.','Pourquoi ? Pour penser tout seul à faire une chose au bon moment, comme donner un mot à la maîtresse.','Pourquoi ? Pour penser tout seul à faire une chose au bon moment, comme partir à l\'heure pour le bus.')}</p></div>`}][i]})}
+  {ti:'Le chrono',say:T('Comme pour le plat au four, personne ne vous préviendra. Le chrono est en haut à droite et il tourne pendant les exercices. Regardez-le après chaque exercice.','Comme pour le mot à donner, personne ne te préviendra. Le chrono est en haut à droite et il tourne pendant les exercices. Regarde-le après chaque exercice.','Comme pour le bus, personne ne te préviendra. Le chrono est en haut à droite et il tourne pendant les exercices. Regarde-le après chaque exercice.'),
+   demo:[['h',`<p style="text-align:right;margin:0 0 10px">${chip('2:40')}</p>`+c(`<div class="big">🎉</div><h3>Exercice terminé</h3>`)],['w',900],['look','#ct',1800],['w',600]],h:270},
+  {ti:T('À votre rythme','À ton rythme'),say:T('Ce n\'est pas une course. Faites les exercices à votre rythme.','Ce n\'est pas une course. Fais les exercices à ton rythme.'),extra:`<div class="card"><p class="flash" style="font-size:1.6rem;margin:0">À retenir : 🔔 à ${min}:00</p></div>`}][i]})}
 /* Choisir sa mission : expliqué la première fois, et avec le bouton « Comment ça marche » */
 function gMisIntro(st){const c=h=>`<div class="card">${h}</div>`,idea=(on)=>`<div class="ast" style="background:#bfdbfe"><span class="ai">🧰</span><div style="flex:1"><p style="margin:0;font-weight:800;font-size:.85rem">Une aide</p><h3>${T('Je note mes rendez-vous tout de suite','Je note mes devoirs tout de suite')}</h3><button class="btn" id="o0" style="margin:8px 0 0;padding:8px 14px;background:#f59e0b;color:#1e1b4b">${on?'⭐ C\'est ma mission':'⭐ J\'en fais ma mission'}</button></div></div>`;
  gScreens({head:head('⭐ Choisir ma mission','#b45309'),n:3,i:st,go:gMisIntro,lastId:'gok',lastLabel:T('Voir les idées ▶','Voir les idées ▶'),end:()=>{S.misI=1;save();misPick()},sc:i=>[
@@ -2556,10 +2518,12 @@ function gMisIntro(st){const c=h=>`<div class="card">${h}</div>`,idea=(on)=>`<di
 /* ---- Visite guidée de chaque page : la première fois, le guide parle et montre du doigt. Le bouton « ? » la rejoue. ---- */
 function gTourDef(p){const s=rSkin(),u=unitN(2),t=T;
  if(p==='home')return [[gIntro()[0],null],
-  [t('Chaque semaine, un défi : réussir 3 exercices du même genre.','Chaque semaine, un défi : réussir 3 exercices du même genre.'),['.g-mq',0]],
-  [t('Votre séance du jour est ici. Environ 20 minutes.','Ta séance du jour est ici. Environ 20 minutes.'),['.card.stp',0]],
-  [t('En dessous, une petite mission à faire dans la vraie vie.','En dessous, une petite mission à faire dans la vraie vie.'),['.card.stp',1]],
-  [t('En bas : les exercices, la vie quotidienne, votre suivi et vos récompenses 🏆.','En bas : les exercices, la vie quotidienne, ton suivi et tes récompenses 🏆.'),['.tabs.nav',0]]];
+  [s===2?t('Ici, votre rang et vos éclairs. Chaque exercice en rapporte, même raté. Touchez pour voir votre aventurier et vos capacités maîtrisées.','Ici, ton rang et tes éclairs. Chaque exercice en rapporte, même raté. Touche pour voir ton aventurier et tes capacités maîtrisées.'):s===3?'Ici, votre progression. Chaque exercice vous rapporte des '+u+', même quand il est raté. Touchez pour voir votre récompense.':s===1?'Ici, tu vois ta créature et tes étoiles. Chaque jeu t\'en fait gagner, même si tu te trompes. Touche pour voir comment elle grandit.':'Ici, tu vois ton ami et tes étoiles. Chaque jeu t\'en fait gagner, même si tu te trompes. Touche pour voir ses cadeaux.',['.g-me',0]],
+  [t('Chaque semaine, je vous donne un objectif : réussir trois exercices d\'une même fonction.','Chaque semaine, je te donne un défi : réussir trois exercices du même genre.'),['.g-mq',0]],
+  [t('Votre séance du jour est ici. Elle dure environ 20 minutes.','Ta séance du jour est ici. Elle dure environ 20 minutes.'),['.card.stp',0]],
+  [t('En dessous, votre mission dans la vraie vie. C\'est une petite chose à faire chaque jour, sans écran.','En dessous, ta mission dans la vraie vie. C\'est une petite chose à faire chaque jour, sans écran.'),['.card.stp',1]],
+  [t('En bas, cinq boutons : l\'accueil, les exercices au choix, la vie quotidienne, votre suivi et vos récompenses.','En bas, cinq boutons : l\'accueil, les exercices au choix, la vie quotidienne, ton suivi et tes récompenses.'),['.tabs.nav',0]],
+  [t('Vos récompenses sont là, sur le bouton avec la coupe.','Tes récompenses sont là, sur le bouton avec la coupe.'),['.tabs.nav button',4]]];
  if(p==='exos')return [[t('Ici, vous choisissez vous-même ce que vous voulez entraîner. Chaque carte est une fonction du cerveau.','Ici, tu choisis toi-même ce que tu veux entraîner. Chaque carte est une fonction du cerveau.'),['.g2 .mod',0]],
   [t('Les points orange montrent votre niveau dans cette fonction.','Les points orange montrent ton niveau dans cette fonction.'),['.g2 .mod .lv',0]],
   [t('Touchez une carte : je vous explique la fonction, puis vous choisissez un exercice.','Touche une carte : je t\'explique la fonction, puis tu choisis un exercice.'),['.g2 .mod',1]]];
