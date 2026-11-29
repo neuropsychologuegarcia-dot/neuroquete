@@ -2462,8 +2462,7 @@ function play(id,st){clearAll();TRIAL=false;PRED=null;const ex=EX[id],m=MODS[ex.
  if($('nx'))$('nx').onclick=()=>playCons(id);
  if($('lm')){$('lm').onclick=()=>setLv(id,-1);$('lp').onclick=()=>setLv(id,1)}
  if($('sl'))$('sl').onclick=()=>{const y=window.scrollY;S.slow=S.slow?0:1;save();gQuiet=1;play(id);window.scrollTo(0,y)};
- const gl=($('gtx')||{}).textContent||'',dl=window.NOGUIDE||gQuiet?0:Math.min(6000,150+gl.length/2*(S.slow?55:34)+300);
- if(dm){const sc=k[0]==='all'?dm[0].concat(dm[1],dm[2]):(dm[gDemoMap(id,F,k[1])]||dm[1]);later(()=>{if(document.getElementById('gtx'))gDemoRun(sc)},dl)}if(fd)gDemoRun(fd);
+ if(dm)gDemoRun(k[0]==='all'?dm[0].concat(dm[1],dm[2]):(dm[gDemoMap(id,F,k[1])]||dm[1]));if(fd)gDemoRun(fd);
  gSpeak()}
 
 /* ---- Gênes quotidiennes : demandées une fois, juste après le prénom ; ensuite elles se mettent à jour dans « Mon suivi » ---- */
