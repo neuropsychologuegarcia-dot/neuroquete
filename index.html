@@ -2854,9 +2854,11 @@ function nqLocal(){if(location.protocol!=='file:'&&location.hash!=='#copie')retu
   catch(e){x.textContent='🚀 Réessayer';document.getElementById('nqc-msg').textContent='La partie n\'a pas pu être préparée. Ouvrez NeuroQuête en ligne, puis utilisez « Reprendre une partie sauvegardée » avec un fichier de sauvegarde.'}})}
 window.addEventListener('load',()=>setTimeout(nqLocal,50));
 </script>
+<script>
 /* grilles à 3 colonnes : si un mot ne tient pas dans sa case, on passe à 2 colonnes (jamais de mot coupé) */
 (()=>{let q=0;const fit=()=>{q=0;document.querySelectorAll('.g3:not([data-fit])').forEach(d=>{d.dataset.fit=1;if([...d.children].some(b=>b.scrollWidth>b.clientWidth+1)){d.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';if([...d.children].some(b=>b.scrollWidth>b.clientWidth+1)){d.style.gridTemplateColumns='1fr'}}})};new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(fit)}}).observe(document.body,{childList:true,subtree:true})})();
-<script>window.NQB='nq-6b0c38fc';
+</script>
+<script>window.NQB='nq-5c376938';
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 /* Si une nouvelle version est mise en ligne pendant que NeuroQuête est ouvert, un bandeau le dit. */
 function nqChk(){if(location.protocol!=='https:'||document.getElementById('nq-up')||Date.now()<(window.nqLater||0))return;
