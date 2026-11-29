@@ -1419,8 +1419,27 @@ const curMis=()=>(S.mis||[])[0]||null;
 const misBtn=(ic,ti,tx)=>{MB.push([ic,ti,tx]);const c=curMis(),on=c&&c.ti===ti;return `<button class="btn${on?' lite':''} mb" data-m="${MB.length-1}"${on?' disabled':''} style="margin:8px 0 0;padding:8px 14px${on?'':';background:#f59e0b;color:#1e1b4b'}">${on?'⭐ C\'est ma mission':'⭐ J\'en fais ma mission'}</button>`};
 const bindMis=()=>app.querySelectorAll('.mb').forEach(b=>b.onclick=()=>{const m=MB[+b.dataset.m];misWhen(m[0],m[1],m[2])});
 const WHEN=()=>T(['Le matin, en me levant','Après le petit-déjeuner','Après le déjeuner','En rentrant chez moi','Après le dîner','Avant de me coucher','Dès que la situation se présente'],['Le matin, en me levant','Après le petit-déjeuner','En rentrant de l\'école','Après le goûter','Après le dîner','Avant de me coucher','Dès que la situation se présente'],['Le matin, en me levant','Après le petit-déjeuner','En rentrant des cours','Après le dîner','Avant de me coucher','Dès que la situation se présente']);
+/* Moments proposés selon la mission : une mission liée à une situation (courses, téléphone, message…) se fait quand la situation arrive ;
+   un repas se prépare avant de manger ; une activité du soir se fait le soir ; etc. Sinon, la liste complète. */
+function whenFor(ti,tx){const t=(ti+' '+(tx||'')).toLowerCase(),u=ti.toLowerCase(),h=r=>r.test(t),S0='Dès que la situation se présente',sc=T('En rentrant de l\'école','En rentrant de l\'école','En rentrant des cours'),home=T('En rentrant chez moi','En rentrant à la maison','En rentrant à la maison');
+ if(h(/liste de courses/))return ['Avant de partir faire les courses',S0];
+ if(h(/dimanche/))return ['Le dimanche matin','Le dimanche soir'];
+ if(/^au travail/.test(u)||(!K()&&h(/travaille \d+ minutes/)))return ['En commençant ma journée de travail','Après la pause du midi',S0];
+ if(/^au clavier/.test(u))return [sc,'Après le dîner','Le week-end'];
+ if(h(/(avant de rendre|avant d'envoyer|te demande|vous demande)/))return [S0];
+ if(/^(quand|au |aux |à la |en conversation|en discussion|en classe|en cours|pendant|un message|une notification|une consigne|envie|le temps d'écran|avant de sortir|un exercice|un code|une info|le téléphone|un achat)/.test(u))return [S0];
+ if(h(/matin/))return ['Le matin, en me levant',T('Après le petit-déjeuner','Après le petit-déjeuner')];
+ if(h(/(le soir|ce soir|demain|la veille|cartable|sac pour|raconte)/))return ['Après le dîner','Avant de me coucher'];
+ if(h(/(repas|recette|cuisin|ingrédient|plat |mettre la table|goûter)/)&&!h(/chronom/))return T(['En préparant le déjeuner','En préparant le dîner','Le week-end, pour un repas'],['Avant le goûter','En aidant à préparer le dîner','Le week-end'],['En préparant le repas','Le week-end']);
+ if(h(/(chronom|jeu|cartes|grille|puzzle|coloriage|différences)/))return T(['Après le déjeuner','En fin d\'après-midi','Après le dîner','Le week-end'],[sc,'Après le goûter','Le week-end'],[sc,'Après le dîner','Le week-end']);
+ if(h(/(devoirs|leçon|copie|contrôle|révis|tables|cahier)/))return K()?[sc,T('','Après le goûter','Après manger'),'Pendant mes devoirs'].filter(Boolean):['Au calme, à un moment fixe de la journée',S0];
+ if(h(/(lis |lisez|lire|lecture|article|histoire|journal|chapitre|film|émission|document|facture|courrier|papiers)/))return T(['Après le déjeuner','En fin d\'après-midi','Après le dîner','Le week-end'],[sc,'Après le goûter','Avant de me coucher'],[sc,'Après le dîner','Avant de me coucher']);
+ if(h(/(même endroit|ranger|rangement|ménage|range )/))return [home,'Le week-end',S0];
+ if(h(/(travail|travaille)/))return K()?[sc,'Pendant mes devoirs']:['En commençant ma journée de travail','Après la pause du midi',S0];
+ if(h(/(courses|magasin|caisse|rayon|boulangerie|payer|monnaie|achète|promo|téléphone|appel|message|mail|notification|conversation|parole|classe|imprévu|problème|interromp|rue|trajet|chemin|sortir|rendez-vous|consigne|quand |dès qu|au prochain|à la prochaine|chaque fois|alarme)/))return [S0];
+ return WHEN()}
 // étape 2 du choix d'une mission : à quel moment ? (c'est le « si… alors… »)
-function misWhen(ic,ti,tx){clearAll();queue=null;const c=curMis(),W=WHEN();
+function misWhen(ic,ti,tx){clearAll();queue=null;const c=curMis(),W=whenFor(ti,tx);
  app.innerHTML=head('⭐ Ma mission','#b45309')+`<div class="ast" style="background:#fde68a;border:4px solid #f59e0b"><span class="ai">${ic}</span><div style="flex:1"><h3>${esc(ti)}</h3>${tx?`<p>${esc(tx)}</p>`:''}</div></div>
  <div class="todo"><p style="margin:0">${T('<b>Choisissez à quel moment vous allez le faire.</b><br>Toujours au même moment, on y pense mieux.','<b>Choisis à quel moment tu vas le faire.</b><br>Toujours au même moment, on y pense mieux.')}</p></div>
  <h2>🕐 À quel moment ?</h2>${W.map((w,i)=>`<button class="btn opt wq" data-i="${i}" style="font-size:1.1rem">${w}</button>`).join('')}
