@@ -1024,13 +1024,13 @@ flex4:{mod:'flex',ic:'🗃️',n:()=>'Ranger, puis ranger autrement',
      if(r<rounds.length)later(play1,600);else{const tot=errs.reduce((s,x)=>s+x,0);done(tot<=(L<4?2:1),`${T('Erreurs par tour','Erreurs par tour')} : ${errs.join(' · ')} (${T('objectif','objectif')} : ${L<4?2:1} ${T('au maximum en tout','au maximum en tout')}).`)}}};draw()};
   play1()}},
 inh4:{mod:'inh',ic:'🚦',n:()=>'Le feu qui passe au rouge',
- run(st,L,done){const N=24,win=tf()*Math.max(1100,2000-120*(L-1)),gap=450;let ssd=Math.min(80+50*(L-1),win*.45),i=0,go=0,goHit=0,stN=0,stOK=0,cur=null;
+ run(st,L,done){const N=24,win=tf()*Math.max(1100,2000-120*(L-1)),gap=()=>rnd(400,1500);let ssd=Math.min(80+50*(L-1),win*.45),i=0,go=0,goHit=0,stN=0,stOK=0,cur=null;
   st.innerHTML=`<div class="rule" style="background:var(--inh)">🟢 ${T('Touchez vite','Touche vite')} · 🔴 ${T('STOP : on ne touche pas','STOP : on ne touche pas')}</div><div id="fr" class="card stim click" style="font-size:7rem"></div><p class="hint">${T('Touchez la carte (sur ordinateur : barre Espace).','Touche la carte (sur ordinateur : barre Espace).')}</p>`;
   const box=st.querySelector('#fr'),hit=()=>{if(!cur||cur.resp)return;cur.resp=true;if(cur.red)flashFb(false);else box.classList.add('got')};
   box.onclick=hit;keyH=e=>{if(e.code==='Space'){e.preventDefault();hit()}};
   const next=()=>{if(i>=N){cur=null;return done(goHit/go>=.85&&stOK/stN>=.5,`${goHit} ${T('feux verts touchés sur','feux verts touchés sur')} ${go} · ${stOK} ${T('arrêts réussis sur','arrêts réussis sur')} ${stN} (${T('objectif : 85 % des verts et la moitié des rouges','objectif : 85 % des verts et la moitié des rouges')}).`)}
    i++;const c={stop:i>2&&Math.random()<.3,resp:false,red:false};cur=c;box.classList.remove('got');box.textContent='🟢';if(c.stop){stN++;later(()=>{if(!c.resp){c.red=true;box.textContent='🔴'}},ssd)}else go++;
-   later(()=>{if(c.stop){if(!c.resp)stOK++;else ssd=Math.max(50,ssd-40)}else if(c.resp)goHit++;cur=null;box.textContent='';box.classList.remove('got');later(next,gap)},win)};
+   later(()=>{if(c.stop){if(!c.resp)stOK++;else ssd=Math.max(50,ssd-40)}else if(c.resp)goHit++;cur=null;box.textContent='';box.classList.remove('got');later(next,gap())},win)};
   later(next,900)}},
 org5:{mod:'org',ic:'🧳',n:()=>T('Préparer son sac','Préparer mon sac'),
  run(st,L,done){const sc=pick(K()?KB(KSAC,TSAC):SAC),ne=Math.min(sc[1].length,3+Math.floor(L/2)),ess=sample(sc[1],ne),use=sample(sc[2],Math.min(sc[2].length,2+Math.floor(L/2))),cap=ne+(L<4?1:0),all=shuffle(ess.concat(use)),sel=new Set();let tries=0,msg='';
@@ -2858,7 +2858,7 @@ window.addEventListener('load',()=>setTimeout(nqLocal,50));
 /* grilles à 3 colonnes : si un mot ne tient pas dans sa case, on passe à 2 colonnes (jamais de mot coupé) */
 (()=>{let q=0;const fit=()=>{q=0;document.querySelectorAll('.g3:not([data-fit])').forEach(d=>{d.dataset.fit=1;if([...d.children].some(b=>b.scrollWidth>b.clientWidth+1)){d.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';if([...d.children].some(b=>b.scrollWidth>b.clientWidth+1)){d.style.gridTemplateColumns='1fr'}}})};new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(fit)}}).observe(document.body,{childList:true,subtree:true})})();
 </script>
-<script>window.NQB='nq-a9044cad';
+<script>window.NQB='nq-498f26ad';
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 /* Si une nouvelle version est mise en ligne pendant que NeuroQuête est ouvert, un bandeau le dit. */
 function nqChk(){if(location.protocol!=='https:'||document.getElementById('nq-up')||Date.now()<(window.nqLater||0))return;
