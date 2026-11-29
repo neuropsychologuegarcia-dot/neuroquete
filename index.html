@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NeuroQuête</title>
+<link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3d22a6">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -95,7 +96,7 @@ a{color:#4338ca}
 .cbox{text-align:left;border-radius:14px;padding:10px 14px;margin:8px 0;font-size:1.05rem}
 details.rap summary{cursor:pointer;font-weight:800;font-size:1.1rem}
 .foot{text-align:center;font-size:.85rem;color:#374151;margin-top:26px}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.g3 .opt{margin:0;min-width:0;padding:10px 4px;overflow-wrap:anywhere}
+.g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,6.4em),1fr));gap:8px}.g3 .opt{margin:0;min-width:0;padding:10px 3px;overflow-wrap:normal;word-break:normal;font-size:.9em}
 .tm{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.tm button{font:inherit;font-weight:800;font-size:1.05rem;min-height:64px;border-radius:14px;border:0;background:#ffedd5;color:#7c2d12;cursor:pointer;box-shadow:0 3px 0 #fdba74}.tm button:disabled{background:#bbf7d0;box-shadow:none;color:#166534}
 .map{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:620px;margin:0 auto}.map>*{aspect-ratio:1;background:#ecfdf5;border-radius:8px;display:grid;place-items:center;font-size:1.7rem;border:0;position:relative}.map button{background:#fef3c7;cursor:pointer;box-shadow:0 3px 0 #fcd34d}.map button.on{background:#34d399}.map .hm{background:#c7d2fe}.map sup{position:absolute;top:2px;right:6px;font-size:.9rem;font-weight:800}
 #pm{position:fixed;right:14px;bottom:14px;display:none;align-items:center;gap:10px;background:#1e1b4b;color:#fff;border-radius:99px;padding:8px 10px 8px 18px;font-weight:800;font-size:1.2rem;z-index:8;box-shadow:0 6px 18px rgba(0,0,0,.35)}#pm button{font:inherit;border:0;border-radius:99px;padding:8px 16px;background:#fbbf24;cursor:pointer;font-size:1.3rem}
@@ -717,6 +718,7 @@ function recallTap(st,words,cb){const pool=shuffle(words.concat(sample(KWORDS.fi
   st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(sel.has(i))sel.delete(i);else if(sel.size<words.length)sel.add(i);draw()});
   st.querySelector('#rv').onclick=()=>{const picked=[...sel].map(i=>pool[i]),found=words.filter(w=>picked.includes(w));cb({found,missed:words.filter(w=>!found.includes(w))})}};draw()}
 /* ---- Vitesse : on se compare à son propre record, jamais à un chrono imposé ---- */
+const pl=(n,a,b)=>`${n} ${n>1?b:a}`;
 function vRec(id,ms,ok){const s=Math.round(ms/100)/10,f=x=>x.toFixed(1).replace('.',','),o=(S.vrec||{})[id];let t=`⏱️ ${T('Votre temps','Ton temps')} : <b>${f(s)} s</b>`;
  if(ok&&!TRIAL){S.vrec=S.vrec||{};if(!o||s<o){S.vrec[id]=s;t+=o?` · 🏆 ${T('Nouveau record !','Nouveau record !')} (${T('avant','avant')} : ${f(o)} s)`:` · 🏆 ${T('Premier record enregistré','Premier record enregistré')}`}else t+=` · ${T('Votre record','Ton record')} : ${f(o)} s`}
  else if(o)t+=` · ${T('Votre record','Ton record')} : ${f(o)} s`;
@@ -746,7 +748,7 @@ att2:{mod:'att',ic:'🔎',n:()=>T('Cherche et trouve','Cherche et trouve'),
   st.querySelectorAll('.att-c').forEach(b=>b.onclick=()=>{if(fin)return;const k=+b.dataset.k;if(found.has(k))return;if(cells[k]===tg){found.add(k);b.classList.add('found')}else{err++;flashFb(false)}});
   st.querySelector('#fin').onclick=()=>{if(fin)return;fin=true;const miss=nT-found.size,sec=Math.round((performance.now()-t0)/1000);
    st.querySelectorAll('.att-c').forEach(b=>{const k=+b.dataset.k;if(cells[k]===tg&&!found.has(k))b.classList.add('left')});
-   later(()=>done(miss===0&&err<=1,`${found.size} ${nm} ${T('trouvées','trouvées','trouvés')} sur ${nT} · ${err} erreur(s) (objectif : 1 au maximum) · ${sec} s.${miss?`<br><small>${T('Celles qui manquaient sont en jaune.','Celles qui manquaient sont en jaune.')}</small>`:''}`),miss?1800:500)}}},
+   later(()=>done(miss===0&&err<=1,`${found.size} ${found.size>1?nm:nm.replace(/s$/,'')} ${found.size>1?T('trouvées','trouvées','trouvés'):T('trouvée','trouvée','trouvé')} sur ${nT} · ${err} erreur(s) (objectif : 1 au maximum) · ${sec} s.${miss?`<br><small>${T('Celles qui manquaient sont en jaune.','Celles qui manquaient sont en jaune.','Ceux qui manquaient sont en jaune.')}</small>`:''}`),miss?1800:500)}}},
 att3:{mod:'att',ic:'🔀',n:()=>T('Deux choses à la fois','Deux choses à la fois'),
  run(st,L,done){const N=Math.min(24+2*L,40),dur=tf()*Math.max(1000,1700-70*L),ado=K()&&ageG()>=2,tg=ado?'🏆':K()?'🐵':'🚑',cn=ado?'🏀':K()?'🐸':'🚌',
   base=ado?['⚽','🎾','🏐','🏈','⚾']:K()?['🐶','🐱','🐰','🐻','🦊']:['🚗','🚲','🛵','🚕','🚚'],
@@ -764,11 +766,11 @@ att3:{mod:'att',ic:'🔀',n:()=>T('Deux choses à la fois','Deux choses à la fo
   const next=()=>{if(i>=N){cur=null;return later(ask,400)}const isT=TS.has(i),isC=CS.has(i);i++;cur={t:isT};resp=false;box.classList.remove('got');box.textContent=isT?tg:isC?cn:pick(base);pg.textContent=i+' / '+N;
    later(()=>{box.textContent='';cur=null;later(next,320)},dur)};
   later(next,900)}},
-vit1:{mod:'vit',ic:'🔐',n:()=>T('Le code secret','Le code secret'),
+vit1:{mod:'vit',ic:'🔐',n:()=>T('Le code secret','Le décodeur'),
  run(st,L,done){const N=20,k=Math.min(4+Math.floor(L/2),8),ado=K()&&ageG()>=2,SY=ado?['♠️','♥️','♦️','♣️','🔺','🔷','⭐','🌙']:K()?['🐶','🐱','🐰','🐻','🦊','🐸','🐵','🐼']:['☀️','🌙','⭐','☁️','⚡','❄️','🔥','💧'],sy=shuffle(SY).slice(0,k);
   let i=0,err=0,prev=-1,t0=0,busy=false;
   const key=`<div class="vit-key">${sy.map((x,j)=>`<span><b>${x}</b><i>${j+1}</i></span>`).join('')}</div>`;
-  const show=()=>{if(i>=N){const ms=performance.now()-t0,ok=err<=2;return done(ok,`${N-err} bonnes réponses sur ${N} (objectif : 2 erreurs au maximum).<br>${vRec('vit1',ms,ok)}`)}
+  const show=()=>{if(i>=N){const ms=performance.now()-t0,ok=err<=2;return done(ok,`${pl(N-err,'bonne réponse','bonnes réponses')} sur ${N} (objectif : 2 erreurs au maximum).<br>${vRec('vit1.'+L,ms,ok)}`)}
    let r;do{r=rnd(0,k-1)}while(r===prev);prev=r;i++;busy=false;
    st.innerHTML=`<div class="card">${key}<div class="vit-sym">${sy[r]}</div><div class="vit-nums">${sy.map((_,j)=>`<button data-v="${j}">${j+1}</button>`).join('')}</div><p class="hint">${i} / ${N}</p></div>`;
    if(i===1)t0=performance.now();
@@ -780,7 +782,7 @@ vit2:{mod:'vit',ic:'👀',n:()=>T('Pareil ou pas pareil ?','Pareil ou pas pareil
   const gen=()=>{let a;if(kd)a=Array.from({length:Math.min(3+Math.floor(L/2),7)},()=>pick(FR));else if(ado)a=Array.from({length:Math.min(4+Math.floor(L/2),9)},()=>pick(AL));else a=Array.from({length:Math.min(4+2*Math.floor(L/2),10)},()=>String(rnd(0,9)));
    const same=Math.random()<.5,b=[...a];if(!same){const p=rnd(0,a.length-1);if(L>=5&&p<a.length-1&&a[p]!==a[p+1]){[b[p],b[p+1]]=[b[p+1],b[p]]}else{let v;do{v=kd?pick(FR):ado?pick(AL):String(rnd(0,9))}while(v===a[p]);b[p]=v}}
    const f=x=>kd?x.join(' '):ado?x.join(''):x.join('').replace(/(\d{2})(?=\d)/g,'$1 ');return {a:f(a),b:f(b),same:f(a)===f(b)}};
-  const show=()=>{if(i>=N){const ms=performance.now()-t0,ok=err<=2;return done(ok,`${N-err} bonnes réponses sur ${N} (objectif : 2 erreurs au maximum).<br>${vRec('vit2',ms,ok)}`)}
+  const show=()=>{if(i>=N){const ms=performance.now()-t0,ok=err<=2;return done(ok,`${pl(N-err,'bonne réponse','bonnes réponses')} sur ${N} (objectif : 2 erreurs au maximum).<br>${vRec('vit2.'+L,ms,ok)}`)}
    const p=gen();i++;busy=false;
    st.innerHTML=`<div class="card center"><div class="vit-pair"><div>${p.a}</div><div>${p.b}</div></div><div class="vit-yn"><button id="ys" style="background:#16a34a">✅ Pareil</button><button id="no" style="background:#e11d48">✖️ Pas pareil</button></div><p class="hint">${i} / ${N}</p></div>`;
    if(i===1)t0=performance.now();
@@ -822,7 +824,7 @@ flex2:{mod:'flex',ic:'🧭',n:()=>'Plan B',
 inh1:{mod:'inh',ic:'✋',n:()=>T('Tri du courrier : STOP aux pubs','Attrape les fruits, pas les bonbons','Tri des notifications : STOP aux pubs'),
  run(st,L,done){const N=30,dur=tf()*Math.max(650,1600-120*L),ado=K()&&ageG()>=2,go=ado?TMAILS:K()?FRUITS:MAILS,ng=ado?(L>=4?TPUBS.concat(TINCONNU):TPUBS):K()?(L>=4?['🍬','🍭','🍫','🍰']:['🍬','🍭']):(L>=4?PUBS.concat(INCONNU):PUBS);
   let i=0,hits=0,goN=0,fa=0,cur=null,resp=false;
-  st.innerHTML=`<div class="rule" style="background:var(--inh)">${T('Je garde tout… sauf les PUBS'+(L>=4?' et les INCONNUS':''),'Les fruits OUI… les sucreries NON','Je garde tout… sauf les PUBS'+(L>=4?' et les INCONNUS':''))}</div><div id="gs" class="card stim click" style="font-size:${K()&&ageG()<2?'6rem':'1.8rem'}"></div><p class="hint">Clic sur la carte ou barre Espace</p>`;
+  st.innerHTML=`<div class="rule" style="background:var(--inh)">${T('Je garde tout… sauf les PUBS'+(L>=4?' et les INCONNUS':''),'Les fruits OUI… les sucreries NON','Je garde tout… sauf les PUBS'+(L>=4?' et les INCONNUS':''))}</div><div id="gs" class="card stim click" style="font-size:${K()&&ageG()<2?'6rem':'1.8rem'}"></div><p class="hint">${T('Touchez la carte (sur ordinateur : barre Espace).','Touche la carte (sur ordinateur : barre Espace).')}</p>`;
   const box=st.querySelector('#gs'),hit=()=>{if(!cur||resp)return;resp=true;if(cur.ng){fa++;flashFb(false)}else{hits++;box.classList.add('got')}};
   box.onclick=hit;keyH=e=>{if(e.code==='Space'){e.preventDefault();hit()}};
   const next=()=>{if(i>=N){cur=null;return done(fa<=1&&hits/goN>=.85,`${hits} bons clics sur ${goN} · ${fa} clic(s) à tort sur ${N-goN} pièges (objectif : 1 au maximum).`)}
@@ -872,10 +874,10 @@ epi2:{mod:'epi',ic:'🧑‍🤝‍🧑',n:()=>T('Qui est qui ?','Qui est qui ?')
   st.querySelector('#v').onclick=()=>distract(st,20+2*L,()=>{clearAll();
    const Q=[];shuffle(P).forEach(p=>{Q.push({p,q:T('Comment s\'appelle cette personne ?','Comment s\'appelle cet enfant ?','Comment s\'appelle cette personne ?'),g:p.n,pool:k?KNAMES:NAMES});Q.push({p,q:ado?'Quelle est sa matière préférée ?':k?'Quel animal adore-t-il/elle ?':'Quel est son métier ?',g:p.a,pool:A});if(withB)Q.push({p,q:k?'Quel sport fait-il/elle ?':'Quel est son loisir ?',g:p.b,pool:B})});
    let i=0,good=0;const miss=[];
-   const ask=()=>{if(i>=Q.length)return done(good/Q.length>=.8,`${good} bonnes réponses sur ${Q.length} (objectif : 80 %).${miss.length?'<br>À revoir : '+miss.join(' · '):''}`);
+   const ask=()=>{if(i>=Q.length)return done(good/Q.length>=.8,`${pl(good,'bonne réponse','bonnes réponses')} sur ${Q.length} (objectif : 80 %).${miss.length?'<br>À revoir : '+[...new Set(miss)].join(' · '):''}`);
     const q=Q[i++],opts=shuffle([q.g].concat(sample(q.pool.filter(x=>x!==q.g),3)));
     st.innerHTML=`<div class="card center"><div style="font-size:4.5rem">${q.p.f}</div><h3>${q.q}</h3>${opts.map(o=>`<button class="btn opt">${o}</button>`).join('')}<p class="hint">${i} / ${Q.length}</p></div>`;
-    st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.textContent===q.g;if(ok)good++;else miss.push(`${q.p.f} ${q.p.n} : ${q.p.a}${withB?', '+q.p.b:''}`);flashFb(ok);later(ask,ok?260:650)})};
+    let lk=0;st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(lk)return;lk=1;const ok=b.textContent===q.g;if(ok)good++;else miss.push(`${q.p.f} ${q.p.n} : ${q.p.a}${withB?', '+q.p.b:''}`);flashFb(ok);later(ask,ok?260:650)})};
    ask()})}}
 };
 
@@ -901,9 +903,9 @@ function checkMenu(G,sel){if(sel.some(v=>v==null))return ['Il faut choisir un é
  if(tot>G.budget)er.push(`Budget dépassé de ${eur(tot-G.budget)}.`);G.forb.forEach(f=>{if(o.some(x=>x.tag===f))er.push('Non respecté : '+G.M.tags[f])});
  if(G.cheaper&&!(o[2].c<o[0].c))er.push(`Non respecté : « ${G.cats[2].n} » moins cher que « ${G.cats[0].n} »`);return er}
 function mcq(st,Q,done,face){let i=0,good=0;const miss=[];
- const ask=()=>{if(i>=Q.length)return done(good/Q.length>=.8,`${good} bonnes réponses sur ${Q.length} (objectif : 80 %).${miss.length?'<br>À revoir : '+miss.join(' · '):''}`);const q=Q[i++];
+ const ask=()=>{if(i>=Q.length)return done(good/Q.length>=.8,`${pl(good,'bonne réponse','bonnes réponses')} sur ${Q.length} (objectif : 80 %).${miss.length?'<br>À revoir : '+[...new Set(miss)].join(' · '):''}`);const q=Q[i++];
   st.innerHTML=`<div class="card center"><h3>${q.q}</h3>${shuffle(q.o).map(o=>`<button class="btn opt">${o}</button>`).join('')}<p class="hint">${i} / ${Q.length}</p></div>`;
-  st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.textContent===String(q.g);if(ok)good++;else miss.push(q.q+' → '+q.g);flashFb(ok);later(ask,ok?260:650)})};ask()}
+  let lk=0;st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(lk)return;lk=1;const ok=b.textContent===String(q.g);if(ok)good++;else miss.push(q.q+' → '+q.g);flashFb(ok);later(ask,ok?260:650)})};ask()}
 const opts=(g,pool,n=3)=>[g].concat(sample(pool.filter(x=>x!==g),n));
 
 Object.assign(EX,{
@@ -914,7 +916,7 @@ wm3:{mod:'wm',ic:'👉',n:()=>'Les consignes en chaîne',
   st.querySelector('#v').onclick=()=>orderPick(st,T('Touchez les objets dans l\'ordre de la consigne','Touche les objets dans l\'ordre de la consigne'),bank.map(p=>`<span style="font-size:2.2rem">${p[0]}</span><br>${p[1]}`),ord=>done(ord.length===n&&ord.every((i,k)=>bank[i]===seq[k]),'La consigne était : '+txt),true)}},
 wm4:{mod:'wm',ic:'🧊',n:()=>T('Le frigo en tête','Le trésor qui change','Les réserves en tête'),
  run(st,L,done){const th=sample(K()?KB([['🔵','billes'],['🃏','cartes'],['⭐','autocollants'],['🍬','bonbons']],[['🎟️','tickets de bus'],['🍫','barres de céréales'],['📒','cahiers'],['🖊️','stylos']]):[['🥛','yaourts'],['🥚','œufs'],['🍎','pommes'],['🧃','briques de jus'],['🧀','portions de fromage']],L>=5?3:L>=3?2:1),cnt=th.map(()=>rnd(2,6)),start=cnt.slice(),ev=[];
-  for(let i=0;i<3+L;i++){const j=rnd(0,th.length-1),d=rnd(1,3),minus=cnt[j]>=d&&Math.random()<.5;cnt[j]+=minus?-d:d;ev.push(`${th[j][0]} ${minus?T('Vous utilisez','Tu donnes','Tu utilises'):T('Vous achetez','Tu gagnes','Tu achètes')} <b>${d}</b> ${th[j][1]}`)}
+  for(let i=0;i<3+L;i++){const j=rnd(0,th.length-1),d=rnd(1,3),minus=cnt[j]>=d&&Math.random()<.5;cnt[j]+=minus?-d:d;ev.push(`${th[j][0]} ${minus?T('Vous utilisez','Tu donnes','Tu utilises'):T('Vous achetez','Tu gagnes','Tu achètes')} <b>${d}</b> ${d>1?th[j][1]:th[j][1].replace(/^(\S+?)s(?=\s|$)/,'$1')}`)}
   let i=0;const show=()=>{if(i<ev.length){st.innerHTML=`<div class="card"><div class="flash">${ev[i++]}</div><p class="hint">${i} sur ${ev.length}</p></div>`;later(()=>{st.innerHTML='<div class="card"><div class="big">…</div></div>';later(show,300)},tf()*Math.max(1800,3300-170*L))}
    else{st.innerHTML=`<div class="card center"><h3>${T('Combien en reste-t-il ?','Combien il en reste ?')}</h3>${th.map(t=>`<p>${t[0]} ${t[1]} : <input class="num q" type="text" inputmode="numeric" autocomplete="off"></p>`).join('')}<button class="btn go" id="v">✅ Valider</button></div>`;st.querySelector('.q').focus();
     st.querySelector('#v').onclick=()=>{const a=[...st.querySelectorAll('.q')].map(x=>num(x.value));done(a.every((v,j)=>v===cnt[j]),'Réponse : '+th.map((t,j)=>`${t[0]} ${start[j]} au départ → <b>${cnt[j]}</b> ${t[1]}`).join(' · '))}}};
@@ -923,12 +925,12 @@ flex3:{mod:'flex',ic:'🔁',n:()=>T('Un chiffre, un jour','Un chiffre, une lettr
  run(st,L,done){const n=Math.min(3+Math.floor(L/2),7),B=(K()?['A','B','C','D','E','F','G']:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche']).slice(0,n),sec=L>=5?B.reverse():B,ord=[];
   for(let i=0;i<n;i++)ord.push(String(i+1),sec[i]);const pos=sample(range(24),2*n),at={};pos.forEach((c,i)=>at[c]=ord[i]);let p=0,err=0;const t0=Date.now();
   st.innerHTML=`<div class="rule" style="background:var(--flex)">${ord.slice(0,4).join(' → ')} → …</div><div class="card"><div class="tm">${range(24).map(c=>at[c]?`<button data-v="${at[c]}">${at[c]}</button>`:'<span></span>').join('')}</div></div><p class="hint" id="fe"></p>`;
-  st.querySelectorAll('.tm button').forEach(b=>b.onclick=()=>{if(b.dataset.v===ord[p]){p++;b.disabled=true;if(p===ord.length)done(err<=1,`${err} erreur(s), ${Math.round((Date.now()-t0)/1000)} secondes.`)}else{err++;flashFb(false);st.querySelector('#fe').textContent='Erreurs : '+err}})}},
+  st.querySelectorAll('.tm button').forEach(b=>b.onclick=()=>{if(b.dataset.v===ord[p]){p++;b.disabled=true;if(p===ord.length)done(err<=1,`${err} erreur(s), ${pl(Math.round((Date.now()-t0)/1000),'seconde','secondes')}.`)}else{err++;flashFb(false);st.querySelector('#fe').textContent='Erreurs : '+err}})}},
 inh3:{mod:'inh',ic:'🗣️',n:()=>'Jacques a dit',
  run(st,L,done){const N=20,lim=tf()*Math.max(1600,4000-280*L),C=[['rouge','#ef4444'],['bleu','#3b82f6'],['vert','#22c55e'],['jaune','#eab308']];let i=0,err=0;
   st.innerHTML=`<div id="ji" class="card stim" style="background:#1e1b4b;color:#fff"></div><div class="row">${C.map((c,k)=>`<button class="btn xl jb" data-k="${k}" style="background:${c[1]};min-width:150px">${c[0].toUpperCase()}</button>`).join('')}</div><div class="bar"><i id="jbar"></i></div><p class="hint" id="jn"></p>`;
   const box=st.querySelector('#ji'),bar=st.querySelector('#jbar'),bt=[...st.querySelectorAll('.jb')];
-  const next=()=>{if(i>=N)return done(err<=2,`${N-err} consignes bien traitées sur ${N} (objectif : 2 erreurs au maximum).`);i++;
+  const next=()=>{if(i>=N)return done(err<=2,`${pl(N-err,'consigne bien traitée','consignes bien traitées')} sur ${N} (objectif : 2 erreurs au maximum).`);i++;
    const go=Math.random()<.6,k=rnd(0,3),sauf=L>=4&&Math.random()<.3,ink=L>=6?C[rnd(0,3)][1]:'#fff',pre=go?'Jacques a dit : ':(L>=5&&Math.random()<.5?pick(['Jacques a lu : ','Jacob a dit : ','Jacques dit que : ']):'');
    box.innerHTML=`<div>${pre?`<span style="color:#fde68a">${pre}</span><br>`:''}${T('touchez','touche')} ${sauf?'tout SAUF le':'le'} <span style="color:${ink}">${C[k][0].toUpperCase()}</span></div>`;
    st.querySelector('#jn').textContent=i+' / '+N;bar.style.animation='none';void bar.offsetWidth;bar.style.animation=`shrink ${lim}ms linear forwards`;
@@ -954,7 +956,7 @@ org4:{mod:'org',ic:'🗺️',n:()=>'La tournée la plus courte',
 epi3:{mod:'epi',ic:'🗝️',n:()=>T('Où ai-je rangé… ?','Où j\'ai rangé… ?'),
  run(st,L,done){const n=Math.min(3+Math.floor(L/2),7),ob=sample(K()?KB(KOBJ,TOBJ):OBJ,n),pl=sample(K()?KB(KPLACES,TPLACES):PLACES,Math.min(n+2,12)),P=ob.map((o,i)=>({o,p:pl[i]}));
   st.innerHTML=`<div class="card">${P.map(x=>`<p style="font-size:1.25rem"><span style="font-size:2rem">${x.o[0]}</span> <b>${x.o[1]}</b> → ${x.p}</p>`).join('')}<div class="center"><button class="btn go" id="v">${T('J\'ai mes images : cacher','J\'ai mes images : cache')}</button></div></div>`;
-  st.querySelector('#v').onclick=()=>distract(st,20+3*L,()=>{clearAll();mcq(st,shuffle(P).map(x=>({q:`${x.o[0]} Où se trouve : ${x.o[1]} ?`,g:x.p,o:pl})),done)})}},
+  st.querySelector('#v').onclick=()=>distract(st,20+3*L,()=>{clearAll();mcq(st,shuffle(P).map(x=>({q:`${x.o[0]} Où ${/^(les|des|mes) /i.test(x.o[1])?'se trouvent':'se trouve'} ${x.o[1]} ?`,g:x.p,o:pl})),done)})}},
 epi4:{mod:'epi',ic:'📰',n:()=>'L\'histoire du jour',
  run(st,L,done){const k=K(),A=pick(k?KNAMES:NAMES),B=pick((k?KNAMES:NAMES).filter(x=>x!==A)),MO={matin:[10,11,12],'après-midi':[16,17,18],soir:[20,21,22]};
   const PL=k?['à la piscine','à la bibliothèque','au parc','à la boulangerie','au stade','au cinéma','à la fête foraine','chez le marchand de glaces']:['à la pharmacie','au marché','à la médiathèque','à la mairie','à la gare','chez le fleuriste','à la poste','au garage'],
@@ -1023,7 +1025,7 @@ flex4:{mod:'flex',ic:'🗃️',n:()=>'Ranger, puis ranger autrement',
   play1()}},
 inh4:{mod:'inh',ic:'🚦',n:()=>'Le feu qui passe au rouge',
  run(st,L,done){const N=24,win=tf()*Math.max(800,1500-70*L),ssd=Math.min(100+45*L,win*.5);let i=0,go=0,goHit=0,stN=0,stOK=0,cur=null;
-  st.innerHTML=`<div class="rule" style="background:var(--inh)">🟢 ${T('Touchez vite','Touche vite')} · 🔴 ${T('STOP : on ne touche pas','STOP : on ne touche pas')}</div><div id="fr" class="card stim click" style="font-size:7rem"></div><p class="hint">Clic sur la carte ou barre Espace</p>`;
+  st.innerHTML=`<div class="rule" style="background:var(--inh)">🟢 ${T('Touchez vite','Touche vite')} · 🔴 ${T('STOP : on ne touche pas','STOP : on ne touche pas')}</div><div id="fr" class="card stim click" style="font-size:7rem"></div><p class="hint">${T('Touchez la carte (sur ordinateur : barre Espace).','Touche la carte (sur ordinateur : barre Espace).')}</p>`;
   const box=st.querySelector('#fr'),hit=()=>{if(!cur||cur.resp)return;cur.resp=true;if(cur.red)flashFb(false);else box.classList.add('got')};
   box.onclick=hit;keyH=e=>{if(e.code==='Space'){e.preventDefault();hit()}};
   const next=()=>{if(i>=N){cur=null;return done(goHit/go>=.85&&stOK/stN>=.5,`${goHit} ${T('feux verts touchés sur','feux verts touchés sur')} ${go} · ${stOK} ${T('arrêts réussis sur','arrêts réussis sur')} ${stN} (${T('objectif : 85 % des verts et la moitié des rouges','objectif : 85 % des verts et la moitié des rouges')}).`)}
@@ -1084,10 +1086,10 @@ function genPlan(L){const n=Math.min(3+Math.floor(L/2),7),bank=K()?KB(KAPPT,TAPP
   if(cons.length>=2)return {tasks,cons}}
  return genPlan(Math.max(1,L-1))}
 function conTxt(P,c){const t=P.tasks[c.i];switch(c.t){
- case'before':return `${t.e} <b>${t.n}</b> : doit être terminé avant 12 h`;
+ case'before':return `${t.e} <b>${t.n}</b> : à finir avant 12 h`;
  case'after':return `${t.e} <b>${t.n}</b> : pas avant 14 h`;
  case'win':return `${t.e} <b>${t.n}</b> : possible seulement entre ${c.a} h et ${c.b} h`;
- case'prec':return `${t.e} <b>${t.n}</b> doit être terminé avant de commencer ${P.tasks[c.j].e} <b>${P.tasks[c.j].n}</b>`;
+ case'prec':return `${t.e} <b>${t.n}</b> : à finir avant de commencer ${P.tasks[c.j].e} <b>${P.tasks[c.j].n}</b>`;
  case'lunch':return '🍽️ Garder 12 h – 13 h libre pour déjeuner'}}
 function checkPlan(P,a){const er=[],T_=P.tasks;
  if(a.some(x=>x==null))return ['Toutes les activités doivent avoir une heure.'];
@@ -1110,9 +1112,9 @@ att2:L=>({f:[T(`Cherchez toutes les <b>clés 🔑</b> dans la grille.`,`Cherche 
 att3:L=>({r:1,f:[T(`Des véhicules passent <b>un par un</b>.`,`Des animaux passent <b>un par un</b>.`,`Des ballons passent <b>un par un</b>.`),T(`Quand c'est l'<b>ambulance 🚑</b>, touchez le cadre.`,`Quand c'est le <b>singe 🐵</b>, touche le cadre.`,`Quand c'est la <b>coupe 🏆</b>, touche le cadre.`),T(`En même temps, <b>comptez les bus 🚌</b> dans votre tête, sans les toucher.`,`En même temps, <b>compte les grenouilles 🐸</b> dans ta tête, sans les toucher.`,`En même temps, <b>compte les ballons de basket 🏀</b> dans ta tête, sans les toucher.`),T(`À la fin, dites combien de bus sont passés.`,`À la fin, dis combien de grenouilles sont passées.`,`À la fin, dis combien de ballons de basket sont passés.`)],
  tip:T(`deux choses à la fois, c'est difficile pour tout le monde. Allez à votre rythme.`,`deux choses à la fois, c'est difficile pour tout le monde. C'est normal de se tromper au début.`),ok:T(`touché presque toutes les ambulances, et trouvé le bon nombre de bus${L<3?' (à 1 près)':''}.`,`touché presque tous les singes, et trouvé le bon nombre de grenouilles${L<3?' (à 1 près)':''}.`,`touché presque toutes les coupes, et trouvé le bon nombre de ballons${L<3?' (à 1 près)':''}.`),w:T(`faire deux choses à la fois sans en oublier une.`,`faire deux choses à la fois.`)}),
 vit1:L=>({f:[T(`En haut, il y a le <b>code</b> : chaque symbole a son chiffre.`,`En haut, il y a le <b>code secret</b> : chaque image a son chiffre.`,`En haut, il y a le <b>code secret</b> : chaque symbole a son chiffre.`),T(`Un symbole s'affiche. Touchez <b>son chiffre</b>.`,`Une image s'affiche. Touche <b>son chiffre</b>.`,`Un symbole s'affiche. Touche <b>son chiffre</b>.`),T(`Il y en a 20. À la fin, vous voyez votre temps.`,`Il y en a 20. À la fin, tu vois ton temps.`)],
- tip:T(`ce n'est pas une course : vous essayez seulement de battre votre propre record.`,`ce n'est pas une course : tu essaies juste de battre ton propre record.`),ok:`2 erreurs au maximum`,w:T(`traiter les informations un peu plus vite, sans se tromper.`,`aller un peu plus vite, sans te tromper.`)}),
+ tip:T(`ce n'est pas une course : vous essayez seulement de battre votre propre record.`,`ce n'est pas une course : tu essaies juste de battre ton propre record.`),ok:`2 erreurs au maximum.`,w:T(`traiter les informations un peu plus vite, sans se tromper.`,`aller un peu plus vite, sans te tromper.`)}),
 vit2:L=>({f:[T(`Deux numéros s'affichent, l'un sous l'autre.`,`Deux suites de fruits s'affichent, l'une sous l'autre.`,`Deux codes s'affichent, l'un sous l'autre.`),T(`Touchez <b>Pareil</b> s'ils sont identiques, <b>Pas pareil</b> sinon.`,`Touche <b>Pareil</b> si elles sont identiques, <b>Pas pareil</b> sinon.`,`Touche <b>Pareil</b> s'ils sont identiques, <b>Pas pareil</b> sinon.`),T(`Il y en a 20. À la fin, vous voyez votre temps.`,`Il y en a 20. À la fin, tu vois ton temps.`)],
- tip:T(`ce n'est pas une course : vous essayez seulement de battre votre propre record.`,`ce n'est pas une course : tu essaies juste de battre ton propre record.`),ok:`2 erreurs au maximum`,w:T(`vérifier vite un numéro ou un code.`,`recopier vite et juste.`)}),
+ tip:T(`ce n'est pas une course : vous essayez seulement de battre votre propre record.`,`ce n'est pas une course : tu essaies juste de battre ton propre record.`),ok:`2 erreurs au maximum.`,w:T(`vérifier vite un numéro ou un code.`,`recopier vite et juste.`)}),
 wm1:L=>({f:[T(`Des articles passent <b>un par un</b>, avec leur prix.`,`Des choses à acheter passent <b>une par une</b>, avec leur prix.`),T(`<b>Additionnez</b> les prix dans votre tête.`,`<b>Additionne</b> les prix dans ta tête.`),L>=6?T(`À la fin, tapez le <b>total</b>, puis la <b>monnaie</b> rendue.`,`À la fin, tape le <b>total</b>, puis la <b>monnaie</b> rendue.`):T(`À la fin, tapez le <b>total</b>.`,`À la fin, tape le <b>total</b>.`)],
  
  tip:T(`redites le total tout bas après chaque article : « 3 €… 5,50 €… 8 € ».`,`redis le total tout bas après chaque prix : « 3 €… 5 €… 8 € ».`),
@@ -1157,11 +1159,11 @@ epi1:L=>{const n=4+L;return {f:[T(`Apprenez <b>${n} mots</b>, sans les écrire.`
  
  tip:T(`plus l'histoire est bizarre, mieux on la retient.`,`plus l'histoire est rigolote, mieux on retient.`),ok:`au moins ${Math.ceil(.8*n)} mots sur ${n}.`,w:T(`retenir une liste de courses.`,`retenir ce qu'il faut mettre dans ton sac.`)}},
 epi2:L=>{const n=Math.min(2+Math.floor(L/2),6),b=L>=3,q=n*(b?3:2);return {f:[T(`Retenez chaque personne : prénom, métier${b?', loisir':''}.`,`Retiens chaque enfant : prénom, animal${b?', sport':''}.`,`Retiens chaque personne : prénom, matière préférée${b?', sport':''}.`),T(`Inventez un <b>lien</b> (« <b>B</b>oris le <b>B</b>oulanger a une <b>B</b>arbe »).`,`Invente un <b>lien rigolo</b> (« <b>L</b>éo le <b>L</b>oup »).`,`Invente un <b>lien</b> (« <b>M</b>ila adore les <b>M</b>aths »).`),T(`Après un petit jeu, touchez les bonnes réponses.`,`Après un petit jeu, touche les bonnes réponses.`)],
- tip:T(`dites chaque prénom à voix haute en regardant le visage.`,`dis chaque prénom tout haut en regardant le visage.`),ok:`au moins ${Math.ceil(.8*q)} bonnes réponses sur ${q}.`,w:T(`retenir les personnes qu'on rencontre.`,`retenir le prénom des nouveaux copains.`)}},
+ tip:T(`dites chaque prénom à voix haute en regardant le visage.`,`dis chaque prénom tout haut en regardant le visage.`),ok:Math.ceil(.8*q)>=q?`toutes les bonnes réponses (${q} sur ${q}).`:`au moins ${Math.ceil(.8*q)} bonnes réponses sur ${q}.`,w:T(`retenir les personnes qu'on rencontre.`,`retenir le prénom des nouveaux copains.`)}},
 epi3:L=>({f:[T(`Retenez <b>où est rangé</b> chaque objet.`,`Retiens <b>où est rangé</b> chaque objet.`),T(`Imaginez la scène <b>en exagérant</b>.`,`Imagine la scène <b>en exagérant</b>.`),T(`Après un petit jeu, retrouvez l'endroit de chaque objet.`,`Après un petit jeu, retrouve l'endroit de chaque objet.`)],
  tip:T(`des clés géantes qui débordent du tiroir, ça se retient !`,`un ballon géant coincé sous le lit, ça se retient !`),ok:`80 % de bonnes réponses.`,w:T(`retrouver ses clés, ses lunettes.`,`retrouver tes affaires.`)}),
 epi4:L=>{const q=Math.min(4+L,12);return {f:[T(`Lisez l'histoire lentement : <b>Qui ? Où ? Quand ? Quoi ?</b>`,`Lis l'histoire lentement : <b>Qui ? Où ? Quand ? Quoi ?</b>`),T(`Fermez les yeux et <b>racontez-la-vous</b> une fois.`,`Ferme les yeux et <b>raconte-la-toi</b> une fois.`),T(`Après un petit jeu, répondez aux questions.`,`Après un petit jeu, réponds aux questions.`)],
- tip:T(`faites-vous un petit film de l'histoire.`,`fais-toi un petit film de l'histoire.`),ok:`au moins ${Math.ceil(.8*q)} bonnes réponses sur ${q}.`,w:T(`se souvenir d'une conversation.`,`te souvenir de ce qu'on t'a raconté.`)}},
+ tip:T(`faites-vous un petit film de l'histoire.`,`fais-toi un petit film de l'histoire.`),ok:Math.ceil(.8*q)>=q?`toutes les bonnes réponses (${q} sur ${q}).`:`au moins ${Math.ceil(.8*q)} bonnes réponses sur ${q}.`,w:T(`se souvenir d'une conversation.`,`te souvenir de ce qu'on t'a raconté.`)}},
 epi5:L=>({f:[T(`Un message annonce un rendez-vous.`,`Un message annonce une activité.`),L>=4&&T(`Le message <b>disparaît</b> : retenez-le juste le temps de le noter.`,`Le message <b>disparaît</b> : retiens-le juste le temps de le noter.`),T(`Notez-le : <b>quoi, quel jour, quelle heure</b>.`,`Note-le : <b>quoi, quel jour, quelle heure</b>.`),L>=6&&T(`Si un message dit « <b>changement</b> », notez-le à nouveau : il remplace l'ancien.`,`Si un message dit « <b>changement</b> », note-le à nouveau : il remplace l'ancien.`)],
  tip:T(`noter tout de suite, c'est ne plus avoir à retenir.`,`noter tout de suite, c'est ne plus avoir à retenir !`),ok:T(`bien noté tous les rendez-vous.`,`bien noté toutes les activités.`),w:T(`prendre le réflexe de tout noter.`,`prendre le réflexe d'utiliser ton agenda.`)})
 };
@@ -1267,7 +1269,7 @@ function nextInQueue(){if(!queue||!queue.length){queue=null;return home()}const 
    if(!early)S.hist.push({t:Date.now(),id:'bell',ok:hit?1:0,l:1});if(hit)gain(2,'mission cloche');
    bell=`<div class="card center"><b>🔔 Mission cloche (${mmss(b.target)})</b> : ${early?'séance terminée avant l\'heure prévue, mission non comptée.':hit?'réussie, cloche à '+mmss(b.clicked)+' 🎉':b.clicked!=null?'cloche à '+mmss(b.clicked)+' — un peu loin de l\'heure prévue.':T('oubliée cette fois. La prochaine fois, regardez le chrono après chaque exercice.','oubliée cette fois. La prochaine fois, regarde le chrono après chaque exercice.')}</div>`}
   if(S.sesDay!==DAY())gain(5,'séance du jour');else checkBadges();S.sesDay=DAY();save();MB=[];const cm=curMis(),RG=gainsHTML(),RN=newsHTML(),CH=chestHTML();
-  app.innerHTML=head('Séance terminée 🎊')+`<div class="card cta"><h2>Bravo, séance terminée !</h2><p>${T('Séances réalisées','Séances faites')} : <b>${S.sessions}</b></p></div>${RG}${RN}${CH}<div id="chn"></div>${bell}${cm?`<div class="card" style="background:linear-gradient(120deg,#f59e0b,#db2777);color:#fff"><h2 style="margin-top:0">🌍 ${T('N\'oubliez pas votre mission','N\'oublie pas ta mission')}</h2><div class="ast" style="background:#fff"><span class="ai">${cm.ic}</span><div style="flex:1"><h3>${esc(cm.ti)}</h3>${cm.w?`<p>🕐 ${esc(cm.w)}</p>`:''}</div></div></div>`:gMisCard()}<div class="center"><button class="btn go" onclick="home()">🏠 Accueil</button></div>`;bindChest();bindMis();return}
+  app.innerHTML=head('Séance terminée 🎊')+`<div class="card cta"><h2>Bravo, séance terminée !</h2><p>${T('Séances réalisées','Séances faites')} : <b>${S.sessions}</b></p></div>${RG}${RN}${CH}<div id="chn"></div>${bell}${cm?`<div class="card" style="background:linear-gradient(120deg,#f59e0b,#db2777);color:#fff"><h2 style="margin-top:0">🌍 ${T('N\'oubliez pas votre mission','N\'oublie pas ta mission')}</h2><div class="ast" style="background:#fff"><span class="ai">${cm.ic}</span><div style="flex:1"><h3>${esc(cm.ti)}</h3>${cm.tx?`<p>${esc(cm.tx)}</p>`:''}${cm.w?`<p>🕐 ${esc(cm.w)}</p>`:''}</div></div></div>`:gMisCard()}<div class="center"><button class="btn go" onclick="home()">🏠 Accueil</button></div>`;bindChest();bindMis();return}
  play(id)}
 
 /* ---- Rappel différé de la dernière liste ---- */
@@ -1275,7 +1277,7 @@ const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<60?`${Math.max(1
 function recallLast(){clearAll();const L=S.last,m=MODS.epi;
  app.innerHTML=head('🔁 La liste, plus tard',m.c)+`<div class="card strat" style="--c:${m.c}"><p style="font-size:1.15rem">${T('Vous avez appris une liste il y a','Tu as appris une liste il y a')} <b>${ago(L.t)}</b>. ${T('Retrouvez le plus de mots possible, sans aide. Se tester plus tard aide le souvenir à tenir.','Retrouve le plus de mots possible, sans aide. Se tester plus tard aide le souvenir à tenir.')}</p></div><div id="stage"></div>`;
  recallUI(document.getElementById('stage'),L.w,r=>{L.r.push({t:Date.now(),k:r.found.length});S.hist.push({t:Date.now(),id:'recall',ok:r.found.length/L.w.length>=.6?1:0,l:L.w.length});save();
-  app.innerHTML=head('🔁 La liste, plus tard',m.c)+`<div class="card center"><div class="big">${r.missed.length?'🧠':'🏆'}</div><p class="res"><b>${r.found.length}</b> mot(s) sur ${L.w.length} après ${ago(L.t)}.</p><p>La liste complète : ${L.w.map(w=>`<span class="chip" style="background:${r.found.includes(w)?'#bbf7d0':'#fecaca'}">${w}</span>`).join('')}</p><p class="hint">${T('Vous pourrez la retenter demain depuis l\'accueil.','Tu pourras réessayer demain depuis l\'accueil.')}</p><div class="row"><button class="btn go" onclick="${queue?'nextInQueue()':'home()'}">Continuer ▶</button></div></div>`})}
+  app.innerHTML=head('🔁 La liste, plus tard',m.c)+`<div class="card center"><div class="big">${r.missed.length?'🧠':'🏆'}</div><p class="res"><b>${r.found.length}</b> mot(s) sur ${L.w.length} après ${ago(L.t)}.</p><p>La liste complète : ${L.w.map(w=>`<span class="chip" style="background:${r.found.includes(w)?'#bbf7d0':'#fecaca'}">${w}</span>`).join('')}</p><p class="hint">${T('Vous pourrez la retenter plus tard, depuis la page Exercices.','Tu pourras réessayer plus tard, depuis la page Exercices.')}</p><div class="row"><button class="btn go" onclick="${queue?'nextInQueue()':'home()'}">Continuer ▶</button></div></div>`})}
 
 /* ---- Intention « Si… alors… » ---- */
 function intentForm(){clearAll();const m=MODS.epi;
@@ -1408,6 +1410,8 @@ const GEN=[
  ai:[`Une photocopie du tableau ou du cours.`,`Une photo du tableau, si le prof est d'accord.`,`Je demande qu'on me l'écrive ou qu'on me l'envoie.`],
  ad:[`On lui donne les devoirs déjà écrits.`,`Je demande qu'on répète plus doucement.`,`Je demande qu'on ralentisse ou qu'on répète.`]}
 ];
+const KAD={g16:`Je coupe l'activité en petits morceaux, avec une pause.`,g17:`J'écoute d'abord. J'écris ensuite.`,g18:`Je relis avec mon doigt, ligne par ligne.`,g19:`Je commence par le plus important.`,g20:`Je demande les devoirs déjà écrits.`};
+const gAd=(g,a,b)=>a===1&&KAD[g.k]||g.ad[b];
 const GENK={};GEN.forEach(g=>GENK[g.k]=g);
 const myGen=()=>(S.gen||[]).map(k=>GENK[k]).filter(Boolean);
 const priIds=()=>[...new Set(myGen().flatMap(g=>g.ex))];
@@ -1428,15 +1432,16 @@ function whenFor(ti,tx){const t=(ti+' '+(tx||'')).toLowerCase(),u=ti.toLowerCase
  if(/^au clavier/.test(u))return [sc,'Après le dîner','Le week-end'];
  if(h(/(avant de rendre|avant d'envoyer|te demande|vous demande)/))return [S0];
  if(/^(quand|au |aux |à la |en conversation|en discussion|en classe|en cours|pendant|un message|une notification|une consigne|envie|le temps d'écran|avant de sortir|un exercice|un code|une info|le téléphone|un achat)/.test(u))return [S0];
+ if(h(/(promenade|nom des rues|en marchant)/))return ['En promenade',S0];
+ if(h(/(le soir|ce soir|la veille|cartable|sac pour|(^|[^a-z])demain(?! matin))/))return ['Après le dîner','Avant de me coucher'];
  if(h(/matin/))return ['Le matin, en me levant',T('Après le petit-déjeuner','Après le petit-déjeuner')];
- if(h(/(le soir|ce soir|demain|la veille|cartable|sac pour|raconte)/))return ['Après le dîner','Avant de me coucher'];
  if(h(/(repas|recette|cuisin|ingrédient|plat |mettre la table|goûter)/)&&!h(/chronom/))return T(['En préparant le déjeuner','En préparant le dîner','Le week-end, pour un repas'],['Avant le goûter','En aidant à préparer le dîner','Le week-end'],['En préparant le repas','Le week-end']);
  if(h(/(chronom|jeu|cartes|grille|puzzle|coloriage|différences)/))return T(['Après le déjeuner','En fin d\'après-midi','Après le dîner','Le week-end'],[sc,'Après le goûter','Le week-end'],[sc,'Après le dîner','Le week-end']);
- if(h(/(devoirs|leçon|copie|contrôle|révis|tables|cahier)/))return K()?[sc,T('','Après le goûter','Après manger'),'Pendant mes devoirs'].filter(Boolean):['Au calme, à un moment fixe de la journée',S0];
- if(h(/(lis |lisez|lire|lecture|article|histoire|journal|chapitre|film|émission|document|facture|courrier|papiers)/))return T(['Après le déjeuner','En fin d\'après-midi','Après le dîner','Le week-end'],[sc,'Après le goûter','Avant de me coucher'],[sc,'Après le dîner','Avant de me coucher']);
+ if(h(/(devoirs|leçon|copie|contrôle|révis|tables|cahier|relis mes notes|avec mon doigt)/))return K()?[sc,T('','Après le goûter','Après manger'),'Pendant mes devoirs'].filter(Boolean):['Au calme, à un moment fixe de la journée',S0];
+ if(h(/((^|[^a-zé])(lis|lisez|lire) |lecture|article|histoire|journal|chapitre|film|émission|document|facture|courrier|papiers)/))return T(['Après le déjeuner','En fin d\'après-midi','Après le dîner','Le week-end'],[sc,'Après le goûter','Avant de me coucher'],[sc,'Après le dîner','Avant de me coucher']);
  if(h(/(même endroit|ranger|rangement|ménage|range )/))return [home,'Le week-end',S0];
  if(h(/(travail|travaille)/))return K()?[sc,'Pendant mes devoirs']:['En commençant ma journée de travail','Après la pause du midi',S0];
- if(h(/(courses|magasin|caisse|rayon|boulangerie|payer|monnaie|achète|promo|téléphone|appel|message|mail|notification|conversation|parole|classe|imprévu|problème|interromp|rue|trajet|chemin|sortir|rendez-vous|consigne|quand |dès qu|au prochain|à la prochaine|chaque fois|alarme)/))return [S0];
+ if(h(/(courses|magasin|caisse|rayon|boulangerie|payer|achat|demande qu'on|monnaie|achète|promo|téléphone|appel|message|mail|notification|conversation|parole|classe|imprévu|problème|interromp|rue|trajet|chemin|sortir|rendez-vous|consigne|quand |dès qu|au prochain|à la prochaine|chaque fois|alarme)/))return [S0];
  return WHEN()}
 // étape 2 du choix d'une mission : à quel moment ? (c'est le « si… alors… »)
 function misWhen(ic,ti,tx){clearAll();queue=null;const c=curMis(),W=whenFor(ti,tx);
@@ -1452,7 +1457,7 @@ function misWhen(ic,ti,tx){clearAll();queue=null;const c=curMis(),W=whenFor(ti,t
 function misPick(){if(!S.misI&&!window.NOGUIDE&&gGuide())return gMisIntro(0);clearAll();queue=null;MB=[];const G=myGen(),a=gA4(),b=gA3();
  const item=(ic,lab,ti,bg)=>`<div class="ast" style="background:${bg}"><span class="ai">${ic}</span><div style="flex:1"><p style="margin:0;font-weight:800;text-transform:uppercase;font-size:.85rem">${lab}</p><h3>${ti}</h3>${misBtn(ic,ti,'')}</div></div>`;
  app.innerHTML=head('⭐ Choisir ma mission','#b45309')+`<p class="center" style="margin:0 0 10px"><button class="btn lite" onclick="gMisIntro(0)">❓ Comment ça marche</button></p><div class="todo"><p style="margin:0">${T('<b>Choisissez UNE seule idée.</b><br>Vous la ferez tous les jours cette semaine.','<b>Choisis UNE seule idée.</b><br>Tu la feras tous les jours cette semaine.')}</p></div>
- ${G.length?G.map(g=>`<div class="card strat" style="--c:${MODS[g.m].c}"><p style="margin:0;font-weight:800;color:${MODS[g.m].c}">${a===0?'CE QUI GÊNE MON ENFANT':'CE QUI ME GÊNE'}</p><h2 style="margin:.1em 0 .1em">${g.ic} ${g.t[a]}</h2><p style="margin:0 0 8px;font-weight:700">⬇ Deux idées pour que ça aille mieux :</p><div class="asts">${item('🧰','Une aide',g.ai[b],'#bfdbfe')}${item('🔧','Faire plus simple',g.ad[b],'#bbf7d0')}</div></div>`).join(''):`<div class="card center"><p style="font-size:1.15rem">${a===0?'Pour avoir des idées adaptées, dites d\'abord ce qui gêne votre enfant.':T('Pour avoir des idées adaptées, dites d\'abord ce qui vous gêne.','Pour avoir des idées adaptées, dis d\'abord ce qui te gêne.')}</p><button class="btn go" onclick="genForm()">🎯 ${a===0?'Les gênes quotidiennes de mon enfant':'Mes gênes quotidiennes'}</button></div>`}
+ ${G.length?G.map(g=>`<div class="card strat" style="--c:${MODS[g.m].c}"><p style="margin:0;font-weight:800;color:${MODS[g.m].c}">${a===0?'CE QUI GÊNE MON ENFANT':'CE QUI ME GÊNE'}</p><h2 style="margin:.1em 0 .1em">${g.ic} ${g.t[a]}</h2><p style="margin:0 0 8px;font-weight:700">⬇ Deux idées pour que ça aille mieux :</p><div class="asts">${item('🧰','Une aide',g.ai[b],'#bfdbfe')}${item('🔧','Faire plus simple',gAd(g,a,b),'#bbf7d0')}</div></div>`).join(''):`<div class="card center"><p style="font-size:1.15rem">${a===0?'Pour avoir des idées adaptées, dites d\'abord ce qui gêne votre enfant.':T('Pour avoir des idées adaptées, dites d\'abord ce qui vous gêne.','Pour avoir des idées adaptées, dis d\'abord ce qui te gêne.')}</p><button class="btn go" onclick="genForm()">🎯 ${a===0?'Les gênes quotidiennes de mon enfant':'Mes gênes quotidiennes'}</button></div>`}
  <div class="card strat" style="--c:#b45309"><h2 style="margin-top:0">✍️ ${T('Ou votre propre idée','Ou ton idée à toi')}</h2><p style="margin:0 0 8px">${T('Une chose de votre vie que vous voulez mieux réussir.','Une chose de ta vie que tu veux mieux réussir.')}</p><input type="text" id="own" autocomplete="off" placeholder="${T('ex. : préparer mes affaires la veille','ex. : préparer mon sac la veille')}"><div class="center" style="margin-top:8px"><button class="btn go" id="ov">Suivant ▶</button></div></div>`;
  bindMis();document.getElementById('ov').onclick=()=>{const v=document.getElementById('own').value.trim();if(v)misWhen('✍️',v,'')}}
 const DAY=()=>new Date().toDateString();
@@ -1461,9 +1466,9 @@ const stepBox=(col,done,ti,body,ic)=>`<div class="card stp${col==='#4f46e5'?'':'
 function misDone(){const x=curMis();if(!x)return;x.d=x.d||{};if(x.d[DAY()])delete x.d[DAY()];else{x.d[DAY()]=1;x.g=x.g||{};if(!x.g[DAY()]){x.g[DAY()]=1;S.hist.push({t:Date.now(),id:'mis',ok:1,l:1});GL=[];gain(3,'mission du jour')}}save();home()}
 function misEnd(v){const x=curMis();if(!x)return;if(v){S.hab=S.hab||[];S.hab.push({ic:x.ic,ti:x.ti,t:Date.now()})}S.mis=[];save();misPick()}
 function misCard(){const x=curMis(),col='#b45309';
- if(!x)return stepBox(col,false,'Ma mission à choisir',`<p style="font-size:1.15rem;margin:0 0 4px">${T('Une petite chose à faire chaque jour, <b>sans écran</b>, dans votre vie.','Une petite chose à faire chaque jour, <b>sans écran</b>, à la maison ou à l\'école.')}</p><p style="margin:0 0 10px">${T('Exemple : poser mes clés toujours au même endroit.','Exemple : préparer mon sac la veille.')}</p><button class="btn go" style="width:100%;margin:0" onclick="misPick()">⭐ Choisir ma mission</button>`,'🌍');
+ if(!x)return stepBox(col,false,'Ma mission à choisir',`<p style="font-size:1.15rem;margin:0 0 4px">${T('Une petite chose à faire chaque jour, <b>sans écran</b>, dans votre vie.','Une petite chose à faire chaque jour, <b>sans écran</b>, à la maison ou à l\'école.','Une petite chose à faire chaque jour, <b>sans écran</b>, à la maison ou en cours.')}</p><p style="margin:0 0 10px">${T('Exemple : poser mes clés toujours au même endroit.','Exemple : préparer mon sac la veille.')}</p><button class="btn go" style="width:100%;margin:0" onclick="misPick()">⭐ Choisir ma mission</button>`,'🌍');
  const d=x.d||{},n=Object.keys(d).length,today=!!d[DAY()],ask=n>=5||Date.now()-x.t>6048e5;
- return stepBox(col,today,'Ma mission du jour',`<div class="ast" style="background:#fff;margin:6px 0 10px"><span class="ai">${x.ic}</span><div style="flex:1"><h3>${esc(x.ti)}</h3>${x.w?`<p>🕐 ${esc(x.w)}</p>`:''}</div></div>
+ return stepBox(col,today,'Ma mission du jour',`<div class="ast" style="background:#fff;margin:6px 0 10px"><span class="ai">${x.ic}</span><div style="flex:1"><h3>${esc(x.ti)}</h3>${x.tx?`<p>${esc(x.tx)}</p>`:''}${x.w?`<p>🕐 ${esc(x.w)}</p>`:''}</div></div>
  <button class="btn${today?' lite':' go'}" style="width:100%;margin:0" onclick="misDone()">${today?'✅ Fait aujourd\'hui (annuler)':'☐ Je l\'ai fait aujourd\'hui'}</button>
  <p class="center" style="margin:8px 0 0"><b>Jours faits : ${n}</b></p>
  ${ask?`<div class="cbox" style="background:#ede9fe;color:#1e1b4b;text-align:center"><b>${T('Cette mission vous aide ?','Cette mission t\'aide ?')}</b><div class="row" style="margin:8px 0 0"><button class="btn" style="background:#16a34a" onclick="misEnd(1)">👍 Oui : j'en choisis une nouvelle</button><button class="btn lite" onclick="misEnd(0)">👎 Non : j'en change</button></div></div>`:''}
@@ -1508,8 +1513,8 @@ function plan(){clearAll();queue=null;MB=[];const G=myGen();if(!G.length)return 
  ${G.map(g=>{const m=MODS[g.m],r=(S.genR||{})[g.k],last=r&&r.length?r[r.length-1]:null;
   return `<div class="card strat" style="--c:${m.c}"><h2 style="margin-top:0">${g.ic} ${g.t[a]}</h2><p style="margin:0"><span class="pill" style="background:${m.c};color:#fff">${m.ic} ${m.n}</span>${last?` <span class="pill">Dernier point : ${RATE[last.v][0]} ${RATE[last.v][1].toLowerCase()}</span>`:''}</p>
   ${row('#ddd6fe','🏋️','Je m\'entraîne',g.ex.map(id=>`<button class="btn" style="background:${m.c};margin:6px 6px 0 0" onclick="play('${id}')">${EX[id].ic} ${EX[id].n()}</button>`).join(''))}
-  ${row('#bfdbfe','🧰','Mon aide',`<p>${g.ai[b]}</p>${misBtn('🧰',g.ai[b],g.t[a])}`)}
-  ${row('#bbf7d0','🔧','Je rends plus facile',`<p>${g.ad[b]}</p>${misBtn('🔧',g.ad[b],g.t[a])}`)}
+  ${row('#bfdbfe','🧰','Mon aide',`<p>${g.ai[b]}</p>${misBtn('🧰',g.ai[b],'')}`)}
+  ${row('#bbf7d0','🔧','Je rends plus facile',`<p>${gAd(g,a,b)}</p>${misBtn('🔧',gAd(g,a,b),'')}`)}
   ${row('#fbcfe8','🏡','Dans ma journée',`<button class="btn" style="background:#be185d;margin:6px 0 0" onclick="vq('${g.m}')">Voir les idées</button>`)}
   ${last&&last.v===0&&r.length>1?`<p class="cbox" style="background:#fef3c7">${par6()?'Si cela ne change pas, parlez-en au professionnel qui suit votre enfant.':T('Si cela ne change pas, parlez-en au professionnel qui vous suit.','Si ça ne change pas, parles-en à un adulte ou au professionnel qui te suit.')}</p>`:''}</div>`}).join('')}
  <div class="row"><button class="btn" style="background:#7c3aed" onclick="genPoint()">📊 Faire le point</button><button class="btn lite" onclick="genForm()">✏️ Changer mes choix</button></div>`;bindMis()}
@@ -1596,7 +1601,7 @@ function finish(id,ok,msg){clearAll();MB=[];const ex=EX[id],m=MODS[ex.mod],L=lvO
  if(ok){S.fl[id]=0;if(L<8){nl=L+1;info=`⬆️ ${T('Vous passez','Tu passes')} au niveau ${nl}.`}else info='🏆 Niveau maximum atteint !'}
  else{S.fl[id]=(S.fl[id]||0)+1;if(S.fl[id]>=2&&L>1){nl=L-1;S.fl[id]=0;info=`On redescend au niveau ${nl} pour s'entraîner encore.`}else info='Même niveau la prochaine fois.'}
  S.lv[id]=nl;const H={t:Date.now(),id,ok:ok?1:0,l:L};if(p!=null)H.p=p;S.hist.push(H);if(S.hist.length>600)S.hist=S.hist.slice(-600);save();
- GL=[];gain(1,'exercice fait');if(ok){gain(1,'exercice réussi');gMQCheck();S.rec=S.rec||{};if(L>(S.rec[id]||0)){if(S.rec[id])gain(2,'nouveau record');S.rec[id]=L;save()}}const RG=gainsHTML(),RN=newsHTML();
+ GL=[];gain(1,'exercice fait');if(ok){gain(1,'exercice réussi');gMQCheck();S.rec=S.rec||{};if(L>(S.rec[id]||0)){if(S.rec[id])gain(2,'nouveau niveau atteint');S.rec[id]=L;save()}}const RG=gainsHTML(),RN=newsHTML();
  const A=astOf(id),aE=A.map(a=>a[0]),an=astName(id),chips=A.map(a=>a[0]+' '+a[1]).concat(STRG.filter(g=>!aE.includes(g[0])&&(!Y()||g[0]==='🐢'||g[0]==='✅')).map(g=>g[0]+' '+g[1])),sel=new Set();
  app.innerHTML=head(ex.ic+' '+ex.n(),m.c)+`<div class="card center g-res ${ok?'ok':'ko'}" id="rsc"><div class="big">${ok?'🎉':'💪'}</div><h2>${ok?T('Réussi !','Bravo, réussi !','Quête réussie !'):T('Pas encore. C\'est en se trompant qu\'on progresse','Pas encore. On apprend en se trompant')}</h2><p class="res">${msg}</p>${gSay((ok?'':T("Pour la prochaine fois, je vous conseille l'astuce","Pour la prochaine fois, je te conseille l'astuce")+' « '+an+' ». ')+info+'<br><small>'+m.ic+' '+m.n+' : '+dots(gMast(ex.mod))+'</small>')}${RG}${p!=null?`<p class="cbox" style="background:#ede9fe;font-size:1.1rem">🔮 ${predTxt(p,ok)}</p>`:''}</div>${RN}${queue?'':'<div class="center" id="rnx"><button class="btn go" id="gonx" style="font-size:1.25rem;padding:14px 30px">Suivant ▶</button></div>'}
  <div class="card" id="stc"${queue?'':' style="display:none"'}>${gSay(T('Vous pouvez toucher plusieurs réponses.','Tu peux toucher plusieurs réponses.'),gStratQ())}<div id="sc">${chips.map((c,i)=>`<button class="btn opt sq" data-i="${i}">${gChip(c)}</button>`).join('')}<button class="btn opt sq" data-i="-1">${gChip('🤷 Rien de spécial')}</button></div><div class="center"><button class="btn" id="sv" style="background:#7c3aed" disabled>✅ Valider ma réponse</button></div><div id="after"></div></div>
@@ -2180,14 +2185,14 @@ function gQH(id,L){gTI=null;const ex=EX[id],o=document.getElementById('gqh');if(
 const gNeedChoice=()=>!S.rwc&&!window.NOGUIDE;
 let gCS=0;
 function gChoose(r){clearAll();queue=null;const s=!K()&&r?3:rSkin(),A=[['🌳','Un arbre','Il grandit à chaque étape, avec un jardin de fleurs.','linear-gradient(140deg,#22c55e,#0d9488)'],['🏠','Une maison','Elle se construit, puis se meuble pièce par pièce.','linear-gradient(140deg,#f97316,#db2777)'],['✈️','Un voyage','De ville en ville, jusqu\'au tour du monde.','linear-gradient(140deg,#0ea5e9,#4f46e5)'],['🛡️','Un aventurier','Une classe à choisir, des rangs à gravir, un équipement à gagner à chaque rang.','linear-gradient(140deg,#8b5cf6,#4c1d95)']];
- gCS=s;app.innerHTML=(S.rwc?`<div class="top"><button class="btn lite" onclick="home()">🏠 Accueil</button></div>`:'')+ban(s===2?T('⚔️ Choisissez votre classe','⚔️ Choisis ta classe'):s===3?'🎁 Votre récompense':s===1?'🥚 Choisis ton œuf':'🎁 Choisis ton ami','linear-gradient(120deg,#f59e0b,#db2777)',s===2?T('Vous commencez sans équipement. Vous en gagnez un nouveau à chaque rang.','Tu commences sans équipement. Tu en gagnes un nouveau à chaque rang.'):s===3?'Chaque exercice la fait avancer. Laquelle préférez-vous ?':s===1?'Une créature en sortira. Elle évoluera quand tu t\'entraînes.':'Il porte les cadeaux qu\'il gagne quand tu t\'entraînes.')
+ gCS=s;app.innerHTML=(S.rwc?`<div class="top"><button class="btn lite" onclick="home()">🏠 Accueil</button></div>`:'')+ban(s===2?T('⚔️ Choisissez votre classe','⚔️ Choisis ta classe'):s===3?'🎁 Votre récompense':s===1?'🥚 Choisis ton œuf':'🎁 Choisis ton ami','linear-gradient(120deg,#f59e0b,#db2777)',s===2?T('Vous commencez sans équipement. Vous en gagnez un nouveau à chaque rang.','Tu commences sans équipement. Tu en gagnes un nouveau à chaque rang.'):s===3?'Chaque exercice la fait avancer. Laquelle préférez-vous ?':s===1?'Une créature en sortira. Elle évoluera au fil de tes entraînements.':'Il porte les cadeaux qu\'il gagne quand tu t\'entraînes.')
  +(s===2?`<div class="g2">${CLS.map((c,i)=>`<button class="mod" style="background:linear-gradient(140deg,${c[2]},${c[3]});text-align:center;padding:10px 6px 12px" onclick="gPick(${i})"><span style="display:block;height:150px">${gHero(i,7)}</span><b style="font-size:1.4rem">${c[0]}</b><small style="font-size:1rem">${c[1]}</small></button>`).join('')}</div>`:s===3?A.map((o,i)=>`<button class="mod" style="display:flex;align-items:center;gap:14px;width:100%;margin:0 0 14px;background:${o[3]}" onclick="gPick(${i})"><span class="ic" style="font-size:3.4rem">${o[0]}</span><span><b style="font-size:1.5rem">${o[1]}</b><small style="font-size:1.05rem">${o[2]}</small></span></button>`).join('')
   :`<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">${MASC.map((m,i)=>s===1?`<button class="mod" style="background:linear-gradient(140deg,#fff7d0,#ffd27a);padding:8px 2px 6px;text-align:center" onclick="gPick(${i})" aria-label="Choisir l'œuf ${MON[i][1]}"><svg viewBox="-24 -22 188 184" style="width:100%;height:100px;overflow:visible">${gEggM(i,0)}</svg><b style="display:block;color:#5a2d00;font-size:1.05rem">${MON[i][1]}</b></button>`:`<button class="mod" style="background:linear-gradient(140deg,#fff7d0,#ffd27a);padding:8px 2px;height:128px" onclick="gPick(${i})" aria-label="Choisir ${m}"><svg viewBox="-24 -22 188 184" style="width:100%;height:100%;overflow:visible">${gPetIn(i,0)}</svg></button>`).join('')}</div>`)
  +`<p class="g-sub" style="margin-top:14px">${T('Vous pourrez changer plus tard, dans « Mes récompenses ».','Tu pourras changer plus tard, dans « Mes récompenses ».')}</p>`}
 function gPick(i){const s=gCS,was=S.rwc,set=()=>{if(s===2)S.cls=i;else if(s===3)S.ath=i;else S.mas=MASC[i]};let r=null;if(was)r=gSwap(set);else set();if(s===3&&i===3){save();gTone(660,.1);return home()}S.rwc=1;save();gTone(660,.1);gTone(880,.14,.1);if(r&&!window.NOGUIDE)return gSwapMsg(r,'home()');home()}
 
 /* Lieu et objets affichés au-dessus de chaque exercice : [adulte, enfant, ado] ou une seule entrée pour tous */
-const GSET={att1:[['Le tableau des départs','🚉🚆'],['Le phare','🌊⛵'],['Le radar','📡✈️']],att2:[['Le tiroir','🗄️🔑'],['Le jardin','🌼🐞'],['La mine','⛏️💎']],att3:[['Au carrefour','🚦🚑'],['La forêt','🌳🐸'],['Le stade','🏟️🏀']],vit1:[['Le code secret','🔐🔢'],['Le code secret','🕵️🔢'],['Le code secret','🔐🔢']],vit2:[['Pareil ou pas ?','📞👀'],['Pareil ou pas ?','👀🍓'],['Pareil ou pas ?','🔤👀']],
+const GSET={att1:[['Le tableau des départs','🚉🚆'],['Le phare','🌊⛵'],['Le radar','📡✈️']],att2:[['Le tiroir','🗄️🔑'],['Le jardin','🌼🐞'],['La mine','⛏️💎']],att3:[['Au carrefour','🚦🚑'],['La forêt','🌳🐸'],['Le stade','🏟️🏀']],vit1:[['Le code secret','🔐🔢'],['Le décodeur','🕵️🔢'],['Le décodeur','🔐🔢']],vit2:[['Pareil ou pas ?','📞👀'],['Pareil ou pas ?','👀🍓'],['Pareil ou pas ?','🔤👀']],
  wm1:[['À la caisse','🏪🛒🧾'],['Ma tirelire','🐷🪙✨'],['À la caisse','🏪🛒🧾']],wm2:[['Du matin au soir','🌅☀️🌙']],wm3:[['Les consignes','📋👉✅']],
  wm4:[['Dans le frigo','🧊🥛🥚'],['Le coffre au trésor','💰🗝️💎'],['Dans les réserves','📦🥫🧃']],wm5:[['Au téléphone','📞🔢'],['Le code secret','🔐🔢'],['Au téléphone','📱🔢']],
  flex1:[['Au carrefour','🔀🚦']],flex2:[['Plan B','🧭🗺️']],flex3:[['Ça change tout le temps','🔁🔢📅'],['Ça change tout le temps','🔁🔢🔤']],flex4:[['Le rangement','🗃️📦']],
@@ -2225,7 +2230,7 @@ function gGrow(){const n=gBand();if(S.sk==null||window.NOGUIDE){S.sk=n;return fa
  if(S.sk===n)return false;const old=S.sk,xp=S.xp||0;S.sk=n;if(!xp){if(n>=2)S.rwc=0;save();return false}
  gSnap(old);if(n>=2)S.rwc=0;if(n<=2&&S.ath===3)S.ath=0;save();const o=S.old.find(x=>x.sk===old),U=xp+' '+(old<=1?'étoiles':'points');
  app.innerHTML=ban(n===3?'🎉 Bienvenue chez les adultes':n>old?'🎉 Tu as grandi !':'🔁 Changement d\'âge','linear-gradient(120deg,#f59e0b,#db2777)',n===3?`Vos récompenses changent, mais vous gardez vos ${U}.`:`Tes récompenses changent, mais tu gardes tes ${U}.`)
- +`<div class="card"><p style="font-size:1.15rem;margin-top:0"><b>${n===3?'Vous allez choisir votre nouvelle récompense : un arbre, une maison, un voyage, ou garder un aventurier.':n===2?'Chez les ados, tu deviens un aventurier de la guilde. Tu choisis ta classe et tu montes de rang.':n===1?'À partir de 9 ans, ton ami devient une créature qui sort de l\'œuf, puis qui grandit et évolue.':'À cet âge, ton ami porte les cadeaux qu\'il gagne.'}</b></p><p>${n===3?'Vos niveaux et vos séances sont gardés aussi. Ce que vous aviez gagné avant n\'est pas perdu : vous le retrouverez dans « Mes récompenses », puis « Mes bonus », dans « Mes souvenirs ».':'Ce que tu avais gagné avant n\'est pas perdu. Tu le retrouveras dans « Mes récompenses », puis « Mes bonus », dans « Mes souvenirs ».'}</p><div style="max-width:240px;margin:0 auto">${gSouv(o)}</div><div class="center" style="margin-top:14px"><button class="btn go" onclick="home()">Continuer ▶</button></div></div>`;return true}
+ +`<div class="card"><p style="font-size:1.15rem;margin-top:0"><b>${n===3?'Vous allez choisir votre nouvelle récompense : un arbre, une maison, un voyage, ou garder un aventurier.':n===2?'Chez les ados, tu deviens un aventurier de la guilde. Tu choisis ta classe et tu montes de rang.':n===1?'À partir de 9 ans, ta récompense devient une créature qui sort de l\'œuf, puis qui grandit et évolue.':'À cet âge, ton ami porte les cadeaux qu\'il gagne.'}</b></p><p>${n===3?'Vos niveaux et vos séances sont gardés aussi. Ce que vous aviez gagné avant n\'est pas perdu : vous le retrouverez dans « Mes récompenses », puis « Mes bonus », dans « Mes souvenirs ».':'Ce que tu avais gagné avant n\'est pas perdu. Tu le retrouveras dans « Mes récompenses », puis « Mes bonus », dans « Mes souvenirs ».'}</p><div style="max-width:240px;margin:0 auto">${gSouv(o)}</div><div class="center" style="margin-top:14px"><button class="btn go" onclick="home()">Continuer ▶</button></div></div>`;return true}
 
 /* ---- Plusieurs personnes sur le même NeuroQuête : une partie par prénom ----
    La liste est dans KEY+'-users' ; chaque partie a sa propre sauvegarde (skey). Les deux anciennes sauvegardes
@@ -2369,7 +2374,7 @@ function gDemoDef(id){const c=h=>`<div class="card">${h}</div>`,cc=h=>`<div clas
  wm3:()=>{const p=T('Touchez dans l\'ordre : chocolat, puis bougies.','Touche dans l\'ordre : chocolat, puis bougies.'),g3=`<div class="g3"><button class="btn opt" id="o0">🕯️ Bougies</button><button class="btn opt" id="o1">🎈 Ballons</button><button class="btn opt" id="o2">🍫 Chocolat</button></div>`;
   return [[['h',cc(`<div class="flash" style="font-size:1.5rem">${p}</div>`)],['w',2200]],[['h',cc(`<div class="flash" style="font-size:1.5rem">${p}</div>`)+th('chocolat… bougies…')],['w',2200]],[['h',c(g3)],['w',500],['tap','#o2','sel'],['tap','#o0','sel'],['w',900]],
    [['h',cc(`<div class="flash" style="font-size:1.5rem">${T('Touchez les bougies, mais avant tout : le chocolat.','Touche les bougies, mais avant tout : le chocolat.')}</div>`)+th('le chocolat d\'abord… puis les bougies')],['w',2600]]]},
- wm4:()=>{const s=T(['🥛 2 briques de lait','Vous achetez 1 brique de lait','2 + 1 = 3','🥛 lait','3'],['💰 5 pièces d\'or','Tu gagnes 2 pièces d\'or','5 + 2 = 7','💰 pièces','7'],['🧃 4 jus','Tu utilises 1 jus','4 − 1 = 3','🧃 jus','3']);
+ wm4:()=>{const s=T(['🥛 2 yaourts','Vous achetez 1 yaourt','2 + 1 = 3','🥛 yaourts','3'],['🔵 5 billes','Tu gagnes 2 billes','5 + 2 = 7','🔵 billes','7'],['🖊️ 4 stylos','Tu utilises 1 stylo','4 − 1 = 3','🖊️ stylos','3']);
   return [[['h',cc(`<h3>Au départ</h3><div class="flash">${s[0]}</div>`)],['w',2000]],[['h',c(`<div class="flash">${s[1]}</div>`)+th(s[2])],['w',2300]],
    [['h',cc(`<h3>${T('Combien en reste-t-il ?','Combien il en reste ?')}</h3><p>${s[3]} : <input class="num q" id="d1" type="text" readonly></p><button class="btn go" id="dv">✅ Valider</button>`)],['w',500],['txt','#d1',s[4]],['tap','#dv'],['w',900]]]},
  wm5:()=>{const n=k?'23 87':'06 12',t=k?'vingt-trois… quatre-vingt-sept…':'zéro six… douze…';
@@ -2847,7 +2852,9 @@ function nqLocal(){if(location.protocol!=='file:'&&location.hash!=='#copie')retu
   catch(e){x.textContent='🚀 Réessayer';document.getElementById('nqc-msg').textContent='La partie n\'a pas pu être préparée. Ouvrez NeuroQuête en ligne, puis utilisez « Reprendre une partie sauvegardée » avec un fichier de sauvegarde.'}})}
 window.addEventListener('load',()=>setTimeout(nqLocal,50));
 </script>
-<script>window.NQB='nq-aa82b1274a';
+/* grilles à 3 colonnes : si un mot ne tient pas dans sa case, on passe à 2 colonnes (jamais de mot coupé) */
+(()=>{let q=0;const fit=()=>{q=0;document.querySelectorAll('.g3:not([data-fit])').forEach(d=>{d.dataset.fit=1;if([...d.children].some(b=>b.scrollWidth>b.clientWidth+1)){d.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';if([...d.children].some(b=>b.scrollWidth>b.clientWidth+1)){d.style.gridTemplateColumns='1fr'}}})};new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(fit)}}).observe(document.body,{childList:true,subtree:true})})();
+<script>window.NQB='nq-6b0c38fc';
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 /* Si une nouvelle version est mise en ligne pendant que NeuroQuête est ouvert, un bandeau le dit. */
 function nqChk(){if(location.protocol!=='https:'||document.getElementById('nq-up')||Date.now()<(window.nqLater||0))return;
