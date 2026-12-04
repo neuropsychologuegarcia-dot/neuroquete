@@ -508,6 +508,7 @@ html.xm .g-lg{position:relative}
 .g-pw{position:relative;flex:0 0 auto;display:block}
 .g-pw .g-por{display:block}
 .xm-hat{position:absolute;left:4px;top:-26px;width:58px;height:44px;transform:rotate(-14deg);z-index:1;pointer-events:none;filter:drop-shadow(0 2px 0 rgba(30,27,75,.3))}
+html.xm .g-por svg,html.xm .g-rb svg,html.xm .g-lg svg{overflow:visible;transform:translateY(14%)}
 .xm-sn{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
 .xm-sn i{position:absolute;top:-8%;color:#fff;font-style:normal;text-shadow:0 0 3px rgba(30,64,175,.7);animation:xmFall linear infinite}
 @keyframes xmFall{to{transform:translate(var(--dx),330px) rotate(200deg)}}
@@ -1945,7 +1946,9 @@ const CAM=`<svg viewBox="0 0 150 150" width="100%" height="100%"><g stroke="#3a2
  <ellipse cx="47" cy="94" rx="7" ry="4" fill="#ff8f9c" opacity=".55"/><ellipse cx="103" cy="94" rx="7" ry="4" fill="#ff8f9c" opacity=".55"/>
  <path class="g-mouth" d="M64 98q11 11 22 0-11 3-22 0z" fill="#e0566f" stroke="#a5324b" stroke-width="2" stroke-linejoin="round"/>
  <path d="M66 124q9 8 18 0" fill="none" stroke="#ffc93c" stroke-width="2"/><circle cx="75" cy="129" r="2.5" fill="#ffc93c" stroke="#3a2470" stroke-width="1.2"/></svg>`;
-const gGuide=()=>{const s=rSkin();return s===2?{n:'Elwen',s:ELF}:s<=1?{n:'Kitsu',s:KITSU}:{n:'Camille',s:CAM}};
+const gGuide0=()=>{const s=rSkin();return s===2?{n:'Elwen',s:ELF,h:[42,-13,1.05]}:s<=1?{n:'Kitsu',s:KITSU,h:[46,-6,.95]}:{n:'Camille',s:CAM,h:[48,-7,.86]}};
+/* Pendant Noël, le guide porte un bonnet partout où il apparaît */
+const gGuide=()=>{const g=gGuide0();if(!XM())return g;const h=g.h,hat=`<g transform="translate(${h[0]} ${h[1]}) scale(${h[2]})"><path d="M6 40 C12 18 30 4 52 6 C64 7 72 14 74 24 C64 18 54 22 50 40 Z" fill="#e11d2e" stroke="#3a2470" stroke-width="3" stroke-linejoin="round"/><rect x="0" y="34" width="62" height="13" rx="6.5" fill="#fff" stroke="#3a2470" stroke-width="3"/><circle cx="74" cy="26" r="7.5" fill="#fff" stroke="#3a2470" stroke-width="3"/></g>`;return {n:g.n,s:g.s.replace(/<\/svg>\s*$/,hat+'</svg>')}};
 /* Répliques d'accueil, la première fois et avec le bouton « ? » */
 function gIntro(){const s=rSkin();
  if(s===3)return ["Bonjour"+(S.name?' '+S.name:'')+", je suis Camille. Je vous accompagne dans NeuroQuête.","Les exercices demandent un effort, et c'est normal : c'est ce qui fait travailler le cerveau. Chacun vous rapporte des "+unitN(2)+", même quand il est raté.",S.ath===1?"Avec vos briques, votre maison se construit, puis se meuble pièce par pièce.":S.ath===2?"Avec vos kilomètres, vous avancez de ville en ville.":"Avec vos gouttes d'eau, votre arbre grandit.","Faites les étapes du jour dans l'ordre, de haut en bas, à votre rythme."];
@@ -2324,7 +2327,7 @@ function sceneHTML(){gInit();const s=rSkin(),p=palOf(S.xp),nx=PAL()[p],pv=p?PAL(
 /* Bouton pour couper ou remettre les petits sons du guide et des récompenses, présent sur chaque bulle */
 function gMute(e){if(e)e.stopPropagation();S.mute=S.mute?0:1;save();document.querySelectorAll('.g-mu,.g-snd').forEach(b=>{b.textContent=S.mute?'🔇':'🔊';b.setAttribute('aria-pressed',S.mute?'true':'false')});if(!S.mute)gTone(660,.1)}
 const gMuBtn=()=>`<button class="g-mu" onclick="gMute(event)" aria-label="Couper ou remettre les sons" aria-pressed="${S.mute?'true':'false'}">${S.mute?'🔇':'🔊'}</button>`;
-const gSay=(html,ti,id)=>{const g=gGuide();return `<div class="g-say">${gMuBtn()}<span class="g-pw"><span class="g-por" aria-hidden="true">${g.s}</span>${XM()?XHAT:''}</span><div class="g-bub"${id?` id="${id}"`:''}><b class="g-t">${ti||g.n}</b>${html}</div></div>`};
+const gSay=(html,ti,id)=>{const g=gGuide();return `<div class="g-say">${gMuBtn()}<span class="g-pw"><span class="g-por" aria-hidden="true">${g.s}</span></span><div class="g-bub"${id?` id="${id}"`:''}><b class="g-t">${ti||g.n}</b>${html}</div></div>`};
 /* Bandeau pendant l'exercice : niveau, et place dans la séance */
 function gQH(id,L){gTI=null;const ex=EX[id],o=document.getElementById('gqh');if(o)o.remove();const pos=queue?QT-queue.filter(q=>EX[q]).length:0;
  return `<div class="g-qh" id="gqh"><span>${ex.ic} Niveau ${L} sur 8</span>${gPath(1)}</div>`}
@@ -2752,6 +2755,7 @@ const gWords=(all,found)=>`<div class="g-wd">${all.map(w=>found.includes(w)?`<sp
    (numéro suivant, date, phrases courtes, puis 'c' pour une correction ou 'n' pour une nouveauté). Le guide l'annonce alors
    à chaque personne, une seule fois, à sa prochaine ouverture. */
 const NQNEWS=[
+ [11,'4 décembre 2026',['NeuroQuête s\'est mis aux couleurs des fêtes de fin d\'année, avec un calendrier de l\'Avent.'],'m'],
  [10,'29 novembre 2026',['NeuroQuête a été amélioré.'],'m'],
  [1,'27 novembre 2026',['NeuroQuête est en ligne. Les prochaines nouveautés seront annoncées ici.']]
 ];
@@ -2760,7 +2764,9 @@ const gNewsGrp=L=>{const G=[];L.forEach(v=>{const t=v[3]==='c'?'c':'n',g=G.find(
 const gNewsList=L=>gNewsGrp(L).map(g=>`<p class="g-nwd ${g.t==='c'?'g-nwc':'g-nwn'}">${g.t==='c'?'🔧 Correction du ':'✨ Nouveauté du '}${g.d.replace(/ \d{4}$/,'')}</p><ul class="g-nw">${g.l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('');
 const gNewsTitle=L=>L.every(v=>v[3]==='c')?'🔧 NeuroQuête a été corrigé':'✨ NeuroQuête a été mis à jour';
 function gNewsStrip(){if(S.ver==null){S.ver=NQV;save()}if(window.NOGUIDE||S.ver>=NQV)return '';
- const L=NQNEWS.filter(v=>v[0]>S.ver),g=gGuide(),simple=L.every(v=>v[3]==='m'),h=`<p style="margin:.2em 0">${simple?T('Quelques améliorations ont été apportées depuis votre dernière visite. Bonne séance !','Quelques améliorations ont été apportées depuis ta dernière visite. Bonne séance !'):T('Voici ce qui a changé depuis votre dernière visite.','Voici ce qui a changé depuis ta dernière visite.')}</p>${simple?'':gNewsList(L)}<button class="btn go" style="width:100%;margin:8px 0 0" onclick="gNewsOk()">${T('D\'accord, merci','D\'accord, merci')}</button>`;
+ const L=NQNEWS.filter(v=>v[0]>S.ver),g=gGuide(),simple=L.every(v=>v[3]==='m');
+ if(XM()&&simple){const hx=`<p style="margin:.2em 0">${T('NeuroQuête s\'est mis aux couleurs des fêtes de fin d\'année ! Un calendrier de l\'Avent vous attend sur l\'accueil. Bonnes fêtes à vous !','NeuroQuête s\'est mis aux couleurs des fêtes de fin d\'année ! Un calendrier de l\'Avent t\'attend sur l\'accueil. Bonnes fêtes !')}</p><button class="btn go" style="width:100%;margin:8px 0 0" onclick="gNewsOk()">Merci !</button>`;return g?gSay(hx,'🎄 Bonnes fêtes à tous !'):`<div class="card"><h2 style="margin:0">🎄 Bonnes fêtes à tous !</h2>${hx}</div>`}
+ const h=`<p style="margin:.2em 0">${simple?T('Quelques améliorations ont été apportées depuis votre dernière visite. Bonne séance !','Quelques améliorations ont été apportées depuis ta dernière visite. Bonne séance !'):T('Voici ce qui a changé depuis votre dernière visite.','Voici ce qui a changé depuis ta dernière visite.')}</p>${simple?'':gNewsList(L)}<button class="btn go" style="width:100%;margin:8px 0 0" onclick="gNewsOk()">${T('D\'accord, merci','D\'accord, merci')}</button>`;
  return g?gSay(h,gNewsTitle(L)):`<div class="card"><h2 style="margin:0">${gNewsTitle(L)}</h2>${h}</div>`}
 function gNewsOk(){S.ver=NQV;save();home()}
 function gNewsAll(){clearAll();app.innerHTML=head('✨ Les nouveautés')+`<div class="card">${gNewsList(NQNEWS)}</div>`;window.scrollTo(0,0)}
