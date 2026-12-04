@@ -122,7 +122,7 @@ h1,h2,.ban h1,.btn.go,.tabs button,.g-t,.mod b{font-family:Lilita,Fredoka,"Segoe
 .tabs.nav button.on{background:linear-gradient(180deg,#fff0a0,#ffc93c 55%,#ff9412);color:#5a2d00;box-shadow:0 5px 0 #a85500,inset 0 2px 0 rgba(255,255,255,.7);transform:translateY(-7px)}
 /* décor de l'accueil */
 .g-scn{position:relative;height:270px;border-radius:28px;overflow:hidden;margin:0 0 14px;border:3px solid var(--ac);box-shadow:0 7px 0 rgba(30,27,75,.4),0 16px 26px rgba(30,27,75,.25)}
-@media (min-width:700px){.g-scn{height:340px}}
+@media (min-width:700px){.g-scn{height:auto;aspect-ratio:4/3;max-width:560px;margin-left:auto;margin-right:auto}}
 .g-scn>svg{position:absolute;inset:0;width:100%;height:100%}
 .g-hud{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:6px;padding:8px}
 .g-me,.g-pill{font:inherit;color:#fff;background:linear-gradient(180deg,var(--p1),var(--p2));border:2px solid var(--ac);box-shadow:0 4px 0 rgba(10,4,40,.5),inset 0 2px 0 rgba(255,255,255,.25);border-radius:40px}
@@ -3059,7 +3059,7 @@ window.addEventListener('load',()=>setTimeout(nqLocal,50));
 /* grilles à 3 colonnes : si un mot ne tient pas dans sa case, on passe à 2 colonnes (jamais de mot coupé) */
 (()=>{let q=0;const fit=()=>{q=0;document.querySelectorAll('.g3:not([data-fit])').forEach(d=>{d.dataset.fit=1;if([...d.children].some(b=>b.scrollWidth>b.clientWidth+1)){d.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';if([...d.children].some(b=>b.scrollWidth>b.clientWidth+1)){d.style.gridTemplateColumns='1fr'}}})};new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(fit)}}).observe(document.body,{childList:true,subtree:true})})();
 </script>
-<script>window.NQB='nq-3eeaf055';
+<script>window.NQB='nq-23f661f2';
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 /* Si une nouvelle version est mise en ligne pendant que NeuroQuête est ouvert, un bandeau le dit. */
 function nqChk(){if(location.protocol!=='https:'||document.getElementById('nq-up')||Date.now()<(window.nqLater||0))return;
