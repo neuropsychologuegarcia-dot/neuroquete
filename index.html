@@ -499,7 +499,22 @@ body:has(#pm[style*="flex"]) #app{padding-top:62px}
 .g-prev li{margin:2px 0}
 .g-tipbox{background:#fef9c3;border:3px solid #f59e0b;border-radius:16px;padding:8px 12px;margin:8px 0;font-size:1.02rem;color:#1e1b4b}
 .g-tipbar{background:#fef9c3;border:3px solid #f59e0b;border-radius:14px;padding:6px 12px;font-weight:800;margin:0 0 8px;text-align:center;color:#1e1b4b}
-.g-hud>.g-pill{align-self:flex-start;margin-top:3px}.rx-band{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;border:3px solid #fff;border-radius:18px;background:linear-gradient(120deg,#0891b2,#22c55e);color:#fff;font-size:1.05rem;padding:10px 14px;box-shadow:0 4px 0 rgba(10,4,40,.35);cursor:pointer;font-family:inherit}</style>
+.g-hud>.g-pill{align-self:flex-start;margin-top:3px}.rx-band{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;border:3px solid #fff;border-radius:18px;background:linear-gradient(120deg,#0891b2,#22c55e);color:#fff;font-size:1.05rem;padding:10px 14px;box-shadow:0 4px 0 rgba(10,4,40,.35);cursor:pointer;font-family:inherit}/* ---- Noël (du 1er au 26 décembre, puis tout revient comme avant, sans rien perdre) ---- */
+html.xm .top.g-hd{position:relative;margin-bottom:22px}
+html.xm .top.g-hd::after{content:"";position:absolute;left:18px;right:18px;bottom:-16px;height:14px;background:radial-gradient(circle at 7px 7px,#ff3b3b 4.5px,transparent 5px) 0 0/56px 14px,radial-gradient(circle at 21px 7px,#ffd23f 4.5px,transparent 5px) 0 0/56px 14px,radial-gradient(circle at 35px 7px,#22c55e 4.5px,transparent 5px) 0 0/56px 14px,radial-gradient(circle at 49px 7px,#3b9bff 4.5px,transparent 5px) 0 0/56px 14px;filter:drop-shadow(0 0 3px rgba(255,255,255,.9));animation:xmBl 2.4s steps(2) infinite}
+html.xm .top.g-hd::before{content:"";position:absolute;left:14px;right:14px;bottom:-6px;height:2px;background:#14532d;border-radius:2px}
+@keyframes xmBl{50%{filter:drop-shadow(0 0 1px rgba(255,255,255,.4)) brightness(.75)}}
+html.xm .g-lg{position:relative}
+.g-pw{position:relative;flex:0 0 auto;display:block}
+.g-pw .g-por{display:block}
+.xm-hat{position:absolute;left:4px;top:-26px;width:58px;height:44px;transform:rotate(-14deg);z-index:1;pointer-events:none;filter:drop-shadow(0 2px 0 rgba(30,27,75,.3))}
+.xm-sn{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.xm-sn i{position:absolute;top:-8%;color:#fff;font-style:normal;text-shadow:0 0 3px rgba(30,64,175,.7);animation:xmFall linear infinite}
+@keyframes xmFall{to{transform:translate(var(--dx),330px) rotate(200deg)}}
+html.xm .g-scn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:radial-gradient(ellipse at 50% 100%,#fff 60%,transparent 62%) 0 0/60px 32px repeat-x;opacity:.9;pointer-events:none;z-index:1}
+html.xm .g-hud,html.xm .g-rb{z-index:2}
+@media (prefers-reduced-motion:reduce){.xm-sn{display:none}html.xm .top.g-hd::after{animation:none}}
+</style>
 </head>
 <body>
 <div id="app"></div><div id="fb"></div><div id="pm"><span></span><button onclick="pmClick()">🔔</button></div>
@@ -1712,7 +1727,15 @@ const THEMES=[{n:'Arc-en-ciel',p:0,bg:'linear-gradient(180deg,#4fc3ff 0%,#a9a0ff
  {n:'Coucher de soleil',p:4,bg:'linear-gradient(180deg,#fde047 0%,#fb923c 50%,#f472b6 100%)',p1:'#b8336a',p2:'#5a1240',ac:'#ffe27a'},
  {n:'Forêt',p:6,bg:'linear-gradient(180deg,#bef264 0%,#4ade80 50%,#2dd4bf 100%)',p1:'#167a55',p2:'#07382b',ac:'#d9f99d'},
  {n:'Néon',p:8,bg:'linear-gradient(180deg,#f0abfc 0%,#818cf8 50%,#22d3ee 100%)',p1:'#7a1fa2',p2:'#1b0b3a',ac:'#5ef2ff'}];
-const applyTheme=()=>{const t=THEMES[S.profile?(S.theme||0):0]||THEMES[0],r=document.documentElement.style;r.setProperty('--bg',t.bg);r.setProperty('--p1',t.p1);r.setProperty('--p2',t.p2);r.setProperty('--ac',t.ac);document.body.style.background=''};
+const applyTheme=()=>{document.documentElement.classList.toggle('xm',XM());const t=XM()?XMT:THEMES[S.profile?(S.theme||0):0]||THEMES[0],r=document.documentElement.style;r.setProperty('--bg',t.bg);r.setProperty('--p1',t.p1);r.setProperty('--p2',t.p2);r.setProperty('--ac',t.ac);document.body.style.background=''};
+/* Noël : du 1er au 26 décembre, NeuroQuête prend ses couleurs de fête (les couleurs choisies reviennent ensuite).
+   Pour voir l'habillage hors période : ajouter ?noel=1 à l'adresse (?noel=0 pour l'enlever). */
+const XM=()=>{const q=location.search.match(/noel=([01])/);if(q)return q[1]==='1';const d=new Date();return d.getMonth()===11&&d.getDate()<=26};
+const XMT={n:'Noël',bg:'linear-gradient(180deg,#4ade80 0%,#bbf7d0 38%,#fef3c7 66%,#fca5a5 100%)',p1:'#c1121f',p2:'#5c0a14',ac:'#ffd76a'};
+const XHAT=`<svg class="xm-hat" viewBox="0 0 58 44" aria-hidden="true"><path d="M8 34 C14 14 30 2 46 8 C52 11 54 20 52 26 C44 16 34 18 30 34 Z" fill="#e11d2e" stroke="#7f0d17" stroke-width="2" stroke-linejoin="round"/><rect x="4" y="30" width="34" height="11" rx="5.5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="52" cy="28" r="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/></svg>`;
+const xmSnow=()=>{if(!XM())return '';let h='';for(let i=0;i<18;i++)h+=`<i style="left:${(i*37+11)%100}%;font-size:${10+(i*7)%12}px;animation-duration:${7+(i*5)%7}s;animation-delay:-${(i*13)%11}s;--dx:${(i%2?1:-1)*(10+(i*3)%25)}px">❄</i>`;return `<div class="xm-sn" aria-hidden="true">${h}</div>`};
+function xmStrip(){if(!XM()||window.NOGUIDE||S.xmY===new Date().getFullYear())return '';const g=gGuide(),h=`<p style="margin:.2em 0">${T('Jusqu\'au 26 décembre, NeuroQuête se met aux couleurs de Noël. Joyeuses fêtes, et à bientôt pour votre séance !','Jusqu\'au 26 décembre, NeuroQuête met ses habits de Noël. Joyeux Noël, et à bientôt pour ta séance !')}</p><button class="btn go" style="width:100%;margin:8px 0 0" onclick="S.xmY=new Date().getFullYear();save();home()">Merci !</button>`;
+ return g?gSay(h,'🎄 Joyeux Noël !'):`<div class="card"><h2 style="margin:0">🎄 Joyeux Noël !</h2>${h}</div>`}
 const avatar=p=>{p=p==null?palOf(S.xp):p;const s=rSkin();return s<=1?gFriend(gPetK(),p,'width:1.35em;height:1.35em;vertical-align:-.32em'):s===2?RNK[p][0]:ADT()[p][0]};
 const palName=p=>{p=p==null?palOf(S.xp):p;const s=rSkin();return s===0?(p?'Palier '+p:'Le départ'):s===1?TIT[p]:s===2?(p?'Aventurier de '+RNK[p][1].toLowerCase().replace(/rang (\w+)/,(m,x)=>'rang '+x.toUpperCase()):'Aventurier sans rang'):ADT()[p][1]};
 
@@ -2222,16 +2245,16 @@ function gAdult(){const p=palOf(S.xp),a=S.ath||0;
 /* Haut de l'accueil : décor, barre du haut, guide */
 function sceneHTML(){gInit();const s=rSkin(),p=palOf(S.xp),nx=PAL()[p],pv=p?PAL()[p-1]:0,pc=nx?Math.max(4,Math.round(100*((S.xp||0)-pv)/(nx-pv))):100,st=streak(),g=gGuide();
  if(g&&!(S.tr||{}).home&&!window.NOGUIDE)setTimeout(()=>gTourPage('home'),650);
- return `<div class="g-scn"><svg viewBox="0 0 400 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s===2?gAdo():s===3?gAdult():gKid()}</svg>
+ return `<div class="g-scn"><svg viewBox="0 0 400 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s===2?gAdo():s===3?gAdult():gKid()}</svg>${xmSnow()}
  <div class="g-hud"><button class="g-me rw" onclick="rewards()" aria-label="Voir mes récompenses"><span class="ra">${avatar()}</span><span style="flex:1;min-width:0"><span class="g-t">${palName()}${gStars()}</span><span class="g-bar"><i style="width:${pc}%"></i></span></span></button><span class="g-pill">${S.xp||0} ${unitI()}</span>${st.cur>1?`<span class="g-pill">🔥 ${st.cur}</span>`:''}</div>
  <button class="g-rb g-snd" onclick="gMute(event)" aria-label="Couper ou remettre les sons">${S.mute?'🔇':'🔊'}</button>
- ${g?`<button class="g-rb g-help" onclick="gTourPage('home',1)" aria-label="Demander à ${g.n}">${g.s}</button>`:''}</div>${gNewsStrip()}`}
+ ${g?`<button class="g-rb g-help" onclick="gTourPage('home',1)" aria-label="Demander à ${g.n}">${g.s}</button>`:''}</div>${gNewsStrip()||xmStrip()}`}
 
 /* Le guide dit une phrase dans la page (sans fenêtre) ; id facultatif pour la bulle */
 /* Bouton pour couper ou remettre les petits sons du guide et des récompenses, présent sur chaque bulle */
 function gMute(e){if(e)e.stopPropagation();S.mute=S.mute?0:1;save();document.querySelectorAll('.g-mu,.g-snd').forEach(b=>{b.textContent=S.mute?'🔇':'🔊';b.setAttribute('aria-pressed',S.mute?'true':'false')});if(!S.mute)gTone(660,.1)}
 const gMuBtn=()=>`<button class="g-mu" onclick="gMute(event)" aria-label="Couper ou remettre les sons" aria-pressed="${S.mute?'true':'false'}">${S.mute?'🔇':'🔊'}</button>`;
-const gSay=(html,ti,id)=>{const g=gGuide();return `<div class="g-say">${gMuBtn()}<span class="g-por" aria-hidden="true">${g.s}</span><div class="g-bub"${id?` id="${id}"`:''}><b class="g-t">${ti||g.n}</b>${html}</div></div>`};
+const gSay=(html,ti,id)=>{const g=gGuide();return `<div class="g-say">${gMuBtn()}<span class="g-pw"><span class="g-por" aria-hidden="true">${g.s}</span>${XM()?XHAT:''}</span><div class="g-bub"${id?` id="${id}"`:''}><b class="g-t">${ti||g.n}</b>${html}</div></div>`};
 /* Bandeau pendant l'exercice : niveau, et place dans la séance */
 function gQH(id,L){gTI=null;const ex=EX[id],o=document.getElementById('gqh');if(o)o.remove();const pos=queue?QT-queue.filter(q=>EX[q]).length:0;
  return `<div class="g-qh" id="gqh"><span>${ex.ic} Niveau ${L} sur 8</span>${gPath(1)}</div>`}
