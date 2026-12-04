@@ -515,6 +515,9 @@ html.xm .g-por svg,html.xm .g-rb svg,html.xm .g-lg svg{overflow:visible;transfor
 html.xm .g-scn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:radial-gradient(ellipse at 50% 100%,#fff 60%,transparent 62%) 0 0/60px 32px repeat-x;opacity:.9;pointer-events:none;z-index:1}
 html.xm .g-hud,html.xm .g-rb{z-index:2}
 @media (prefers-reduced-motion:reduce){.xm-sn{display:none}html.xm .top.g-hd::after{animation:none}}
+.adv-pop{font-size:4.5rem;line-height:1.1;display:inline-block;animation:advPop 1.2s ease-out}
+@keyframes advPop{0%{transform:scale(.2) rotate(-30deg);opacity:0}40%{transform:scale(1.35) rotate(10deg);opacity:1}60%{transform:scale(.9) rotate(-6deg)}80%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.adv-pop{animation:none}}
 .adv-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
 .adv-c{position:relative;aspect-ratio:1;border-radius:14px;border:3px solid #fff;font:inherit;font-weight:800;font-size:1.5rem;background:#e5e7eb;color:#6b7280;box-shadow:0 4px 0 rgba(30,27,75,.3)}
 .adv-c.go{background:linear-gradient(140deg,#e11d2e,#9f1239);color:#fff;cursor:pointer;border-color:#ffd76a}
@@ -1781,8 +1784,10 @@ function advHome(){clearAll();queue=null;const st=advS(),o=st.o,d=advDay(),n=Obj
  +`<div class="card center" style="background:linear-gradient(180deg,#dbeafe,#fff)">${advTree()}<p style="margin:6px 0 0;font-weight:800">${n} décoration${n>1?'s':''} sur 24</p></div>
  <div class="adv-g">${[...Array(24)].map((_,i)=>{const k=i+1,op=o[k],ok=k<=d;return `<button class="adv-c${op?' op':ok?' go':''}" ${ok&&!op?`onclick="advOpen(${k})"`:op?`onclick="advOpen(${k})"`:'disabled'} aria-label="Case ${k}">${op?ADV_DECO[i]:ok?k:'🔒'}${op?`<small>${k}</small>`:''}</button>`}).join('')}</div>`}
 function advOpen(k){const kind=advKind(k),lv=advLv(k);({liste:advListe,cherche:advCherche,ordre:advOrdre,vraie:advVraie})[kind](k,lv)}
-function advDone(k){const o=advS().o,first=!o[k];o[k]=1;if(first)gain(2,'calendrier de l\'Avent');else save();
- app.innerHTML=head('🎄 Case '+k,'#c1121f')+`<div class="card center" style="background:linear-gradient(180deg,#fef3c7,#fff)"><div style="font-size:4rem;line-height:1.1">${ADV_DECO[k-1]}</div><h2 style="margin:.3em 0">${first?T('Une décoration de plus sur le sapin !','Une décoration de plus sur le sapin !'):T('Bravo, défi refait !','Bravo, défi refait !')}</h2></div><button class="btn go xl" style="width:100%" onclick="advHome()">🎄 ${T('Retour au calendrier','Retour au calendrier')}</button>`;window.scrollTo(0,0)}
+/* Petit air de « Jingle Bells » (mélodie du domaine public) quand on gagne la décoration ; muet si le son est coupé */
+function advJingle(){const E=659,G=784,C=523,D=587,q=.2,N=[[E,q],[E,q],[E,2*q],[E,q],[E,q],[E,2*q],[E,q],[G,q],[C,1.5*q],[D,.5*q],[E,4*q]];let t=0;N.forEach(n=>{gTone(n[0],n[1]*.95,t,.11);gTone(n[0]*2,.12,t,.03);t+=n[1]});[0,1,2].forEach(i=>gTone(1568+i*200,.25,t+.05+i*.08,.04))}
+function advDone(k){const o=advS().o,first=!o[k];o[k]=1;if(first)gain(2,'calendrier de l\'Avent');else save();advJingle();
+ app.innerHTML=head('🎄 Case '+k,'#c1121f')+`<div class="card center" style="background:linear-gradient(180deg,#fef3c7,#fff)"><div class="adv-pop">${ADV_DECO[k-1]}</div><h2 style="margin:.3em 0">${first?T('Une décoration de plus sur le sapin !','Une décoration de plus sur le sapin !'):T('Bravo, défi refait !','Bravo, défi refait !')}</h2></div><button class="btn go xl" style="width:100%" onclick="advHome()">🎄 ${T('Retour au calendrier','Retour au calendrier')}</button>`;window.scrollTo(0,0)}
 const advHd=(k,ti,why)=>head('🎄 Case '+k+' · '+ti,'#c1121f')+(why?`<div class="card" style="border-left:8px solid #16a34a"><p style="margin:0;font-weight:700">🧠 ${why}</p></div>`:'');
 const advTip=t=>`<div class="cbox" style="background:#fef3c7;margin:8px 0"><b>💡 L'astuce pour réussir</b><br>${t}</div>`;
 function advListe(k,lv){const n=Math.min(8,(K()?[3,4,5,6][ageG()]:[5,5,4,4][S.ageA||0])+(lv>1?1:0)+(lv>2?1:0)),W=sample(ADV_W,n*2),L=W.slice(0,n);
