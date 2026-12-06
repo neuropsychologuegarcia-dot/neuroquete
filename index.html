@@ -76,6 +76,15 @@ button.ast{cursor:pointer;box-shadow:0 4px 0 rgba(30,27,75,.2)}
 input[type=text],textarea,select{font:inherit;padding:10px 12px;border-radius:12px;border:3px solid #c7d2fe;width:100%;max-width:100%}
 input.num{max-width:180px;text-align:center;font-size:1.4rem;font-weight:700}
 textarea{min-height:110px}
+.nqk-v{min-height:96px;background:#fff;border:3px solid #c7d2fe;border-radius:14px;padding:10px 12px;font-size:1.3rem;font-weight:700;line-height:1.5;text-align:left;word-break:break-word;margin:6px 0 10px}
+.nqk-v i{display:inline-block;width:3px;height:1.2em;background:#4f46e5;vertical-align:-.2em;margin-left:2px;animation:nqkc 1s steps(1) infinite}
+@keyframes nqkc{50%{opacity:0}}
+.nqk-b{background:#e0e7ff;border-radius:16px;padding:8px 4px;margin:0 -6px 10px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.nqk-r{display:flex;justify-content:center;gap:4px;margin:5px 0}
+.nqk{flex:1 1 0;min-width:0;max-width:46px;height:50px;border:0;border-radius:9px;background:#fff;color:#1e1b4b;font-family:inherit;font-weight:800;font-size:1.35rem;line-height:1;box-shadow:0 3px 0 #a5b4fc;padding:0;margin:0;touch-action:manipulation}
+.nqk:active{background:#fde047;transform:translateY(2px);box-shadow:0 1px 0 #a5b4fc}
+.nqk.w{max-width:64px;flex:1.5 1 0;background:#fecaca}
+.nqk.sp{max-width:240px;flex:1 1 0;font-size:1rem}
 .chip{display:inline-block;background:#dbeafe;border-radius:12px;padding:8px 14px;margin:5px;font-weight:700;font-size:1.2rem}
 .opt{display:block;width:100%;text-align:left;margin:8px 0;background:#eef2ff;color:#1e1b4b;box-shadow:0 3px 0 #c7d2fe}
 .opt.sel{background:#4f46e5;color:#fff}
@@ -737,8 +746,17 @@ function scoreRecall(words,text){const C=[];let i=0;
  const ok=new Set(words.filter(w=>hit(w,(x,a)=>norm(x)===norm(a))));words.forEach(w=>{if(!ok.has(w)&&hit(w,near))ok.add(w)});
  const found=words.filter(w=>ok.has(w));
  return {found,missed:words.filter(w=>!found.includes(w))}}
-function recallUI(st,words,cb){if(Y())return recallTap(st,words,cb);
- st.innerHTML=`<div class="card"><h3>${T('Écrivez tous les mots dont vous vous souvenez','Écris tous les mots dont tu te souviens')}</h3><p class="hint">${T('Séparez les mots comme vous voulez : espaces, virgules ou retours à la ligne. Repassez votre histoire dans votre tête.','Sépare les mots comme tu veux : espaces, virgules ou à la ligne. Repense à ton histoire.')}</p><textarea id="rc" autocomplete="off"></textarea><div class="center"><button class="btn go" id="rv">✅ Valider</button></div></div>`;
+/* Sur téléphone et tablette, le clavier de l'appareil propose les mots qu'on vient de taper dans l'histoire :
+   pour le rappel, on le remplace par un clavier à nous, qui ne propose rien. Sur ordinateur, on garde le clavier normal. */
+const NQTOUCH=()=>/clavier=1/.test(location.search)||(!/clavier=0/.test(location.search)&&window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+function recallKb(st,words,cb){let v='';
+ const R=['azertyuiop','qsdfghjklm','wxcvbné\''],key=(c,l,x)=>`<button type="button" class="nqk${x||''}" data-k="${c}">${l||c}</button>`;
+ st.innerHTML=`<div class="card"><h3>${T('Écrivez tous les mots dont vous vous souvenez','Écris tous les mots dont tu te souviens')}</h3><p class="hint">${T('Un espace entre deux mots. Repassez votre histoire dans votre tête.','Un espace entre deux mots. Repense à ton histoire.')}</p><div id="rcv" class="nqk-v" aria-live="polite"></div><div class="nqk-b">${R.map((r,i)=>`<div class="nqk-r">${[...r].map(c=>key(c)).join('')}${i===2?key('<','⌫',' w'):''}</div>`).join('')}<div class="nqk-r">${key(' ',T('espace','espace'),' sp')}</div></div><div class="center"><button class="btn go" id="rv">✅ Valider</button></div></div>`;
+ const out=st.querySelector('#rcv'),draw=()=>{out.innerHTML=esc(v)+'<i></i>'};draw();
+ st.querySelectorAll('.nqk').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='<')v=v.slice(0,-1);else if(k===' '){if(v&&!v.endsWith(' '))v+=' '}else if(v.length<400)v+=k;draw()});
+ st.querySelector('#rv').onclick=()=>cb(scoreRecall(words,v))}
+function recallUI(st,words,cb){if(Y())return recallTap(st,words,cb);if(NQTOUCH())return recallKb(st,words,cb);
+ st.innerHTML=`<div class="card"><h3>${T('Écrivez tous les mots dont vous vous souvenez','Écris tous les mots dont tu te souviens')}</h3><p class="hint">${T('Séparez les mots comme vous voulez : espaces, virgules ou retours à la ligne. Repassez votre histoire dans votre tête.','Sépare les mots comme tu veux : espaces, virgules ou à la ligne. Repense à ton histoire.')}</p><textarea id="rc" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea><div class="center"><button class="btn go" id="rv">✅ Valider</button></div></div>`;
  st.querySelector('#rc').focus();
  st.querySelector('#rv').onclick=()=>cb(scoreRecall(words,st.querySelector('#rc').value));
 }
@@ -3062,7 +3080,7 @@ window.addEventListener('load',()=>setTimeout(nqLocal,50));
 /* grilles à 3 colonnes : si un mot ne tient pas dans sa case, on passe à 2 colonnes (jamais de mot coupé) */
 (()=>{let q=0;const fit=()=>{q=0;document.querySelectorAll('.g3:not([data-fit])').forEach(d=>{d.dataset.fit=1;if([...d.children].some(b=>b.scrollWidth>b.clientWidth+1)){d.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';if([...d.children].some(b=>b.scrollWidth>b.clientWidth+1)){d.style.gridTemplateColumns='1fr'}}})};new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(fit)}}).observe(document.body,{childList:true,subtree:true})})();
 </script>
-<script>window.NQB='nq-4ef4ca02';
+<script>window.NQB='nq-06750e2f';
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 /* Si une nouvelle version est mise en ligne pendant que NeuroQuête est ouvert, un bandeau le dit. */
 function nqChk(){if(location.protocol!=='https:'||document.getElementById('nq-up')||Date.now()<(window.nqLater||0))return;
