@@ -13,6 +13,8 @@
 <style>
 :root{--wm:#7c3aed;--flex:#f97316;--inh:#e11d48;--org:#059669;--epi:#2563eb;--att:#0891b2;--vit:#c026d3;--ink:#1e1b4b}
 *{box-sizing:border-box}
+/* téléphone : tirer la page vers le bas ne la recharge plus (sinon on revient à l'accueil) */
+html,body{overscroll-behavior-y:none}
 body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);font-size:18px;line-height:1.45;
  background:linear-gradient(135deg,#fde68a 0%,#fbcfe8 35%,#c7d2fe 70%,#a7f3d0 100%) fixed;min-height:100vh}
 body.big{font-size:21px}
@@ -3426,16 +3428,16 @@ window.addEventListener('load',()=>setTimeout(nqLocal,50));
 /* grilles à 3 colonnes : si un mot ne tient pas dans sa case, on passe à 2 colonnes (jamais de mot coupé) */
 (()=>{let q=0;const fit=()=>{q=0;document.querySelectorAll('.g3:not([data-fit])').forEach(d=>{d.dataset.fit=1;if([...d.children].some(b=>b.scrollWidth>b.clientWidth+1)){d.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';if([...d.children].some(b=>b.scrollWidth>b.clientWidth+1)){d.style.gridTemplateColumns='1fr'}}})};new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(fit)}}).observe(document.body,{childList:true,subtree:true})})();
 </script>
-<script>window.NQB='nq-06750e2f';
+<script>/* version de la page : relevée à l'ouverture, pour ne prévenir que d'une vraie nouvelle mise à jour */window.NQB='';
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 /* Si une nouvelle version est mise en ligne pendant que NeuroQuête est ouvert, un bandeau le dit. */
 function nqChk(){if(location.protocol!=='https:'||document.getElementById('nq-up')||Date.now()<(window.nqLater||0))return;
- fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/V='(nq-[0-9a-f]+)'/);if(!m||m[1]===window.NQB||document.getElementById('nq-up'))return;
+ fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/V='(nq-[0-9a-f]+)'/);if(!m)return;if(!window.NQB){window.NQB=m[1];return}if(m[1]===window.NQB||document.getElementById('nq-up'))return;
   const d=document.createElement('div');d.id='nq-up';d.setAttribute('role','status');
   d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99999;display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,#7c3aed,#db2777);color:#fff;border-radius:18px;padding:10px 12px;box-shadow:0 6px 0 rgba(30,27,75,.35);font-weight:700;line-height:1.2';
   d.innerHTML='<span style="font-size:1.6rem">✨</span><span style="flex:1">Une mise à jour de NeuroQuête est prête.</span><button style="font:inherit;font-weight:700;border:0;border-radius:99px;padding:8px 14px;background:#ffd24a;color:#5a2d00;cursor:pointer" onclick="location.reload()">Mettre à jour</button><button aria-label="Plus tard" style="font:inherit;border:0;background:none;color:#fff;font-size:1.3rem;cursor:pointer;padding:4px 6px" onclick="window.nqLater=Date.now()+36e5;this.parentNode.remove()">✕</button>';
   document.body.appendChild(d)}).catch(()=>{})}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)nqChk()});setInterval(nqChk,18e5);setTimeout(nqChk,2e4);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)nqChk()});setInterval(nqChk,18e5);nqChk();
 </script>
 </body>
 </html>
