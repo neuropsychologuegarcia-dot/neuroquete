@@ -523,6 +523,21 @@ html.xm .g-por svg,html.xm .g-rb svg,html.xm .g-lg svg{overflow:visible;transfor
 @keyframes xmFall{to{transform:translate(var(--dx),330px) rotate(200deg)}}
 html.xm .g-scn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:radial-gradient(ellipse at 50% 100%,#fff 60%,transparent 62%) 0 0/60px 32px repeat-x;opacity:.9;pointer-events:none;z-index:1}
 html.xm .g-hud,html.xm .g-rb{z-index:2}
+html.wi .g-scn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:radial-gradient(ellipse at 50% 100%,#fff 60%,transparent 62%) 0 0/60px 32px repeat-x;opacity:.9;pointer-events:none;z-index:1}
+html.wi .g-hud,html.wi .g-rb{z-index:2}
+.ny-sky{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;max-width:460px;margin:0 auto;background:linear-gradient(180deg,#0b1026 0%,#1e1b4b 62%,#312e81 100%)}
+.ny-sky::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 20%,#fff,transparent),radial-gradient(1px 1px at 70% 15%,#fff,transparent),radial-gradient(1.5px 1.5px at 45% 35%,#fff,transparent),radial-gradient(1px 1px at 85% 40%,#fff,transparent),radial-gradient(1px 1px at 10% 45%,#fff,transparent),radial-gradient(1.5px 1.5px at 60% 8%,#fff,transparent),radial-gradient(1px 1px at 32% 52%,#fff,transparent);opacity:.85}
+.ny-sky canvas{position:absolute;inset:0;width:100%;height:100%}
+.ny-rk{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 8px 8px;background:linear-gradient(0deg,#0f172a,transparent)}
+.ny-r{text-align:center;color:#c7d2fe;font-size:.78rem;font-weight:800}
+.ny-r svg{display:block;margin:0 auto 2px;filter:grayscale(1) brightness(.55);transition:filter .5s}
+.ny-r.on{color:#fde68a}.ny-r.on svg{filter:none;animation:nyBob 1.4s ease-in-out infinite}
+@keyframes nyBob{50%{transform:translateY(-5px)}}
+.ny-sp{animation:nySp .25s steps(2) infinite}@keyframes nySp{50%{opacity:.4}}
+.ny-rk.gone svg{opacity:0;transition:opacity .4s}
+.ny-big{position:absolute;left:0;right:0;top:28%;text-align:center;font-family:Lilita,Fredoka,sans-serif;font-size:2.3rem;color:#fff;text-shadow:0 0 18px #f0abfc,0 3px 0 #7c3aed;opacity:0;transform:scale(.6);transition:all .8s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.ny-big.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.ny-r.on svg,.ny-sp{animation:none}}
 @media (prefers-reduced-motion:reduce){.xm-sn{display:none}html.xm .top.g-hd::after{animation:none}}
 .adv-pop{font-size:4.5rem;line-height:1.1;display:inline-block;animation:advPop 1.2s ease-out}
 @keyframes advPop{0%{transform:scale(.2) rotate(-30deg);opacity:0}40%{transform:scale(1.35) rotate(10deg);opacity:1}60%{transform:scale(.9) rotate(-6deg)}80%{transform:scale(1.08)}100%{transform:scale(1)}}
@@ -1760,19 +1775,27 @@ const THEMES=[{n:'Arc-en-ciel',p:0,bg:'linear-gradient(180deg,#4fc3ff 0%,#a9a0ff
  {n:'Coucher de soleil',p:4,bg:'linear-gradient(180deg,#fde047 0%,#fb923c 50%,#f472b6 100%)',p1:'#b8336a',p2:'#5a1240',ac:'#ffe27a'},
  {n:'Forêt',p:6,bg:'linear-gradient(180deg,#bef264 0%,#4ade80 50%,#2dd4bf 100%)',p1:'#167a55',p2:'#07382b',ac:'#d9f99d'},
  {n:'Néon',p:8,bg:'linear-gradient(180deg,#f0abfc 0%,#818cf8 50%,#22d3ee 100%)',p1:'#7a1fa2',p2:'#1b0b3a',ac:'#5ef2ff'}];
-const applyTheme=()=>{document.documentElement.classList.toggle('xm',XM());const t=XM()?XMT:THEMES[S.profile?(S.theme||0):0]||THEMES[0],r=document.documentElement.style;r.setProperty('--bg',t.bg);r.setProperty('--p1',t.p1);r.setProperty('--p2',t.p2);r.setProperty('--ac',t.ac);document.body.style.background=''};
+const applyTheme=()=>{document.documentElement.classList.toggle('xm',XM());document.documentElement.classList.toggle('wi',!XM()&&WI()&&!WIM());const t=XM()?XMT:(!(S.profile&&S.theme)&&NYP())?NYT:(!(S.profile&&S.theme)&&WI())?WIT:THEMES[S.profile?(S.theme||0):0]||THEMES[0],r=document.documentElement.style;r.setProperty('--bg',t.bg);r.setProperty('--p1',t.p1);r.setProperty('--p2',t.p2);r.setProperty('--ac',t.ac);document.body.style.background=''};
 /* Noël : du 1er au 25 décembre (fin à minuit le 25), NeuroQuête prend ses couleurs de fête (les couleurs choisies reviennent ensuite).
    Pour voir l'habillage hors période : ajouter ?noel=1 à l'adresse (?noel=0 pour l'enlever). */
-const XM=()=>{const q=location.search.match(/noel=([01])/);if(q)return q[1]==='1';const d=new Date();return d.getMonth()===11&&d.getDate()<=25};
+/* Aperçu : ?date=2026-12-31T20:00 fait comme si on était à cette date (sinon : vraie date du jour) */
+const NOW=()=>{if(window.NQDATE)return new Date(window.NQDATE);const q=location.search.match(/date=([\d\-T:]+)/);if(!q)return new Date();const d=new Date(q[1].length<=10?q[1]+'T12:00':q[1]);return isNaN(d)?new Date():d};
+const XM=()=>{const q=location.search.match(/noel=([01])/);if(q)return q[1]==='1';const d=NOW();return d.getMonth()===11&&d.getDate()<=25};
+/* Hiver : du 26 décembre au 19 mars. Nouvel An : du 26 décembre au 1er janvier. Mars : la neige fond. */
+const WI=()=>{if(/hiver=0/.test(location.search))return false;const d=NOW(),m=d.getMonth(),j=d.getDate();return (m===11&&j>=26)||m===0||m===1||(m===2&&j<=19)};
+const NYP=()=>{const d=NOW(),m=d.getMonth(),j=d.getDate();return (m===11&&j>=26)||(m===0&&j===1)};
+const WIM=()=>WI()&&NOW().getMonth()===2;
+const WIT={n:'Hiver',bg:'linear-gradient(180deg,#bae6fd 0%,#c7d2fe 52%,#e0e7ff 100%)',p1:'#1d4ed8',p2:'#0b1a4a',ac:'#a5f3fc'};
+const NYT={n:'Nouvel An',bg:'linear-gradient(180deg,#a5b4fc 0%,#c4b5fd 52%,#fbcfe8 100%)',p1:'#4338ca',p2:'#0b1026',ac:'#facc15'};
 const XMT={n:'Noël',bg:'linear-gradient(180deg,#4ade80 0%,#bbf7d0 38%,#fef3c7 66%,#fca5a5 100%)',p1:'#c1121f',p2:'#5c0a14',ac:'#ffd76a'};
 const XHAT=`<svg class="xm-hat" viewBox="0 0 58 44" aria-hidden="true"><path d="M8 34 C14 14 30 2 46 8 C52 11 54 20 52 26 C44 16 34 18 30 34 Z" fill="#e11d2e" stroke="#7f0d17" stroke-width="2" stroke-linejoin="round"/><rect x="4" y="30" width="34" height="11" rx="5.5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="52" cy="28" r="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/></svg>`;
-const xmSnow=()=>{if(!XM())return '';let h='';for(let i=0;i<18;i++)h+=`<i style="left:${(i*37+11)%100}%;font-size:${10+(i*7)%12}px;animation-duration:${7+(i*5)%7}s;animation-delay:-${(i*13)%11}s;--dx:${(i%2?1:-1)*(10+(i*3)%25)}px">❄</i>`;return `<div class="xm-sn" aria-hidden="true">${h}</div>`};
-const xmEve=()=>{if(/noel=1/.test(location.search)&&/veille=1/.test(location.search))return true;const d=new Date();return d.getMonth()===11&&((d.getDate()===24&&d.getHours()>=19)||d.getDate()===25)};
-function xmStrip(){if(!XM()||!xmEve()||window.NOGUIDE||S.xmY===new Date().getFullYear())return '';const g=gGuide(),h=`<p style="margin:.2em 0">${T('Joyeux Noël ! Prenez soin de vous et profitez bien de ces jours de fête.','Joyeux Noël ! Profite bien de cette belle journée.')}</p><button class="btn go" style="width:100%;margin:8px 0 0" onclick="S.xmY=new Date().getFullYear();save();home()">Merci !</button>`;
+const xmSnow=()=>{if(!XM()&&!WI())return '';let h='';for(let i=0;i<(WIM()?6:18);i++)h+=`<i style="left:${(i*37+11)%100}%;font-size:${10+(i*7)%12}px;animation-duration:${7+(i*5)%7}s;animation-delay:-${(i*13)%11}s;--dx:${(i%2?1:-1)*(10+(i*3)%25)}px">❄</i>`;return `<div class="xm-sn" aria-hidden="true">${h}</div>`};
+const xmEve=()=>{if(/noel=1/.test(location.search)&&/veille=1/.test(location.search))return true;const d=NOW();return d.getMonth()===11&&((d.getDate()===24&&d.getHours()>=19)||d.getDate()===25)};
+function xmStrip(){if(!XM()||!xmEve()||window.NOGUIDE||S.xmY===NOW().getFullYear())return '';const g=gGuide(),h=`<p style="margin:.2em 0">${T('Joyeux Noël ! Prenez soin de vous et profitez bien de ces jours de fête.','Joyeux Noël ! Profite bien de cette belle journée.')}</p><button class="btn go" style="width:100%;margin:8px 0 0" onclick="S.xmY=NOW().getFullYear();save();home()">Merci !</button>`;
  return g?gSay(h,'🎄 Joyeux Noël !'):`<div class="card"><h2 style="margin:0">🎄 Joyeux Noël !</h2>${h}</div>`}
 /* ---- Calendrier de l'Avent (1er au 24 décembre) : une case par jour, les jours passés se rattrapent.
    Chaque case : un petit défi (liste, recherche, mise en ordre) ou une mission dans la vraie vie, et une décoration sur le sapin. ---- */
-const advDay=()=>{const q=location.search.match(/jour=(\d+)/);if(q)return +q[1];const d=new Date();return d.getMonth()===11?d.getDate():0};
+const advDay=()=>{const q=location.search.match(/jour=(\d+)/);if(q)return +q[1];const d=NOW();return d.getMonth()===11?d.getDate():0};
 const advS=()=>{const y=new Date().getFullYear();if(!S.adv||S.adv.y!==y){if(S.adv&&Object.keys(S.adv.o||{}).length){S.souv=S.souv||{};S.souv[S.adv.y]=S.adv.o}S.adv={y,o:{}}}return S.adv};
 const ADV_DECO=['⭐','🔴','🟡','🔵','🎀','🔔','🟣','🍬','🟢','❄️','🔴','🟡','🕯️','🔵','🎀','🟣','🍭','🟢','🔔','🔴','🟡','❄️','🔵','🎁'];
 const ADV_POS=[[100,22],[82,70],[118,66],[100,92],[70,112],[130,108],[92,128],[112,140],[62,150],[138,150],[80,166],[122,170],[100,182],[56,192],[144,190],[76,206],[126,210],[100,222],[48,232],[152,230],[70,246],[130,248],[92,260],[112,262]];
@@ -1833,10 +1856,49 @@ function advVraie(k){const m=ADV_V[Math.floor(k/4-1)%6][!K()?0:ageG()>=2?2:1];
 const avatar=p=>{p=p==null?palOf(S.xp):p;const s=rSkin();return s<=1?gFriend(gPetK(),p,'width:1.35em;height:1.35em;vertical-align:-.32em'):s===2?RNK[p][0]:ADT()[p][0]};
 const palName=p=>{p=p==null?palOf(S.xp):p;const s=rSkin();return s===0?(p?'Palier '+p:'Le départ'):s===1?TIT[p]:s===2?(p?'Aventurier de '+RNK[p][1].toLowerCase().replace(/rang (\w+)/,(m,x)=>'rang '+x.toUpperCase()):'Aventurier sans rang'):ADT()[p][1]};
 
+
+/* ---- Compte à rebours du Nouvel An (26 → 31 décembre) : chaque jour où l'on s'entraîne allume une fusée.
+   Le 31 à partir de 19 h et le 1er janvier : on lance le feu d'artifice. En souvenir : le chapeau de fête. ---- */
+const nyYear=()=>{const d=NOW();return d.getMonth()===0?d.getFullYear()-1:d.getFullYear()};
+const nyLit=()=>{const y=nyYear();return [26,27,28,29,30,31].map(j=>(S.dl||[]).includes(y+'-12-'+j))};
+const nyEve=()=>{const d=NOW();return (d.getMonth()===11&&d.getDate()===31&&d.getHours()>=19)||(d.getMonth()===0&&d.getDate()===1)};
+const NYRC=[['#ef4444','#fde047'],['#3b82f6','#f9a8d4'],['#22c55e','#fde047'],['#a855f7','#67e8f9'],['#f97316','#fff'],['#ec4899','#a5f3fc']];
+const nyRocket=(c,on)=>`<svg viewBox="0 0 30 64" width="30" height="64" aria-hidden="true"><line x1="15" y1="40" x2="15" y2="63" stroke="#a16207" stroke-width="2.5"/><rect x="8" y="14" width="14" height="28" rx="2" fill="${c[0]}"/><path d="M8 20 L22 26 M8 28 L22 34" stroke="${c[1]}" stroke-width="3"/><path d="M6 15 L15 2 L24 15Z" fill="${c[1]}" stroke="${c[0]}" stroke-width="1.5"/>${on?'<g class="ny-sp"><circle cx="15" cy="44" r="3" fill="#fde047"/><path d="M15 44 l-5 5 M15 44 l5 5 M15 44 l0 7" stroke="#fb923c" stroke-width="1.6"/></g>':''}</svg>`;
+const NYHAT=`<svg viewBox="0 0 70 70" width="90" height="90" aria-hidden="true"><path d="M8 62 L35 4 L62 62Z" fill="#a855f7" stroke="#3a2470" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="40" r="4" fill="#facc15"/><circle cx="40" cy="24" r="4" fill="#22d3ee"/><circle cx="44" cy="48" r="4" fill="#f472b6"/><circle cx="35" cy="4" r="6" fill="#facc15" stroke="#3a2470" stroke-width="3"/><rect x="4" y="58" width="62" height="8" rx="4" fill="#facc15" stroke="#3a2470" stroke-width="2"/></svg>`;
+function nyBand(){if(!NYP())return '';const n=nyLit().filter(Boolean).length,done=S.nyS&&S.nyS[nyYear()];
+ const sub=done?T('Bonne année ! Votre chapeau de fête est dans vos souvenirs.','Bonne année ! Ton chapeau de fête est dans tes souvenirs.'):nyEve()?T('C\'est le grand soir : lancez votre feu d\'artifice !','C\'est le grand soir : lance ton feu d\'artifice !'):(n?n+(n>1?' fusées allumées':' fusée allumée')+' sur 6':T('Faites votre séance pour allumer la première fusée.','Fais ta séance pour allumer la première fusée.'));
+ return `<button class="rx-band" style="background:linear-gradient(120deg,#1e1b4b,#7c3aed,#db2777)" onclick="nyHome()"><span style="font-size:2.1rem">🎆</span><span style="flex:1;text-align:left"><b style="font-size:1.2rem">${T('Le compte à rebours du Nouvel An','Le compte à rebours du Nouvel An')}</b><br><small>${sub}</small></span><span style="font-size:1.4rem">▶</span></button>`}
+function nyHome(){clearAll();queue=null;const L=nyLit(),n=L.filter(Boolean).length,g=gGuide(),y=nyYear(),done=S.nyS&&S.nyS[y],eve=nyEve();
+ const say=done?T('Bonne année ! Que cette nouvelle année vous apporte plein de belles choses.','Bonne année ! Que cette nouvelle année t\'apporte plein de belles choses.')
+  :eve?(n?T(`C'est le grand soir ! Vos ${n} fusée${n>1?'s sont prêtes':' est prête'}. On les lance ?`,`C'est le grand soir ! Tes ${n} fusée${n>1?'s sont prêtes':' est prête'}. On les lance ?`):T('C\'est le grand soir ! Même sans fusée, vous avez droit à un petit feu d\'artifice.','C\'est le grand soir ! Même sans fusée, tu as droit à un petit feu d\'artifice.'))
+  :T('Chaque jour où vous faites votre séance, du 26 au 31 décembre, vous allumez une fusée. Le 31 au soir, elles partent toutes en feu d\'artifice : plus il y en a, plus il est beau. Un jour sauté ne fait rien perdre.','Chaque jour où tu fais ta séance, du 26 au 31 décembre, tu allumes une fusée. Le 31 au soir, elles partent toutes en feu d\'artifice : plus il y en a, plus il est beau. Un jour sauté ne fait rien perdre.');
+ app.innerHTML=head('🎆 Le Nouvel An','#4338ca')+(g&&!window.NOGUIDE?gSay(`<p style="margin:.2em 0">${say}</p>`):`<div class="card"><p style="margin:0">${say}</p></div>`)
+ +`<div class="card" style="padding:10px"><div class="ny-sky"><canvas id="nyc"></canvas><div class="ny-big${done?' show':''}" id="nyb">${done?'Bonne année '+(y+1)+' !':''}</div><div class="ny-rk${done?' gone':''}" id="nyrk">${L.map((on,i)=>`<div class="ny-r${on?' on':''}">${nyRocket(NYRC[i],on)}${26+i} déc.</div>`).join('')}</div></div>
+ <div class="center" style="margin-top:10px">${done?`<div style="display:inline-block">${NYHAT}</div><p style="margin:4px 0 0;font-weight:800">${T('Souvenir gagné : le chapeau de fête','Souvenir gagné : le chapeau de fête')}</p><button class="btn lite" onclick="nyLaunch(1)">🎆 ${T('Revoir le feu d\'artifice','Revoir le feu d\'artifice')}</button>`
+  :eve?`<button class="btn go xl" id="nyl" onclick="nyLaunch()">🎆 ${T('Lancer le feu d\'artifice','Lancer le feu d\'artifice')}</button>`
+  :`<p style="margin:0;font-weight:800">${n?n+(n>1?' fusées allumées':' fusée allumée')+' sur 6':T('Aucune fusée allumée pour l\'instant','Aucune fusée allumée pour l\'instant')}</p><button class="btn go" style="margin-top:8px" onclick="home()">${T('Faire ma séance','Faire ma séance')} ▶</button>`}</div></div>`;window.scrollTo(0,0)}
+function nyLaunch(again){const b=document.getElementById('nyl');if(b)b.remove();const rk=document.getElementById('nyrk');rk.classList.add('gone');
+ const big=document.getElementById('nyb');big.classList.remove('show');
+ const cv=document.getElementById('nyc'),ctx=cv.getContext('2d'),W=cv.width=cv.clientWidth*2,H=cv.height=cv.clientHeight*2,lit=nyLit().filter(Boolean).length,n=8+lit*4,y=nyYear();
+ const COL=['#f472b6','#facc15','#22d3ee','#a78bfa','#4ade80','#fb923c','#f87171','#ffffff'];let parts=[],R=[],t=0;
+ for(let i=0;i<n;i++)R.push({x:W*(.15+.7*Math.random()),y:H,vy:-(H*.018+Math.random()*H*.006),at:i*34+Math.random()*20,ty:H*(.16+.3*Math.random()),c:COL[i%COL.length],big:false,kind:i%3});
+ /* bouquet final : plusieurs grosses fusées en même temps (d'autant plus qu'on a allumé de fusées) */
+ const fin=n*34+40;for(let i=0;i<3+lit;i++)R.push({x:W*(.12+.76*(i/(2+lit))),y:H,vy:-(H*.02),at:fin+i*6,ty:H*(.14+.12*Math.random()),c:COL[(i*3)%COL.length],big:true,kind:0});
+ const pop=big=>{if(S.mute)return;try{gAC=gAC||new (window.AudioContext||window.webkitAudioContext)();const c=gAC,len=big?.6:.35,bf=c.createBuffer(1,c.sampleRate*len,c.sampleRate),d=bf.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/d.length,4);const sr=c.createBufferSource(),fl=c.createBiquadFilter(),gn=c.createGain();fl.type='lowpass';fl.frequency.value=big?900:1600;gn.gain.value=big?.45:.28;sr.buffer=bf;sr.connect(fl).connect(gn).connect(c.destination);sr.start()}catch(e){}const f=[523,659,784,1047][Math.floor(Math.random()*4)];gTone(f,.8,.05,.04);gTone(f*1.5,.7,.09,.03)};
+ const step=()=>{if(!document.body.contains(cv))return;t++;ctx.fillStyle='rgba(11,16,38,.22)';ctx.fillRect(0,0,W,H);
+  R.forEach(r=>{if(t<r.at||r.done)return;r.y+=r.vy;ctx.fillStyle='#fde68a';ctx.beginPath();ctx.arc(r.x,r.y,4,0,7);ctx.fill();
+   if(r.y<=r.ty){r.done=1;const k=r.big?130:70;for(let i=0;i<k;i++){const a=r.kind===1?i/k*6.283:Math.random()*6.283,v=(r.big?9:6)*(r.kind===1?.85:r.kind===2?.3+Math.random()*.4:.4+Math.random()*.6);parts.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:(r.kind===2?90:60)+Math.random()*30,c:Math.random()<.2?'#fff':r.c})}pop(r.big)}});
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.vx*=.985;p.vy*=.985;p.l--;ctx.globalAlpha=Math.max(0,p.l/90);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,3,0,7);ctx.fill()});ctx.globalAlpha=1;parts=parts.filter(p=>p.l>0);
+  if(t===Math.round(R[R.length-1].at+40)){big.textContent='Bonne année '+(y+1)+' !';big.classList.add('show')}
+  if(R.every(r=>r.done)&&!parts.length&&t>60){ctx.clearRect(0,0,W,H);if(!again){S.nyS=S.nyS||{};const first=!S.nyS[y];S.nyS[y]={n:nyLit().filter(Boolean).length};if(first)gain(3,'feu d\'artifice du Nouvel An');else save()}nyHome();return}
+  requestAnimationFrame(step)};step()}
+function nyStrip(){const d=NOW();if(window.NOGUIDE||!(d.getMonth()===0&&d.getDate()===1)||S.nyMsg===d.getFullYear())return '';const g=gGuide(),h=`<p style="margin:.2em 0">${T('Bonne année ! Que cette nouvelle année vous apporte plein de belles choses. N\'oubliez pas votre feu d\'artifice, juste en dessous.','Bonne année ! Que cette nouvelle année t\'apporte plein de belles choses. N\'oublie pas ton feu d\'artifice, juste en dessous.')}</p><button class="btn go" style="width:100%;margin:8px 0 0" onclick="S.nyMsg=NOW().getFullYear();save();home()">Merci !</button>`;
+ return g?gSay(h,'🎉 Bonne année !'):`<div class="card"><h2 style="margin:0">🎉 Bonne année !</h2>${h}</div>`}
+
 /* ---- Jours d'entraînement et série ---- */
 const iso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const dayN=s=>Math.round(new Date(s+'T12:00:00').getTime()/864e5);
-function markDay(){S.dl=S.dl||[];const t=iso(Date.now());if(!S.dl.includes(t))S.dl.push(t)}
+function markDay(){S.dl=S.dl||[];const t=iso(NOW().getTime());if(!S.dl.includes(t))S.dl.push(t)}
 function streak(){const D=[...new Set(S.dl||[])].sort();let cur=0,best=0,prev=null;
  D.forEach(d=>{const n=dayN(d);cur=prev!=null&&n-prev<=1?cur+1:1;prev=n;best=Math.max(best,cur)});
  if(prev!=null&&dayN(iso(Date.now()))-prev>1)cur=0;
@@ -1877,7 +1939,8 @@ function rewards(tab){clearAll();queue=null;tab=tab||'p';const s=rSkin(),p=palOf
  let h=tabs('rewards')+ban('🏆 Mes récompenses','linear-gradient(120deg,#f59e0b,#db2777)')+`<div class="tabs" style="grid-template-columns:repeat(3,minmax(0,1fr))">${tb.map(t=>`<button class="${t[0]===tab?'on':''}" onclick="rewards('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('')}</div>`;
  if(tab==='s'){const a=advS(),L=Object.entries(S.souv||{}).map(([y,o])=>[+y,o]);if(Object.keys(a.o).length)L.push([a.y,a.o]);L.sort((x,y)=>y[0]-x[0]);
   h+=`<div class="card" style="border-left:8px solid #16a34a"><p style="margin:0;font-weight:700">${T('Ce que vous gagnez pendant les fêtes reste rangé ici, toute l\'année.','Ce que tu gagnes pendant les fêtes reste rangé ici, toute l\'année.')}</p></div>`;
-  h+=L.length?L.map(([y,o])=>{const n=Object.keys(o).length;return `<div class="card center" style="background:linear-gradient(180deg,#dbeafe,#fff)"><h2 style="margin:0 0 6px">🎄 Mon sapin de Noël ${y}</h2>${advTree(o)}<p style="margin:6px 0 0;font-weight:800">${n} décoration${n>1?'s':''} sur 24</p></div>`}).join(''):`<div class="card center"><div style="font-size:3.4rem;line-height:1.2">🎄</div><p class="hint" style="margin:0">${T('Votre sapin de Noël viendra ici dès la première décoration gagnée.','Ton sapin de Noël viendra ici dès la première décoration gagnée.')}</p></div>`}
+  const NYL=Object.entries(S.nyS||{}).sort((a,b)=>b[0]-a[0]);h+=NYL.map(([y,o])=>`<div class="card center" style="background:linear-gradient(180deg,#e0e7ff,#fff)"><h2 style="margin:0 0 6px">🎆 ${T('Mon Nouvel An','Mon Nouvel An')} ${+y+1}</h2>${NYHAT}<p style="margin:6px 0 0;font-weight:800">${T('Le chapeau de fête','Le chapeau de fête')} · ${o.n} ${o.n>1?'fusées lancées':'fusée lancée'}</p></div>`).join('');
+  h+=L.length||NYL.length?L.map(([y,o])=>{const n=Object.keys(o).length;return `<div class="card center" style="background:linear-gradient(180deg,#dbeafe,#fff)"><h2 style="margin:0 0 6px">🎄 Mon sapin de Noël ${y}</h2>${advTree(o)}<p style="margin:6px 0 0;font-weight:800">${n} décoration${n>1?'s':''} sur 24</p></div>`}).join(''):`<div class="card center"><div style="font-size:3.4rem;line-height:1.2">🎄</div><p class="hint" style="margin:0">${T('Votre sapin de Noël viendra ici dès la première décoration gagnée.','Ton sapin de Noël viendra ici dès la première décoration gagnée.')}</p></div>`}
  else if(tab==='p'){
   h+=`<div class="card center" style="background:linear-gradient(120deg,#fde047,#fb923c)">${s===3?(S.ath===1?gHouseBig():S.ath===2?gTripBig():gTreeBig()):s===2?`<div style="height:230px;max-width:200px;margin:0 auto">${gHero(S.cls||0,p)}</div><div style="font-size:3rem;line-height:1;margin-top:-34px;position:relative">${avatar()}</div>`:`<div style="font-size:5rem;line-height:1.1">${avatar()}</div>`}<h2 style="margin:.1em 0;font-size:1.8rem">${palName()}</h2><p style="font-size:1.3rem;margin:0"><b>${S.xp||0} ${unitI()}</b> ${unitN(S.xp||0)}</p>${nx?`<p style="margin:.3em 0 0">Encore <b>${nx-(S.xp||0)}</b> ${unitI()} pour la suite.</p>`:`<p style="margin:.3em 0 0"><b>Tout est gagné. Bravo !</b></p>`}</div>`;
   h+=gTopCard(p);
@@ -1974,7 +2037,7 @@ const CAM=`<svg viewBox="0 0 150 150" width="100%" height="100%"><g stroke="#3a2
  <path d="M66 124q9 8 18 0" fill="none" stroke="#ffc93c" stroke-width="2"/><circle cx="75" cy="129" r="2.5" fill="#ffc93c" stroke="#3a2470" stroke-width="1.2"/></svg>`;
 const gGuide0=()=>{const s=rSkin();return s===2?{n:'Elwen',s:ELF,h:[42,-13,1.05]}:s<=1?{n:'Kitsu',s:KITSU,h:[46,-6,.95]}:{n:'Camille',s:CAM,h:[48,-7,.86]}};
 /* Pendant Noël, le guide porte un bonnet partout où il apparaît */
-const gGuide=()=>{const g=gGuide0();if(!XM())return g;const h=g.h,hat=`<g transform="translate(${h[0]} ${h[1]}) scale(${h[2]})"><path d="M6 40 C12 18 30 4 52 6 C64 7 72 14 74 24 C64 18 54 22 50 40 Z" fill="#e11d2e" stroke="#3a2470" stroke-width="3" stroke-linejoin="round"/><rect x="0" y="34" width="62" height="13" rx="6.5" fill="#fff" stroke="#3a2470" stroke-width="3"/><circle cx="74" cy="26" r="7.5" fill="#fff" stroke="#3a2470" stroke-width="3"/></g>`;return {n:g.n,s:g.s.replace(/<\/svg>\s*$/,hat+'</svg>')}};
+const gGuide=()=>{const g=gGuide0();if(!XM()&&!WI())return g;if(!XM()){if(WIM())return g;const h=g.h,hat=NYP()?`<g transform="translate(${h[0]} ${h[1]}) scale(${h[2]})"><path d="M4 44 L34 -14 L64 44Z" fill="#a855f7" stroke="#3a2470" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="24" r="4" fill="#facc15"/><circle cx="40" cy="10" r="4" fill="#22d3ee"/><circle cx="44" cy="32" r="4" fill="#f472b6"/><circle cx="34" cy="-14" r="7" fill="#facc15" stroke="#3a2470" stroke-width="3"/></g>`:`<g transform="translate(${h[0]} ${h[1]}) scale(${h[2]})"><path d="M4 40 Q32 -8 62 40Z" fill="#0ea5e9" stroke="#3a2470" stroke-width="3" stroke-linejoin="round"/><path d="M14 26 Q32 6 52 26" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/><rect x="0" y="34" width="66" height="13" rx="6.5" fill="#fff" stroke="#3a2470" stroke-width="3"/><circle cx="33" cy="6" r="8" fill="#fff" stroke="#3a2470" stroke-width="3"/></g>`;return {n:g.n,s:g.s.replace(/<\/svg>\s*$/,hat+'</svg>')}}const h=g.h,hat=`<g transform="translate(${h[0]} ${h[1]}) scale(${h[2]})"><path d="M6 40 C12 18 30 4 52 6 C64 7 72 14 74 24 C64 18 54 22 50 40 Z" fill="#e11d2e" stroke="#3a2470" stroke-width="3" stroke-linejoin="round"/><rect x="0" y="34" width="62" height="13" rx="6.5" fill="#fff" stroke="#3a2470" stroke-width="3"/><circle cx="74" cy="26" r="7.5" fill="#fff" stroke="#3a2470" stroke-width="3"/></g>`;return {n:g.n,s:g.s.replace(/<\/svg>\s*$/,hat+'</svg>')}};
 /* Répliques d'accueil, la première fois et avec le bouton « ? » */
 function gIntro(){const s=rSkin();
  if(s===3)return ["Bonjour"+(S.name?' '+S.name:'')+", je suis Camille. Je vous accompagne dans NeuroQuête.","Les exercices demandent un effort, et c'est normal : c'est ce qui fait travailler le cerveau. Chacun vous rapporte des "+unitN(2)+", même quand il est raté.",S.ath===1?"Avec vos briques, votre maison se construit, puis se meuble pièce par pièce.":S.ath===2?"Avec vos kilomètres, vous avancez de ville en ville.":"Avec vos gouttes d'eau, votre arbre grandit.","Faites les étapes du jour dans l'ordre, de haut en bas, à votre rythme."];
@@ -2344,11 +2407,13 @@ function gAdult(){const p=palOf(S.xp),a=S.ath||0;
 /* Haut de l'accueil : décor, barre du haut, guide */
 function sceneHTML(){gInit();const s=rSkin(),p=palOf(S.xp),nx=PAL()[p],pv=p?PAL()[p-1]:0,pc=nx?Math.max(4,Math.round(100*((S.xp||0)-pv)/(nx-pv))):100,st=streak(),g=gGuide();
  if(g&&!(S.tr||{}).home&&!window.NOGUIDE)setTimeout(()=>gTourPage('home'),650);
- return `<div class="g-scn"><svg viewBox="0 0 400 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s===2?gAdo():s===3?gAdult():gKid()}</svg>${xmSnow()}
+ return `<div class="g-scn"><svg viewBox="0 0 400 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s===2?gAdo():s===3?gAdult():gKid()}${wiGround()}</svg>${xmSnow()}
  <div class="g-hud"><button class="g-me rw" onclick="rewards()" aria-label="Voir mes récompenses"><span class="ra">${avatar()}</span><span style="flex:1;min-width:0"><span class="g-t">${palName()}${gStars()}</span><span class="g-bar"><i style="width:${pc}%"></i></span></span></button><span class="g-pill">${S.xp||0} ${unitI()}</span>${st.cur>1?`<span class="g-pill">🔥 ${st.cur}</span>`:''}</div>
  <button class="g-rb g-snd" onclick="gMute(event)" aria-label="Couper ou remettre les sons">${S.mute?'🔇':'🔊'}</button>
- ${g?`<button class="g-rb g-help" onclick="gTourPage('home',1)" aria-label="Demander à ${g.n}">${g.s}</button>`:''}</div>${gNewsStrip()||xmStrip()}`}
+ ${g?`<button class="g-rb g-help" onclick="gTourPage('home',1)" aria-label="Demander à ${g.n}">${g.s}</button>`:''}</div>${gNewsStrip()||xmStrip()||nyStrip()}`}
 
+function wiGround(){if(XM()||!WI())return '';if(WIM())return `<g fill="#f8fafc" opacity=".85"><ellipse cx="50" cy="346" rx="46" ry="8"/><ellipse cx="350" cy="340" rx="40" ry="7"/><ellipse cx="250" cy="354" rx="30" ry="5"/></g>`;
+ return `<path d="M-10 360V334Q60 322 130 334T270 330T410 328V360z" fill="#f8fafc" opacity=".93"/><path d="M-10 334Q60 322 130 334T270 330T410 328" fill="none" stroke="#dbeafe" stroke-width="3"/>`}
 /* Le guide dit une phrase dans la page (sans fenêtre) ; id facultatif pour la bulle */
 /* Bouton pour couper ou remettre les petits sons du guide et des récompenses, présent sur chaque bulle */
 function gMute(e){if(e)e.stopPropagation();S.mute=S.mute?0:1;save();document.querySelectorAll('.g-mu,.g-snd').forEach(b=>{b.textContent=S.mute?'🔇':'🔊';b.setAttribute('aria-pressed',S.mute?'true':'false')});if(!S.mute)gTone(660,.1)}
@@ -2781,6 +2846,7 @@ const gWords=(all,found)=>`<div class="g-wd">${all.map(w=>found.includes(w)?`<sp
    (numéro suivant, date, phrases courtes, puis 'c' pour une correction ou 'n' pour une nouveauté). Le guide l'annonce alors
    à chaque personne, une seule fois, à sa prochaine ouverture. */
 const NQNEWS=[
+ [12,'11 décembre 2026',['NeuroQuête se prépare pour l\'hiver et le Nouvel An.'],'m'],
  [11,'4 décembre 2026',['NeuroQuête s\'est mis aux couleurs des fêtes de fin d\'année, avec un calendrier de l\'Avent.'],'m'],
  [10,'29 novembre 2026',['NeuroQuête a été amélioré.'],'m'],
  [1,'27 novembre 2026',['NeuroQuête est en ligne. Les prochaines nouveautés seront annoncées ici.']]
@@ -2867,7 +2933,7 @@ function home(){clearAll();queue=null;MB=[];if(pm)pmStop();if(!S.profile)return 
  const G=myGen(),a=gA4(),ses=S.sesDay===DAY();let first='';
  if(!G.length)first=stepBox('#be123c',false,a===0?'Parent : les gênes quotidiennes de mon enfant':'Mes gênes quotidiennes',`<p style="font-size:1.15rem;margin:0 0 10px">${a===0?'NeuroQuête choisira les exercices pour votre enfant. 2 minutes, une seule fois.':T('NeuroQuête choisira les exercices pour vous. 2 minutes, une seule fois.','NeuroQuête choisira les exercices pour toi. 2 minutes, une seule fois.')}</p><button class="btn go" style="width:100%;margin:0" onclick="genForm()">▶ Commencer</button>`,'🎯');
  else if(Date.now()-(S.genPt||S.genT||Date.now())>6048e5)first=stepBox('#7c3aed',false,'Le point sur mes gênes',`<p style="font-size:1.15rem;margin:0 0 10px">${a===0?'Parent : est-ce que cela gêne toujours autant votre enfant ? 1 minute.':T('Est-ce que cela vous gêne toujours autant ? 1 minute.','Est-ce que ça te gêne toujours autant ? 1 minute.')}</p><button class="btn go" style="width:100%;margin:0" onclick="genPoint()">▶ Répondre</button>`,'📊');
- applyTheme();app.innerHTML=tabs('home')+`${gBar()}${sceneHTML()}${advBand()}<button class="rx-band" onclick="relaxHome()"><span style="font-size:2.1rem">🌿</span><span style="flex:1;text-align:left"><b style="font-size:1.2rem">Pause détente</b><br><small>${T('Stressé, tendu ? 2 à 5 minutes pour souffler.','Stressé, énervé ? 2 à 5 minutes pour souffler.')}</small></span><span style="font-size:1.4rem">▶</span></button>${gainsHTML()}${newsHTML()}
+ applyTheme();app.innerHTML=tabs('home')+`${gBar()}${sceneHTML()}${advBand()}${nyBand()}<button class="rx-band" onclick="relaxHome()"><span style="font-size:2.1rem">🌿</span><span style="flex:1;text-align:left"><b style="font-size:1.2rem">Pause détente</b><br><small>${T('Stressé, tendu ? 2 à 5 minutes pour souffler.','Stressé, énervé ? 2 à 5 minutes pour souffler.')}</small></span><span style="font-size:1.4rem">▶</span></button>${gainsHTML()}${newsHTML()}
  <div class="g-ttl g-t">${rSkin()===2?T('Vos quêtes du jour','Tes quêtes du jour'):'Aujourd\'hui'}</div><p class="g-sub">${T('À faire dans l\'ordre, de haut en bas.','À faire dans l\'ordre, de haut en bas.')}</p>
  ${stepBox('#4f46e5',ses,'Ma séance du jour',`<p style="font-size:1.15rem;margin:0 0 10px">${ses?T('Séance faite aujourd\'hui. À demain !','Séance faite aujourd\'hui. À demain !'):T('5 exercices sur l\'écran. Environ 20 minutes.','5 exercices sur l\'écran. Environ 20 minutes.')}<br><small>${gSesFor()}</small></p><button class="btn${ses?' lite':' go'}" style="width:100%;margin:0" onclick="startSession()">${ses?'Refaire une séance':'▶ Commencer ma séance'}</button>`,'⭐')}
  ${misCard()}
