@@ -547,6 +547,13 @@ html.wi .g-hud,html.wi .g-rb{z-index:2}
 .wi-msg{min-height:1.6em;font-weight:800;font-size:1.15rem;margin:6px 0}
 .wi-gr{display:grid;gap:6px;margin:0 auto}.wi-fk{border:0;border-radius:14px;background:#e0f2fe;cursor:pointer;padding:6px;aspect-ratio:1}.wi-fk.bad{background:#fee2e2}.wi-fk.good{background:#bbf7d0}
 .wi-wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.wi-wk span{background:#f1f5f9;border-radius:12px;padding:6px 2px;text-align:center;font-weight:700;font-size:.82rem}.wi-wk span.now{outline:3px solid #db2777}.wi-wk i{display:block;font-style:normal;font-size:1.4rem}
+.wi-cp{width:min(100%,240px);aspect-ratio:1;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#fde68a 0%,#fbbf24 60%,#d97706 100%);display:flex;align-items:center;justify-content:center;font-size:3.4rem;box-shadow:0 8px 0 #e5e7eb}
+.wi-od{display:flex;gap:6px;justify-content:center;min-height:52px;font-size:2rem;margin:8px 0}.wi-od span{width:52px;height:52px;border-radius:12px;background:#f1f5f9;display:grid;place-items:center}
+.wi-tp{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.wi-tp button{font-size:1.9rem;width:64px;height:64px;border-radius:16px;border:0;background:#fef3c7;cursor:pointer;box-shadow:0 3px 0 #fcd34d}
+.wi-rv{display:grid;grid-template-columns:40px repeat(5,minmax(0,1fr)) 40px;grid-template-rows:repeat(4,auto);gap:5px;background:#0ea5e9;border-radius:16px;padding:6px;max-width:420px;margin:0 auto}
+.wi-bk{background:#dcfce7;border-radius:10px;display:grid;place-items:center;font-size:1.3rem}
+.wi-st{border:0;border-radius:50%;aspect-ratio:1;background:#94a3b8;cursor:pointer;font-size:1.4rem;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2)}.wi-st.me{background:#facc15}.wi-st.used{background:#38bdf8;opacity:.4}
+.wi-pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:300px;margin:0 auto}.wi-pt{aspect-ratio:1;border:0;border-radius:16px;background:#a16207;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25);font-size:2.4rem;cursor:pointer}.wi-pt.bad{background:#7f1d1d}
 .wi-rg{border-radius:14px;background:#fdf2f8;padding:10px;margin:8px 0}.wi-ro{display:block;width:100%;text-align:left;font:inherit;border:3px solid #fbcfe8;background:#fff;border-radius:12px;padding:10px;margin:6px 0 0;cursor:pointer;color:#1e1b4b}
 
 .ny-sp{animation:nySp .25s steps(2) infinite}@keyframes nySp{50%{opacity:.4}}
@@ -1930,18 +1937,28 @@ const WCROWN='<path d="M50 24 46 0l13 10L70-6l11 16L94 0l-4 24z" fill="#ffd23c"/
 const wScarf=(x1,x2,y,tx,col)=>`<g ${WK2}><path d="M${x1} ${y}Q${(x1+x2)/2} ${y+10} ${x2} ${y}l2 8Q${(x1+x2)/2} ${y+22} ${x1-2} ${y+8}z" fill="${col||'#e11d48'}"/><path d="M${tx} ${y+10}l3 20 9-2-4-19z" fill="${col||'#e11d48'}"/><path d="M${tx+1} ${y+24}l9-2" stroke="#fff" stroke-width="2"/></g>`;
 const wMitt=(x,y,s)=>`<g ${WK2}><ellipse cx="${x}" cy="${y}" rx="${8*s}" ry="${7*s}" fill="#16a34a"/><rect x="${x-8*s}" y="${y+4*s}" width="${16*s}" height="${5*s}" rx="2" fill="#fff" stroke-width="1.5"/></g>`;
 const wSnowman=(x,y)=>`<g ${WK2}><circle cx="${x}" cy="${y-16}" r="17" fill="#fff"/><circle cx="${x}" cy="${y-44}" r="12" fill="#fff"/></g><circle cx="${x-4}" cy="${y-47}" r="2" fill="#2a1458"/><circle cx="${x+4}" cy="${y-47}" r="2" fill="#2a1458"/><path d="M${x} ${y-43}l9 2-9 2z" fill="#f97316"/><path d="M${x-11} ${y-34}q11 6 22 0" stroke="#e11d48" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${x-12} ${y-54}h24M${x-8} ${y-54}v-10h16v10" fill="#1e1b4b" stroke="#1e1b4b" stroke-width="3"/><circle cx="${x}" cy="${y-20}" r="2" fill="#2a1458"/><circle cx="${x}" cy="${y-12}" r="2" fill="#2a1458"/>`;
+
+/* Février et mars : dessins communs */
+const wCrepes=(x,y,s)=>`<g ${WK2} transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="22" ry="5.5" fill="#fff"/>${[0,1,2,3].map(i=>`<ellipse cx="0" cy="${-4-i*5}" rx="17" ry="4.5" fill="#fbbf24" stroke-width="1.5"/>`).join('')}<path d="M-10 -24q10-5 20 0" stroke="#7c2d12" stroke-width="3.5" fill="none"/></g>`;
+const wBouq=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><g stroke="#15803d" stroke-width="3"><path d="M0 0-9-26M0 0V-32M0 0 9-26"/></g>${[[-9,-28,'#f43f5e'],[0,-36,'#facc15'],[9,-28,'#a855f7'],[-5,-20,'#fb923c'],[5,-20,'#ec4899']].map(([a,b,c])=>`<circle cx="${a}" cy="${b}" r="6.5" fill="${c}" stroke="#3a2470" stroke-width="1.5"/><circle cx="${a}" cy="${b}" r="2.2" fill="#fff7ed"/>`).join('')}<path d="M-9-6H9L4 9H-4Z" fill="#f9a8d4" stroke="#be185d" stroke-width="2" stroke-linejoin="round"/></g>`;
+const wSled=(x,y,s)=>`<g ${WK2} transform="translate(${x} ${y}) scale(${s})"><rect x="-34" y="-14" width="68" height="10" rx="5" fill="#dc2626"/><path d="M-30-4v8M30-4v8" stroke-width="3"/><path d="M-40 4H34q10 0 10-10" fill="none" stroke="#475569" stroke-width="4"/></g>`;
+const wBoots=(x1,x2,y,s)=>[x1,x2].map(x=>`<g ${WK2} transform="translate(${x} ${y}) scale(${s})"><path d="M-7-14h12v14H-10q-3 0-3-4 0-3 6-4z" fill="#facc15"/><path d="M-7-12h12" stroke="#fff" stroke-width="2"/></g>`).join('');
+const wDaff=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0V-26" stroke="#16a34a" stroke-width="3"/><path d="M0-6q-8-4-10-12 8 2 10 8" fill="#22c55e"/>${[0,1,2,3,4,5].map(i=>`<ellipse cx="0" cy="-36" rx="4" ry="8" fill="#fde047" stroke="#ca8a04" stroke-width="1" transform="rotate(${i*60} 0 -30)"/>`).join('')}<circle cx="0" cy="-30" r="5" fill="#f97316" stroke="#c2410c" stroke-width="1.2"/></g>`;
+const wUmb=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0V-46" stroke="#3a2470" stroke-width="3"/><path d="M0 0q0 6 6 6" fill="none" stroke="#3a2470" stroke-width="3"/>${['#ef4444','#f97316','#facc15','#22c55e','#3b82f6','#8b5cf6'].map((c,i)=>`<path d="M0-46L${-34+i*11.33}-40A40 40 0 0 1 ${-22.67+i*11.33}-40Z" fill="${c}"/>`).join('')}<path d="M-34-40A36 36 0 0 1 34-40" fill="none" stroke="#3a2470" stroke-width="2.5"/><circle cx="0" cy="-48" r="3" fill="#3a2470"/></g>`;
+const wNest=(x,y)=>`<g ${WK2}><rect x="${x-2}" y="${y}" width="4" height="${300-y}" fill="#78350f"/><path d="M${x-15} ${y+2}L${x} ${y-12}L${x+15} ${y+2}Z" fill="#b91c1c"/><rect x="${x-12}" y="${y+1}" width="24" height="22" fill="#d97706"/><circle cx="${x}" cy="${y+11}" r="4.5" fill="#451a03"/></g><g transform="translate(${x+18} ${y-12})"><circle r="7" fill="#ef4444" stroke="#3a2470" stroke-width="1.5"/><circle cx="2" cy="-2" r="1.5" fill="#1e1b4b"/><path d="M6 0l5 1-5 2z" fill="#f59e0b"/></g>`;
+const WRAIN=['#ef4444','#f97316','#facc15','#22c55e','#3b82f6','#8b5cf6'].map((c,i)=>`<path d="M${20+i*9} 262A${180-i*9} ${170-i*9} 0 0 1 ${380-i*9} 262" fill="none" stroke="${c}" stroke-width="9" opacity=".8"/>`).join('');
 /* L'ami des 6-8 ans : couronne (galette), cache-oreilles (flocon), moufles (flocons) */
 function wiPet(){return (wiOn(1)?`<g ${WK2}><circle cx="35" cy="54" r="11" fill="#f9a8d4"/><circle cx="105" cy="54" r="11" fill="#f9a8d4"/></g><circle cx="32" cy="50" r="3.5" fill="#fff" opacity=".7"/><circle cx="102" cy="50" r="3.5" fill="#fff" opacity=".7"/>`:'')
- +(wiOn(2)?wMitt(45,126,1)+wMitt(95,126,1):'')}
+ +(wiOn(2)?wMitt(45,126,1)+wMitt(95,126,1):'')+(wiOn(5)?wSled(70,166,1.1):'')+(wiOn(3)?wCrepes(132,150,.8):'')+(wiOn(6)?wBoots(55,85,152,1):'')+(wiOn(4)?wBouq(103,126,.85):'')+(wiOn(7)?wDaff(36,128,.85):'')+(wiOn(8)?wUmb(118,60,1):'')}
 /* Les créatures des 9-11 ans : couronne (galette), écharpe (flocon), moufles (flocons) */
 function wiCre(k,p,ey){const ty=k===0||k===4||k===3?10:k===2?4:k===5?20:26;
  return (wiOn(0)&&p<9?`<g ${WK2} transform="translate(70 ${ty}) scale(.8) translate(-70 -24)">${WCROWN}</g>`:'')
  +(wiOn(1)?wScarf(38,102,ey+22,84):'')
- +(wiOn(2)?(k===1?wMitt(30,ey+40,.9)+wMitt(110,ey+40,.9):wMitt(30,ey+28,.9)+wMitt(110,ey+28,.9)):'')}
-function wiEgg(){return (wiOn(0)?`<g ${WK2} transform="translate(70 26) scale(.7) translate(-70 -24)">${WCROWN}</g>`:'')+(wiOn(1)?wScarf(32,108,96,86):'')+(wiOn(2)?wMitt(46,146,.8)+wMitt(94,146,.8):'')}
+ +(wiOn(2)?(k===1?wMitt(30,ey+40,.9)+wMitt(110,ey+40,.9):wMitt(30,ey+28,.9)+wMitt(110,ey+28,.9)):'')+(wiOn(5)?wSled(70,166,1.1):'')+(wiOn(3)?wCrepes(134,152,.8):'')+(wiOn(6)?wBoots(54,86,153,1):'')+(wiOn(4)?wBouq(112,ey+34,.85):'')+(wiOn(7)?wDaff(26,ey+36,.85):'')+(wiOn(8)?wUmb(124,62,1):'')}
+function wiEgg(){return (wiOn(5)?wSled(70,166,1.1):'')+(wiOn(0)?`<g ${WK2} transform="translate(70 26) scale(.7) translate(-70 -24)">${WCROWN}</g>`:'')+(wiOn(1)?wScarf(32,108,96,86):'')+(wiOn(2)?wMitt(46,146,.8)+wMitt(94,146,.8):'')+(wiOn(3)?wCrepes(132,152,.8):'')+(wiOn(4)?wBouq(116,128,.8):'')+(wiOn(6)?wBoots(52,88,154,.9):'')+(wiOn(7)?wDaff(22,140,.8):'')+(wiOn(8)?wUmb(122,64,1):'')}
 /* L'aventurier : couronne (galette), écharpe (flocon), moufles (flocons) */
 function wiHero(r){return (wiOn(0)?`<g ${WK2} transform="translate(60 ${r>=6?12:20}) scale(.62) translate(-70 -24)">${WCROWN}</g>`:'')
- +(wiOn(1)?wScarf(40,80,66,66):'')+(wiOn(2)?wMitt(30,104,.85)+wMitt(90,104,.85):'')}
+ +(wiOn(1)?wScarf(40,80,66,66):'')+(wiOn(2)?wMitt(30,104,.85)+wMitt(90,104,.85):'')+(wiOn(5)?wSled(60,160,1.1):'')+(wiOn(3)?wCrepes(118,146,.8):'')+(wiOn(6)?wBoots(52,68,142,.9):'')+(wiOn(4)?wBouq(28,104,.75):'')+(wiOn(7)?wDaff(46,90,.5):'')+(wiOn(8)?wUmb(110,62,1):'')}
 /* Adultes : maison, arbre ou voyage */
 function wiAdult(p){const t=wiType(),o=[0,1,2].map(wiOn);let h='';
  if(t==='house'){
@@ -1959,13 +1976,16 @@ function wiAdult(p){const t=wiType(),o=[0,1,2].map(wiOn);let h='';
   if(o[1])h+=wScarf(312,324,256,320);
   if(o[2])h+=`<g ${WK2}><rect x="104" y="282" width="30" height="20" rx="4" fill="#38bdf8"/><path d="M113 282v-5h12v5" fill="none"/><path d="M119 286v12M113 292h12M115 288l8 8M123 288l-8 8" stroke="#fff" stroke-width="1.6"/></g>`;
  }
+ if(t==='house'){if(wiOn(3))h+=wCrepes(160,322,.9);if(wiOn(4))h+=wBouq(244,322,.9);if(wiOn(5))h+=wSled(104,330,.9);if(wiOn(6))h+=wNest(28,208);if(wiOn(7))h+=wDaff(200,330,.8)+wDaff(216,332,.7)+wDaff(184,332,.7)}
+ else if(t==='tree'){if(wiOn(3))h+=wCrepes(256,322,.9);if(wiOn(4))h+=wBouq(166,322,.9);if(wiOn(5))h+=wSled(300,332,.9);if(wiOn(6))h+=wNest(320,214);if(wiOn(7))h+=wDaff(226,330,.8)+wDaff(242,332,.7)+wDaff(212,332,.7)}
+ else{if(wiOn(3))h+=wCrepes(60,322,.9);if(wiOn(4))h+=wBouq(276,254,.7);if(wiOn(5))h+=wSled(150,334,.9);if(wiOn(6))h+=wBoots(290,300,296,1);if(wiOn(7))h+=wDaff(236,330,.8)+wDaff(252,332,.7)+wDaff(220,332,.7)}
  return h}
-const WOB={pet:[['👑','La couronne des rois'],['🎧','Les cache-oreilles'],['🧤','Les moufles']],
- cre:[['👑','La couronne des rois'],['🧣','L\'écharpe'],['🧤','Les moufles']],
- hero:[['👑','La couronne des rois'],['🧣','L\'écharpe'],['🧤','Les moufles']],
- house:[['🥧','La galette des rois'],['⛄','Le bonhomme de neige'],['🪵','Le tas de bûches']],
- tree:[['👑','La couronne'],['⛄','Le bonhomme de neige'],['🧣','L\'écharpe autour du tronc']],
- trip:[['👑','La couronne sur le panneau'],['🧣','L\'écharpe au poteau'],['🧳','La valise d\'hiver']]};
+const WOB={pet:[['👑','La couronne des rois'],['🎧','Les cache-oreilles'],['🧤','Les moufles'],['🥞','La pile de crêpes'],['💐','Le bouquet de fleurs'],['🛷','La luge'],['🥾','Les bottes de pluie'],['🌼','La jonquille'],['☂️','Le parapluie arc-en-ciel']],
+ cre:[['👑','La couronne des rois'],['🧣','L\'écharpe'],['🧤','Les moufles'],['🥞','La pile de crêpes'],['💐','Le bouquet de fleurs'],['🛷','La luge'],['🥾','Les bottes de pluie'],['🌼','La jonquille'],['☂️','Le parapluie arc-en-ciel']],
+ hero:[['👑','La couronne des rois'],['🧣','L\'écharpe'],['🧤','Les moufles'],['🥞','La pile de crêpes'],['💐','Le bouquet de fleurs'],['🛷','La luge'],['🥾','Les bottes de pluie'],['🌼','La jonquille'],['☂️','Le parapluie arc-en-ciel']],
+ house:[['🥧','La galette des rois'],['⛄','Le bonhomme de neige'],['🪵','Le tas de bûches'],['🥞','La pile de crêpes'],['💐','Le bouquet de fleurs'],['🛷','La luge'],['🐦','Le nichoir et son oiseau'],['🌼','Les jonquilles'],['🌈','L\'arc-en-ciel']],
+ tree:[['👑','La couronne'],['⛄','Le bonhomme de neige'],['🧣','L\'écharpe autour du tronc'],['🥞','La pile de crêpes'],['💐','Le bouquet de fleurs'],['🛷','La luge'],['🐦','Le nichoir et son oiseau'],['🌼','Les jonquilles'],['🌈','L\'arc-en-ciel']],
+ trip:[['👑','La couronne sur le panneau'],['🧣','L\'écharpe au poteau'],['🧳','La valise d\'hiver'],['🥞','La pile de crêpes'],['💐','Le bouquet de fleurs'],['🛷','La luge'],['🥾','Les bottes de pluie'],['🌼','Les jonquilles'],['🌈','L\'arc-en-ciel']]};
 const wiObj=i=>(WOB[wiType()]||[])[i];
 
 /* ---- Les défis d'hiver : [mois, jour d'ouverture, icône, nom, fonction, couleur, pourquoi, astuce, jeu] ---- */
@@ -1976,10 +1996,18 @@ const WID=[
  [1,16,'❄️','Le flocon pas comme les autres','Attention','linear-gradient(120deg,#0369a1,#38bdf8)',
   ()=>T('Repérer un petit détail au milieu de choses qui se ressemblent, comme retrouver ses clés sur une table encombrée.','Repérer un petit détail parmi des choses qui se ressemblent.'),
   ()=>T('Regardez bien le flocon normal, en haut, puis comparez les flocons ligne par ligne, comme pour lire.','Regarde bien le flocon normal, en haut, puis compare les flocons ligne par ligne, comme quand tu lis.'),'wgFlake'],
- [2,2,'🥞','Les crêpes de la Chandeleur','Mémoire de travail','linear-gradient(120deg,#c2410c,#fb923c)',null,null,null],
- [2,14,'💐','Le bouquet sur commande','Suivre plusieurs consignes','linear-gradient(120deg,#be185d,#f472b6)',null,null,null],
- [3,1,'🪨','Les pierres de la rivière','Planification','linear-gradient(120deg,#475569,#0ea5e9)',null,null,null],
- [3,16,'🌷','Le jardin qui se réveille','Mémoire','linear-gradient(120deg,#15803d,#4ade80)',null,null,null]];
+ [2,2,'🥞','Les crêpes de la Chandeleur','Mémoire de travail','linear-gradient(120deg,#c2410c,#fb923c)',
+  ()=>T('Retenir une petite liste dans l\'ordre, comme une commande ou les étapes d\'une recette.','Retenir une petite liste dans l\'ordre, comme une recette.'),
+  ()=>T('Répétez la commande tout bas pendant qu\'elle s\'affiche, ou faites-en une petite phrase.','Répète la commande tout bas pendant qu\'elle s\'affiche.'),'wgCrepe'],
+ [2,14,'💐','Le bouquet sur commande','Suivre plusieurs consignes','linear-gradient(120deg,#be185d,#f472b6)',
+  ()=>T('Tenir compte de plusieurs consignes à la fois sans en oublier, comme faire ses courses avec une liste et un budget.','Faire attention à plusieurs consignes en même temps, sans en oublier.'),
+  ()=>T('Avant de choisir une fleur, vérifiez-la consigne par consigne, comme une petite liste qu\'on coche.','Avant de choisir une fleur, vérifie-la consigne par consigne, comme une petite liste qu\'on coche.'),'wgBouquet'],
+ [3,1,'🪨','Les pierres de la rivière','Planification','linear-gradient(120deg,#475569,#0ea5e9)',
+  ()=>T('Prévoir son chemin avant de se lancer, comme organiser ses courses pour ne rien oublier ni revenir sur ses pas.','Prévoir ton chemin avant de te lancer.'),
+  ()=>T('Avant de poser le pied, suivez tout le chemin du doigt jusqu\'à l\'autre rive. Les pierres s\'enfoncent derrière vous !','Avant de commencer, suis tout le chemin avec ton doigt jusqu\'à l\'autre rive. Les pierres s\'enfoncent derrière toi !'),'wgRiver'],
+ [3,16,'🌷','Le jardin qui se réveille','Mémoire','linear-gradient(120deg,#15803d,#4ade80)',
+  ()=>T('Se souvenir de la place de chaque chose, comme l\'endroit où l\'on a rangé ses clés.','Te souvenir de l\'endroit où se trouve chaque chose.'),
+  ()=>T('Dites tout bas où pousse chaque fleur : « la tulipe, en haut à gauche ».','Dis tout bas où pousse chaque fleur : « la tulipe, en haut à gauche ».'),'wgGarden']];
 const MOISW=['','janvier','février','mars'];
 const wiDOpen=i=>{const d=WID[i],m=WIMO();return WIEV()&&m>=1&&(m>d[0]||(m===d[0]&&NOW().getDate()>=d[1]))&&!!d[8]};
 const wiDWhen=i=>{const d=WID[i];return (d[1]===1?'1er':d[1])+' '+MOISW[d[0]]};
@@ -2046,6 +2074,78 @@ function wgFlake(el,done,lv){let round=0,err=0;const N=[9,12,16,16][lv],cols=N<=
   el.querySelectorAll('.wi-fk').forEach(b=>b.onclick=()=>{if(+b.dataset.i===odd){b.classList.add('good');document.getElementById('wmg').textContent=T('Bien vu !','Bien vu !');gTone(988,.2,0,.1);el.querySelectorAll('.wi-fk').forEach(x=>x.onclick=null);setTimeout(next,900)}
    else{b.classList.add('bad');err++;document.getElementById('wmg').textContent=T('Pas celui-ci, regardez encore.','Pas celui-ci, regarde encore.')}})};
  next()}
+
+
+function wgCrepe(el,done,lv){const TOP=['🍫','🍓','🍌','🍯','🥥','🍋'],L=[3,3,4,5][lv];let r=0,good=0;const wt=ms=>new Promise(x=>setTimeout(x,ms)),alive=()=>document.body.contains(el);
+ const play=async()=>{if(!alive())return;if(r===2){done(good>=1);return}r++;const seq=TOP.slice().sort(()=>Math.random()-.5).slice(0,L);
+  el.innerHTML=`<p class="center" style="margin:0 0 6px"><b>${T('Commande','Commande')} ${r} / 2</b> — ${T('retenez les garnitures dans l\'ordre.','retiens les garnitures dans l\'ordre.')}</p><div class="wi-cp" id="wcp"></div><div class="wi-od" id="wod"></div><div class="wi-tp" id="wtp"></div><p class="center wi-msg" id="wmg"></p>`;
+  for(const x of seq){if(!alive())return;document.getElementById('wcp').textContent=x;gTone(660,.12,0,.08);await wt(1150);if(!alive())return;document.getElementById('wcp').textContent='';await wt(380)}
+  if(!alive())return;document.getElementById('wcp').textContent='🥞';document.getElementById('wmg').textContent=T('À vous : posez les garnitures dans le même ordre.','À toi : pose les garnitures dans le même ordre.');
+  const ans=[];document.getElementById('wod').innerHTML=seq.map(()=>'<span></span>').join('');document.getElementById('wtp').innerHTML=TOP.map(t=>`<button>${t}</button>`).join('');
+  el.querySelectorAll('#wtp button').forEach(b=>b.onclick=async()=>{if(ans.length>=L)return;ans.push(b.textContent);document.getElementById('wod').children[ans.length-1].textContent=b.textContent;
+   if(ans.length===L){const ok=ans.join()===seq.join();if(ok){good++;gTone(988,.2,0,.1)}document.getElementById('wmg').textContent=ok?T('Commande parfaite !','Commande parfaite !'):T('Presque ! La commande était : ','Presque ! La commande était : ')+seq.join(' ');await wt(1700);play()}})};
+ play()}
+
+/* ---- Défi 4 : le bouquet sur commande (respecter 2 ou 3 consignes à la fois) ---- */
+function wFlower(f){const pet=f.round?[0,1,2,3,4,5].map(k=>`<circle cx="${30+12*Math.cos(k*Math.PI/3)}" cy="${28+12*Math.sin(k*Math.PI/3)}" r="9" fill="${f.c}" stroke="#64748b" stroke-width="1"/>`).join(''):[0,1,2,3,4,5].map(k=>`<path transform="rotate(${k*60} 30 28)" d="M30 28 25 8 30 2 35 8Z" fill="${f.c}" stroke="#64748b" stroke-width="1"/>`).join('');
+ const h=f.long?96:66;return `<svg viewBox="0 0 60 100" style="width:100%;height:100%"><line x1="30" y1="30" x2="30" y2="${h}" stroke="#15803d" stroke-width="4"/><path d="M30 ${h-18}q-12-4-14-14q12 2 14 10" fill="#22c55e"/>${pet}<circle cx="30" cy="28" r="6" fill="#fde68a"/></svg>`}
+function wgBouquet(el,done,lv){const COL=[['#ef4444','rouge'],['#facc15','jaune'],['#ec4899','rose'],['#6d28d9','violette'],['#f8fafc','blanche']];
+ const who=(A=>A[Math.floor(Math.random()*A.length)])(K()?['Pour ta maîtresse','Pour ta meilleure amie','Pour ton voisin','Pour ton copain']:['Pour une amie','Pour un ami','Pour votre voisine','Pour un collègue']);
+ const N=lv>=2?4:3,ex=Math.floor(Math.random()*5),lg=Math.random()<.5,rd=Math.random()<.5;
+ const R=[[`🚫 ${T('Pas de fleur','Pas de fleur')} ${COL[ex][1]}`,f=>f.ci!==ex],[lg?`📏 ${T('Que des tiges longues','Que des tiges longues')}`:`✂️ ${T('Que des tiges courtes','Que des tiges courtes')}`,f=>f.long===lg]];
+ if(lv>=1)R.push([rd?`🌼 ${T('Que des pétales ronds','Que des pétales ronds')}`:`⭐ ${T('Que des pétales pointus','Que des pétales pointus')}`,f=>f.round===rd]);
+ const ok=f=>R.every(x=>x[1](f));let F=[];while(F.filter(ok).length<N||F.filter(ok).length>N+1){F=Array.from({length:9},()=>{const ci=Math.floor(Math.random()*5);return {ci,c:COL[ci][0],long:Math.random()<.5,round:Math.random()<.5}})}
+ const sel=new Set();
+ el.innerHTML=`<div class="cbox" style="background:#fce7f3;margin:0 0 8px"><b>💌 ${who}</b> : ${T('un bouquet de','un bouquet de')} ${N} ${T('fleurs.','fleurs.')}<br>${R.map(x=>x[0]).join('<br>')}</div>
+ <div class="wi-gr" style="grid-template-columns:repeat(3,minmax(0,1fr));max-width:300px">${F.map((f,i)=>`<button class="wi-fk" data-i="${i}" style="aspect-ratio:3/4;background:#bbf7d0">${wFlower(f)}</button>`).join('')}</div>
+ <p class="center wi-msg" id="wmg">${T('Fleurs choisies','Fleurs choisies')} : 0 / ${N}</p><div class="center"><button class="btn go" id="wok">💐 ${T('Offrir le bouquet','Offrir le bouquet')}</button></div>`;
+ el.querySelectorAll('.wi-fk').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(sel.has(i)){sel.delete(i);b.style.outline=''}else if(sel.size<N){sel.add(i);b.style.outline='4px solid #db2777';gTone(784,.08,0,.06)}document.getElementById('wmg').textContent=`${T('Fleurs choisies','Fleurs choisies')} : ${sel.size} / ${N}`});
+ document.getElementById('wok').onclick=()=>{const mg=document.getElementById('wmg');if(sel.size<N){mg.textContent=T(`Il faut ${N} fleurs dans le bouquet.`,`Il faut ${N} fleurs dans le bouquet.`);return}
+  const bad=[...sel].filter(i=>!ok(F[i]));el.querySelectorAll('.wi-fk').forEach(b=>{b.onclick=null;const i=+b.dataset.i;if(sel.has(i))b.classList.add(ok(F[i])?'good':'bad')});document.getElementById('wok').remove();
+  mg.textContent=bad.length?(bad.length>1?T(`${bad.length} fleurs ne suivent pas la commande (en rouge).`,`${bad.length} fleurs ne suivent pas la commande (en rouge).`):T('Une fleur ne suit pas la commande (en rouge).','Une fleur ne suit pas la commande (en rouge).')):T('Bouquet parfait, ça va faire plaisir !','Bouquet parfait, ça va faire plaisir !');
+  setTimeout(()=>done(!bad.length),1300)}}
+
+/* ---- Défi 5 : les pierres de la rivière (prévoir son chemin ; chaque pierre s'enfonce derrière soi) ---- */
+const WMAP=[['SS.FS','S.SS.','FSS.S','..SSS'],['S.S.S','..SF.','SSSSS','.SFS.'],['.SS.S','..FSS','SSSSS','.SFF.']];
+function wgRiver(el,done,lv){const map=WMAP[Math.min(lv,2)],need=map.join('').split('F').length-1;let pos=null,used={},got=0;
+ const draw=msg=>{if(!document.body.contains(el))return;
+  el.innerHTML=`<p class="center" style="margin:0 0 6px">${T(`Traversez la rivière de pierre en pierre (juste à côté, pas en diagonale) et cueillez les ${need} jonquilles 🌼. Chaque pierre s'enfonce derrière vous : impossible de revenir dessus.`,`Saute de pierre en pierre jusqu'à l'arbre 🌳, sans diagonale. Cueille les ${need} jonquilles 🌼 en chemin. Une pierre utilisée s'enfonce : tu ne peux pas y retourner.`)}</p>
+  <div class="wi-rv"><div class="wi-bk" style="grid-column:1;grid-row:1/span 4">🏠</div>${map.map((row,r)=>row.split('').map((c,ci)=>{const k=r+'_'+ci,st=`grid-row:${r+1};grid-column:${ci+2}`;if(c==='.')return `<span style="${st}"></span>`;const me=pos===k,u=used[k]&&!me;
+   return `<button class="wi-st${me?' me':''}${u?' used':''}" style="${st}" data-k="${k}">${me?'🧍':(!used[k]&&c==='F'?'🌼':'')}</button>`}).join('')).join('')}<div class="wi-bk" style="grid-column:7;grid-row:1/span 4">🌳</div></div>
+  <p class="center wi-msg">${msg||'🌼 '+got+' / '+need}</p><div class="center"><button class="btn go" id="warr">🌳 ${T('Sauter sur l\'autre rive','Arriver à l\'arbre 🌳')}</button> <button class="btn lite" id="wrs">🔁 ${T('Recommencer','Recommencer')}</button></div>`;
+  el.querySelectorAll('.wi-st').forEach(b=>b.onclick=()=>{const k=b.dataset.k,[r,c]=k.split('_').map(Number);if(used[k])return;
+   if(pos===null){if(c!==0)return draw(T('Commencez par une pierre au bord, à côté de la maison.','Commence par une pierre au bord, à côté de la maison.'))}
+   else{const [pr,pc]=pos.split('_').map(Number);if(Math.abs(pr-r)+Math.abs(pc-c)!==1)return draw(T('Trop loin ! On saute seulement sur une pierre juste à côté.','Trop loin ! On saute seulement sur une pierre juste à côté.'))}
+   pos=k;used[k]=1;if(map[r][c]==='F'){got++;gTone(1047,.2,0,.1)}else gTone(440,.08,0,.06);
+   const free=[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].some(([a,d])=>map[a]&&map[a][d]&&map[a][d]!=='.'&&!used[a+'_'+d]);
+   draw(!free&&c!==4?T('Plus de pierre libre à côté… Recommencez en prévoyant le chemin.','Plus de pierre libre à côté… Recommence en prévoyant ton chemin.'):null)});
+  document.getElementById('warr').onclick=()=>{if(!pos||+pos.split('_')[1]!==4)return draw(T('L\'autre rive est encore trop loin.','L\'autre rive est encore trop loin.'));
+   if(got<need)return draw(T(`Il manque des jonquilles (${got} / ${need}). Recommencez avec un chemin qui passe par toutes.`,`Il manque des jonquilles (${got} / ${need}). Recommence avec un chemin qui passe par toutes.`));
+   el.querySelector('.wi-msg').textContent=T('Traversée réussie !','Traversée réussie !');el.querySelectorAll('button').forEach(b=>b.disabled=true);setTimeout(()=>done(true),900)};
+  document.getElementById('wrs').onclick=()=>{pos=null;used={};got=0;draw()}};
+ draw()}
+
+/* ---- Défi 6 : le jardin qui se réveille (retenir où pousse chaque fleur) ---- */
+function wgGarden(el,done,lv){const FL=['🌷','🌼','🌸','🌻','🪻'].sort(()=>Math.random()-.5).slice(0,[3,4,4,5][lv]),spots=[0,1,2,3,4,5,6,7,8].sort(()=>Math.random()-.5).slice(0,FL.length);let good=0,q=0;
+ const wt=ms=>new Promise(x=>setTimeout(x,ms)),alive=()=>document.body.contains(el);
+ el.innerHTML=`<p class="center" style="margin:0 0 6px">${T('Les fleurs sortent de terre une par une. Retenez la place de chaque fleur.','Les fleurs sortent de terre une par une. Retiens la place de chaque fleur.')}</p><div class="wi-pl">${Array.from({length:9},(_,i)=>`<button class="wi-pt" data-i="${i}"></button>`).join('')}</div><p class="center wi-msg" id="wmg"></p><div class="center"><button class="btn go xl" id="wst">▶ ${T('Commencer','Commencer')}</button></div>`;
+ const P=[...el.querySelectorAll('.wi-pt')];
+ document.getElementById('wst').onclick=async()=>{document.getElementById('wst').remove();
+  for(let i=0;i<FL.length;i++){if(!alive())return;P[spots[i]].textContent=FL[i];gTone(660+i*80,.15,0,.08);await wt(1400)}
+  await wt(1000);if(!alive())return;P.forEach(p=>p.textContent='');const order=FL.map((_,i)=>i).sort(()=>Math.random()-.5);
+  const ask=()=>{if(!alive())return;if(q===order.length){done(good>=Math.ceil(FL.length*.7));return}
+   document.getElementById('wmg').textContent=T(`Où poussait ${FL[order[q]]} ?`,`Où poussait ${FL[order[q]]} ?`);
+   P.forEach(p=>p.onclick=async()=>{P.forEach(x=>x.onclick=null);const want=spots[order[q]],ok=+p.dataset.i===want;P[want].textContent=FL[order[q]];if(ok){good++;gTone(988,.15,0,.08)}else p.classList.add('bad');
+    await wt(1000);P.forEach(x=>x.classList.remove('bad'));q++;ask()})};
+  ask()}}
+
+/* ---- Le 20 février : anniversaire de Sophie, qui offre une part de gâteau (air de « Joyeux anniversaire », mélodie traditionnelle) ---- */
+const wiBday=()=>{const d=NOW();return d.getMonth()===1&&d.getDate()===20};
+function wiBdTune(){const q=.42,G4=392,A4=440,B4=494,C5=523,D5=587,E5=659,F5=698,G5=784,N=[[G4,.75],[G4,.25],[A4,1],[G4,1],[C5,1],[B4,2],[G4,.75],[G4,.25],[A4,1],[G4,1],[D5,1],[C5,2],[G4,.75],[G4,.25],[G5,1],[E5,1],[C5,1],[B4,1],[A4,2],[F5,.75],[F5,.25],[E5,1],[C5,1],[D5,1],[C5,3]];let t=0;N.forEach(([f,b])=>{gTone(f,Math.max(b*q,.3)+.2,t,.1);gTone(f*2,.4,t,.02);t+=b*q})}
+const WCAKE='<svg viewBox="0 0 100 90" width="90" height="81" aria-hidden="true"><path d="M14 74 86 74 80 40 20 40Z" fill="#fde68a" stroke="#3a2470" stroke-width="3" stroke-linejoin="round"/><path d="M20 40Q50 30 80 40L82 50Q50 42 18 50Z" fill="#f9a8d4" stroke="#3a2470" stroke-width="3"/><path d="M16 60h68" stroke="#f472b6" stroke-width="5"/><circle cx="50" cy="34" r="6" fill="#ef4444" stroke="#3a2470" stroke-width="2"/><path d="M50 28v-12" stroke="#3a2470" stroke-width="3"/><path d="M50 16q-5-6 0-12 5 6 0 12z" fill="#f59e0b"/></svg>';
+function wiBdBand(){if(!wiBday()||window.NOGUIDE)return '';const w=wiS();
+ return `<div class="card center" style="background:linear-gradient(120deg,#ec4899,#f59e0b,#8b5cf6);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)"><div style="font-size:3rem;line-height:1.1">🎂</div><h2 style="margin:.1em 0">${T('Aujourd\'hui, c\'est l\'anniversaire de Sophie !','Aujourd\'hui, c\'est l\'anniversaire de Sophie !')}</h2><p style="margin:.2em 0 .6em">${T('Sophie, c\'est la neuropsychologue qui a créé NeuroQuête. Pour fêter ça, elle vous offre une part de gâteau !','Sophie, c\'est la neuropsychologue qui a créé NeuroQuête. Pour fêter ça, elle t\'offre une part de gâteau !')}</p>${w.cake?`<p style="margin:0;font-weight:800">🍰 ${T('Votre part de gâteau est rangée dans vos souvenirs. Bonne journée !','Ta part de gâteau est rangée dans tes souvenirs. Bonne journée !')}</p><button class="btn lite" style="margin-top:8px;text-shadow:none" onclick="celebrate();wiBdTune()">🎶 ${T('Réécouter la musique','Réécouter la musique')}</button>`:`<button class="btn go xl" style="text-shadow:none" onclick="wiCake()">🍰 ${T('Prendre ma part de gâteau','Prendre ma part de gâteau')}</button>`}</div>`}
+function wiCake(){const w=wiS();if(!w.cake){w.cake=1;save()}celebrate();wiBdTune();setTimeout(home,1200)}
 
 /* ---- La bonne résolution de janvier : une seule, liée à une gêne ; une prévision ; un point par semaine ; un bilan bienveillant ---- */
 const WPRV=()=>[[1,'Je ne pense pas','😟'],[2,'Peut-être','🙂'],[3,'Je pense que oui','😊'],[4,'Oui, sans aucun doute','😎']];
@@ -2116,7 +2216,7 @@ function rewards(tab){clearAll();queue=null;tab=tab||'p';const s=rSkin(),p=palOf
  let h=tabs('rewards')+ban('🏆 Mes récompenses','linear-gradient(120deg,#f59e0b,#db2777)')+`<div class="tabs" style="grid-template-columns:repeat(3,minmax(0,1fr))">${tb.map(t=>`<button class="${t[0]===tab?'on':''}" onclick="rewards('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('')}</div>`;
  if(tab==='s'){const a=advS(),L=Object.entries(S.souv||{}).map(([y,o])=>[+y,o]);if(Object.keys(a.o).length)L.push([a.y,a.o]);L.sort((x,y)=>y[0]-x[0]);
   h+=`<div class="card" style="border-left:8px solid #16a34a"><p style="margin:0;font-weight:700">${T('Ce que vous gagnez pendant les fêtes reste rangé ici, toute l\'année.','Ce que tu gagnes pendant les fêtes reste rangé ici, toute l\'année.')}</p></div>`;
-  const NYL=Object.entries(S.nyS||{}).sort((a,b)=>b[0]-a[0]);const WFL2=S.wi&&S.wi.feve?[[S.wi.y,S.wi.feve]]:[];h+=WFL2.map(([y,f])=>`<div class="card center" style="background:linear-gradient(180deg,#fef3c7,#fff)"><h2 style="margin:0 0 6px">🥧 ${T('Ma fève des rois','Ma fève des rois')} ${y}</h2>${wFeveSvg(f)}<p style="margin:6px 0 0;font-weight:800">${(WFEV.find(x=>x[0]===f)||['',''])[1]}</p></div>`).join('');h+=NYL.map(([y,o])=>`<div class="card center" style="background:linear-gradient(180deg,#e0e7ff,#fff)"><h2 style="margin:0 0 6px">🎆 ${T('Mon Nouvel An','Mon Nouvel An')} ${+y+1}</h2>${NYHAT}<p style="margin:6px 0 0;font-weight:800">${T('Le chapeau de fête','Le chapeau de fête')} ${o.n?' · '+o.n+(o.n>1?' fusées lancées':' fusée lancée'):''}</p></div>`).join('');
+  const NYL=Object.entries(S.nyS||{}).sort((a,b)=>b[0]-a[0]);const WFL2=S.wi&&(S.wi.feve||S.wi.cake||Object.keys(S.wi.won||{}).length||Object.values(S.wi.fl||{}).some(v=>v>=WFL))?[S.wi]:[];h+=WFL2.map(w=>{const O=[0,1,2,3,4,5,6,7,8].filter(i=>{const m=Math.floor(i/3)+1,j=i%3;return j<2?!!w.won[(m-1)*2+j]:(w.fl[m]||0)>=WFL}).map(i=>(WOB[wiType()]||[])[i]).filter(Boolean);return `<div class="card center" style="background:linear-gradient(180deg,#e0f2fe,#fff)"><h2 style="margin:0 0 6px">❄️ ${T('Mon hiver','Mon hiver')} ${w.y}</h2>${O.length?`<div class="wi-o" style="margin:0 0 8px">${O.map(o=>`<span><i>${o[0]}</i>${o[1]}</span>`).join('')}</div>`:''}<div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap">${w.feve?`<div>${wFeveSvg(w.feve)}<p style="margin:2px 0 0;font-weight:800">🫘 ${(WFEV.find(x=>x[0]===w.feve)||['',''])[1]}</p></div>`:''}${w.cake?`<div>${WCAKE}<p style="margin:2px 0 0;font-weight:800">🍰 ${T('La part de gâteau d\'anniversaire','La part de gâteau d\'anniversaire')}</p></div>`:''}</div></div>`}).join('');h+=NYL.map(([y,o])=>`<div class="card center" style="background:linear-gradient(180deg,#e0e7ff,#fff)"><h2 style="margin:0 0 6px">🎆 ${T('Mon Nouvel An','Mon Nouvel An')} ${+y+1}</h2>${NYHAT}<p style="margin:6px 0 0;font-weight:800">${T('Le chapeau de fête','Le chapeau de fête')} ${o.n?' · '+o.n+(o.n>1?' fusées lancées':' fusée lancée'):''}</p></div>`).join('');
   h+=L.length||NYL.length||WFL2.length?L.map(([y,o])=>{const n=Object.keys(o).length;return `<div class="card center" style="background:linear-gradient(180deg,#dbeafe,#fff)"><h2 style="margin:0 0 6px">🎄 Mon sapin de Noël ${y}</h2>${advTree(o)}<p style="margin:6px 0 0;font-weight:800">${n} décoration${n>1?'s':''} sur 24</p></div>`}).join(''):`<div class="card center"><div style="font-size:3.4rem;line-height:1.2">🎄</div><p class="hint" style="margin:0">${T('Votre sapin de Noël viendra ici dès la première décoration gagnée.','Ton sapin de Noël viendra ici dès la première décoration gagnée.')}</p></div>`}
  else if(tab==='p'){
   h+=`<div class="card center" style="background:linear-gradient(120deg,#fde047,#fb923c)">${s===3?(S.ath===1?gHouseBig():S.ath===2?gTripBig():gTreeBig()):s===2?`<div style="height:230px;max-width:200px;margin:0 auto">${gHero(S.cls||0,p)}</div><div style="font-size:3rem;line-height:1;margin-top:-34px;position:relative">${avatar()}</div>`:`<div style="font-size:5rem;line-height:1.1">${avatar()}</div>`}<h2 style="margin:.1em 0;font-size:1.8rem">${palName()}</h2><p style="font-size:1.3rem;margin:0"><b>${S.xp||0} ${unitI()}</b> ${unitN(S.xp||0)}</p>${nx?`<p style="margin:.3em 0 0">Encore <b>${nx-(S.xp||0)}</b> ${unitI()} pour la suite.</p>`:`<p style="margin:.3em 0 0"><b>Tout est gagné. Bravo !</b></p>`}</div>`;
@@ -2576,7 +2676,7 @@ function gTripBig(q){const p=q==null?palOf(S.xp):q,P=[[40,48],[112,48],[184,48],
  ${p<10?`<text class="g-hop" x="${P[p][0]+14}" y="${P[p][1]-16}" font-size="22">✈️</text>`:''}</svg>`}
 function gAdult(){const p=palOf(S.xp),a=S.ath||0;
  return `<rect width="400" height="360" fill="url(#gM-sky)"/><circle cx="92" cy="170" r="70" fill="url(#gA-mg)"/><circle cx="92" cy="170" r="30" fill="#fff6c9"/>${gCloud}
- <path d="M-10 262 40 206 78 236 130 180 176 230 226 196 282 244 330 210 410 262V300H-10z" fill="url(#gM-m)" opacity=".8"/>
+ <path d="M-10 262 40 206 78 236 130 180 176 230 226 196 282 244 330 210 410 262V300H-10z" fill="url(#gM-m)" opacity=".8"/>${window.WIX&&wiOn(8)?WRAIN:''}
  <path d="M-10 296Q90 246 200 276T410 262V360H-10z" fill="url(#gK-h1)"/>
  <path d="M-10 360V304Q110 276 236 304T410 296V360z" fill="url(#gK-h2)"/><path d="M-10 304Q110 276 236 304T410 296" stroke="#d8ffb0" stroke-width="3" fill="none" opacity=".8"/>
  <g id="gact" onclick="gAct()" style="cursor:pointer"><g class="g-ai">${a===1?gHouse(p):a===2?`<path d="M30 250Q200 120 370 230" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round" opacity=".9"/><text class="g-fly" x="0" y="150" font-size="34">✈️</text><text x="200" y="304" font-size="96" text-anchor="middle">${TRIP[p][0]}</text><g transform="translate(318 300)"><path d="M0 0v-46" stroke="#5a2f14" stroke-width="5" stroke-linecap="round"/><rect x="-44" y="-62" width="88" height="26" rx="6" fill="#fff6e0" stroke="#3a2470" stroke-width="2.5"/><text x="0" y="-43" font-size="${TRIP[p][1].length>10?10:14}" text-anchor="middle" font-family="Lilita,sans-serif" fill="#3a2470">${TRIP[p][1]}</text></g>`
@@ -3024,6 +3124,7 @@ const gWords=(all,found)=>`<div class="g-wd">${all.map(w=>found.includes(w)?`<sp
    (numéro suivant, date, phrases courtes, puis 'c' pour une correction ou 'n' pour une nouveauté). Le guide l'annonce alors
    à chaque personne, une seule fois, à sa prochaine ouverture. */
 const NQNEWS=[
+ [14,'11 décembre 2026',['L\'hiver de NeuroQuête : des défis jusqu\'au printemps.'],'m'],
  [13,'11 décembre 2026',['L\'hiver de NeuroQuête arrive en janvier.'],'m'],
  [12,'11 décembre 2026',['NeuroQuête se prépare pour l\'hiver et le Nouvel An.'],'m'],
  [11,'4 décembre 2026',['NeuroQuête s\'est mis aux couleurs des fêtes de fin d\'année, avec un calendrier de l\'Avent.'],'m'],
@@ -3112,7 +3213,7 @@ function home(){clearAll();queue=null;MB=[];if(pm)pmStop();if(!S.profile)return 
  const G=myGen(),a=gA4(),ses=S.sesDay===DAY();let first='';
  if(!G.length)first=stepBox('#be123c',false,a===0?'Parent : les gênes quotidiennes de mon enfant':'Mes gênes quotidiennes',`<p style="font-size:1.15rem;margin:0 0 10px">${a===0?'NeuroQuête choisira les exercices pour votre enfant. 2 minutes, une seule fois.':T('NeuroQuête choisira les exercices pour vous. 2 minutes, une seule fois.','NeuroQuête choisira les exercices pour toi. 2 minutes, une seule fois.')}</p><button class="btn go" style="width:100%;margin:0" onclick="genForm()">▶ Commencer</button>`,'🎯');
  else if(Date.now()-(S.genPt||S.genT||Date.now())>6048e5)first=stepBox('#7c3aed',false,'Le point sur mes gênes',`<p style="font-size:1.15rem;margin:0 0 10px">${a===0?'Parent : est-ce que cela gêne toujours autant votre enfant ? 1 minute.':T('Est-ce que cela vous gêne toujours autant ? 1 minute.','Est-ce que ça te gêne toujours autant ? 1 minute.')}</p><button class="btn go" style="width:100%;margin:0" onclick="genPoint()">▶ Répondre</button>`,'📊');
- applyTheme();app.innerHTML=tabs('home')+`${gBar()}${sceneHTML()}${advBand()}${nyBand()}${wiBand()}<button class="rx-band" onclick="relaxHome()"><span style="font-size:2.1rem">🌿</span><span style="flex:1;text-align:left"><b style="font-size:1.2rem">Pause détente</b><br><small>${T('Stressé, tendu ? 2 à 5 minutes pour souffler.','Stressé, énervé ? 2 à 5 minutes pour souffler.')}</small></span><span style="font-size:1.4rem">▶</span></button>${gainsHTML()}${newsHTML()}
+ applyTheme();app.innerHTML=tabs('home')+`${gBar()}${sceneHTML()}${advBand()}${nyBand()}${wiBdBand()}${wiBand()}<button class="rx-band" onclick="relaxHome()"><span style="font-size:2.1rem">🌿</span><span style="flex:1;text-align:left"><b style="font-size:1.2rem">Pause détente</b><br><small>${T('Stressé, tendu ? 2 à 5 minutes pour souffler.','Stressé, énervé ? 2 à 5 minutes pour souffler.')}</small></span><span style="font-size:1.4rem">▶</span></button>${gainsHTML()}${newsHTML()}
  <div class="g-ttl g-t">${rSkin()===2?T('Vos quêtes du jour','Tes quêtes du jour'):'Aujourd\'hui'}</div><p class="g-sub">${T('À faire dans l\'ordre, de haut en bas.','À faire dans l\'ordre, de haut en bas.')}</p>
  ${stepBox('#4f46e5',ses,'Ma séance du jour',`<p style="font-size:1.15rem;margin:0 0 10px">${ses?T('Séance faite aujourd\'hui. À demain !','Séance faite aujourd\'hui. À demain !'):T('5 exercices sur l\'écran. Environ 20 minutes.','5 exercices sur l\'écran. Environ 20 minutes.')}<br><small>${gSesFor()}</small></p><button class="btn${ses?' lite':' go'}" style="width:100%;margin:0" onclick="startSession()">${ses?'Refaire une séance':'▶ Commencer ma séance'}</button>`,'⭐')}
  ${misCard()}
