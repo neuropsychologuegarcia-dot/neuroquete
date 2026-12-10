@@ -533,6 +533,22 @@ html.wi .g-hud,html.wi .g-rb{z-index:2}
 .ny-r svg{display:block;margin:0 auto 2px;filter:grayscale(1) brightness(.55);transition:filter .5s}
 .ny-r.on{color:#fde68a}.ny-r.on svg{filter:none;animation:nyBob 1.4s ease-in-out infinite}
 @keyframes nyBob{50%{transform:translateY(-5px)}}
+.wi-df{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.wi-d{border:0;border-radius:18px;padding:12px 14px;text-align:left;color:#fff;font:inherit;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:2px}
+.wi-d b{font-family:Lilita,Fredoka,sans-serif;font-weight:400;font-size:1.2rem}.wi-d.off{filter:grayscale(.8);opacity:.6;cursor:default}
+.wi-tag{align-self:flex-start;background:rgba(255,255,255,.3);border-radius:99px;padding:1px 10px;font-size:.8rem;font-weight:800}
+.wi-bar{height:16px;border-radius:99px;background:#e0f2fe;overflow:hidden}.wi-bar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#a5f3fc);border-radius:99px}
+.wi-m{border-radius:16px;padding:8px 10px;margin:8px 0}.wi-o{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.wi-o span{background:#fff;border-radius:12px;padding:6px;text-align:center;font-weight:700;font-size:.85rem}.wi-o span.off{color:#94a3b8}.wi-o i{display:block;font-style:normal;font-size:1.5rem}
+.wi-tb{position:relative;height:170px;max-width:440px;margin:8px auto;background:radial-gradient(ellipse at center,#fde7c7,#f4c98f);border-radius:50%/40%}
+.wi-cup{position:absolute;top:34px;width:96px;height:96px;transition:left .5s ease-in-out,top .5s ease-in-out;cursor:pointer}
+.wi-bean{position:absolute;left:32px;top:58px;width:32px;height:32px;opacity:0;transition:opacity .3s;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#fda4af 30%,#be123c)}
+.wi-cup .wl{transition:transform .35s}.wi-cup.lift .wl{transform:translateY(-34px)}.wi-cup.show .wi-bean{opacity:1}
+.wi-msg{min-height:1.6em;font-weight:800;font-size:1.15rem;margin:6px 0}
+.wi-gr{display:grid;gap:6px;margin:0 auto}.wi-fk{border:0;border-radius:14px;background:#e0f2fe;cursor:pointer;padding:6px;aspect-ratio:1}.wi-fk.bad{background:#fee2e2}.wi-fk.good{background:#bbf7d0}
+.wi-wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.wi-wk span{background:#f1f5f9;border-radius:12px;padding:6px 2px;text-align:center;font-weight:700;font-size:.82rem}.wi-wk span.now{outline:3px solid #db2777}.wi-wk i{display:block;font-style:normal;font-size:1.4rem}
+.wi-rg{border-radius:14px;background:#fdf2f8;padding:10px;margin:8px 0}.wi-ro{display:block;width:100%;text-align:left;font:inherit;border:3px solid #fbcfe8;background:#fff;border-radius:12px;padding:10px;margin:6px 0 0;cursor:pointer;color:#1e1b4b}
+
 .ny-sp{animation:nySp .25s steps(2) infinite}@keyframes nySp{50%{opacity:.4}}
 .ny-rk.gone svg{opacity:0;transition:opacity .4s}
 .ny-big{position:absolute;left:0;right:0;top:28%;text-align:center;font-family:Lilita,Fredoka,sans-serif;font-size:2.3rem;color:#fff;text-shadow:0 0 18px #f0abfc,0 3px 0 #7c3aed;opacity:0;transform:scale(.6);transition:all .8s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
@@ -1862,16 +1878,17 @@ const palName=p=>{p=p==null?palOf(S.xp):p;const s=rSkin();return s===0?(p?'Palie
 const nyYear=()=>{const d=NOW();return d.getMonth()===0?d.getFullYear()-1:d.getFullYear()};
 const nyLit=()=>{const y=nyYear();return [26,27,28,29,30,31].map(j=>(S.dl||[]).includes(y+'-12-'+j))};
 const nyEve=()=>{const d=NOW();return (d.getMonth()===11&&d.getDate()===31&&d.getHours()>=19)||(d.getMonth()===0&&d.getDate()===1)};
+const nyGS=()=>NOW().getMonth()===11?'C\'est le grand soir !':'C\'est le moment !';
 const NYRC=[['#ef4444','#fde047'],['#3b82f6','#f9a8d4'],['#22c55e','#fde047'],['#a855f7','#67e8f9'],['#f97316','#fff'],['#ec4899','#a5f3fc']];
 const nyRocket=(c,on)=>`<svg viewBox="0 0 30 64" width="30" height="64" aria-hidden="true"><line x1="15" y1="40" x2="15" y2="63" stroke="#a16207" stroke-width="2.5"/><rect x="8" y="14" width="14" height="28" rx="2" fill="${c[0]}"/><path d="M8 20 L22 26 M8 28 L22 34" stroke="${c[1]}" stroke-width="3"/><path d="M6 15 L15 2 L24 15Z" fill="${c[1]}" stroke="${c[0]}" stroke-width="1.5"/>${on?'<g class="ny-sp"><circle cx="15" cy="44" r="3" fill="#fde047"/><path d="M15 44 l-5 5 M15 44 l5 5 M15 44 l0 7" stroke="#fb923c" stroke-width="1.6"/></g>':''}</svg>`;
 const NYHAT=`<svg viewBox="0 0 70 70" width="90" height="90" aria-hidden="true"><path d="M8 62 L35 4 L62 62Z" fill="#a855f7" stroke="#3a2470" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="40" r="4" fill="#facc15"/><circle cx="40" cy="24" r="4" fill="#22d3ee"/><circle cx="44" cy="48" r="4" fill="#f472b6"/><circle cx="35" cy="4" r="6" fill="#facc15" stroke="#3a2470" stroke-width="3"/><rect x="4" y="58" width="62" height="8" rx="4" fill="#facc15" stroke="#3a2470" stroke-width="2"/></svg>`;
 function nyBand(){if(!NYP())return '';const n=nyLit().filter(Boolean).length,done=S.nyS&&S.nyS[nyYear()];
- const sub=done?T('Bonne année ! Votre chapeau de fête est dans vos souvenirs.','Bonne année ! Ton chapeau de fête est dans tes souvenirs.'):nyEve()?T('C\'est le grand soir : lancez votre feu d\'artifice !','C\'est le grand soir : lance ton feu d\'artifice !'):(n?n+(n>1?' fusées allumées':' fusée allumée')+' sur 6':T('Faites votre séance pour allumer la première fusée.','Fais ta séance pour allumer la première fusée.'));
+ const sub=done?T('Bonne année ! Votre chapeau de fête est dans vos souvenirs.','Bonne année ! Ton chapeau de fête est dans tes souvenirs.'):nyEve()?T(nyGS()+' Lancez votre feu d\'artifice !',nyGS()+' Lance ton feu d\'artifice !'):(n?n+(n>1?' fusées allumées':' fusée allumée')+' sur 6':T('Faites votre séance pour allumer la première fusée.','Fais ta séance pour allumer la première fusée.'));
  return `<button class="rx-band" style="background:linear-gradient(120deg,#1e1b4b,#7c3aed,#db2777)" onclick="nyHome()"><span style="font-size:2.1rem">🎆</span><span style="flex:1;text-align:left"><b style="font-size:1.2rem">${T('Le compte à rebours du Nouvel An','Le compte à rebours du Nouvel An')}</b><br><small>${sub}</small></span><span style="font-size:1.4rem">▶</span></button>`}
 function nyHome(){clearAll();queue=null;const L=nyLit(),n=L.filter(Boolean).length,g=gGuide(),y=nyYear(),done=S.nyS&&S.nyS[y],eve=nyEve();
  const say=done?T('Bonne année ! Que cette nouvelle année vous apporte plein de belles choses.','Bonne année ! Que cette nouvelle année t\'apporte plein de belles choses.')
-  :eve?(n?T(`C'est le grand soir ! Vos ${n} fusée${n>1?'s sont prêtes':' est prête'}. On les lance ?`,`C'est le grand soir ! Tes ${n} fusée${n>1?'s sont prêtes':' est prête'}. On les lance ?`):T('C\'est le grand soir ! Même sans fusée, vous avez droit à un petit feu d\'artifice.','C\'est le grand soir ! Même sans fusée, tu as droit à un petit feu d\'artifice.'))
-  :T('Chaque jour où vous faites votre séance, du 26 au 31 décembre, vous allumez une fusée. Le 31 au soir, elles partent toutes en feu d\'artifice : plus il y en a, plus il est beau. Un jour sauté ne fait rien perdre.','Chaque jour où tu fais ta séance, du 26 au 31 décembre, tu allumes une fusée. Le 31 au soir, elles partent toutes en feu d\'artifice : plus il y en a, plus il est beau. Un jour sauté ne fait rien perdre.');
+  :eve?(n?(n>1?T(`${nyGS()} Vos ${n} fusées sont prêtes. On les lance ?`,`${nyGS()} Tes ${n} fusées sont prêtes. On les lance ?`):T(`${nyGS()} Votre fusée est prête. On la lance ?`,`${nyGS()} Ta fusée est prête. On la lance ?`)):T(nyGS()+' Même sans fusée, vous avez droit à un petit feu d\'artifice.',nyGS()+' Même sans fusée, tu as droit à un petit feu d\'artifice.'))
+  :T('Chaque jour où vous faites votre séance, du 26 au 31 décembre, vous allumez une fusée. Le 31 au soir, elles partent toutes en feu d\'artifice : plus il y en a, plus il est beau. Si vous sautez un jour, ce n\'est pas grave : vous ne perdez rien.','Chaque jour où tu fais ta séance, jusqu\'au 31 décembre, tu allumes une fusée. Le 31 au soir, on les lance toutes ! Si tu sautes un jour, ce n\'est pas grave.');
  app.innerHTML=head('🎆 Le Nouvel An','#4338ca')+(g&&!window.NOGUIDE?gSay(`<p style="margin:.2em 0">${say}</p>`):`<div class="card"><p style="margin:0">${say}</p></div>`)
  +`<div class="card" style="padding:10px"><div class="ny-sky"><canvas id="nyc"></canvas><div class="ny-big${done?' show':''}" id="nyb">${done?'Bonne année '+(y+1)+' !':''}</div><div class="ny-rk${done?' gone':''}" id="nyrk">${L.map((on,i)=>`<div class="ny-r${on?' on':''}">${nyRocket(NYRC[i],on)}${26+i} déc.</div>`).join('')}</div></div>
  <div class="center" style="margin-top:10px">${done?`<div style="display:inline-block">${NYHAT}</div><p style="margin:4px 0 0;font-weight:800">${T('Souvenir gagné : le chapeau de fête','Souvenir gagné : le chapeau de fête')}</p><button class="btn lite" onclick="nyLaunch(1)">🎆 ${T('Revoir le feu d\'artifice','Revoir le feu d\'artifice')}</button>`
@@ -1892,8 +1909,168 @@ function nyLaunch(again){const b=document.getElementById('nyl');if(b)b.remove();
   if(t===Math.round(R[R.length-1].at+40)){big.textContent='Bonne année '+(y+1)+' !';big.classList.add('show')}
   if(R.every(r=>r.done)&&!parts.length&&t>60){ctx.clearRect(0,0,W,H);if(!again){S.nyS=S.nyS||{};const first=!S.nyS[y];S.nyS[y]={n:nyLit().filter(Boolean).length};if(first)gain(3,'feu d\'artifice du Nouvel An');else save()}nyHome();return}
   requestAnimationFrame(step)};step()}
-function nyStrip(){const d=NOW();if(window.NOGUIDE||!(d.getMonth()===0&&d.getDate()===1)||S.nyMsg===d.getFullYear())return '';const g=gGuide(),h=`<p style="margin:.2em 0">${T('Bonne année ! Que cette nouvelle année vous apporte plein de belles choses. N\'oubliez pas votre feu d\'artifice, juste en dessous.','Bonne année ! Que cette nouvelle année t\'apporte plein de belles choses. N\'oublie pas ton feu d\'artifice, juste en dessous.')}</p><button class="btn go" style="width:100%;margin:8px 0 0" onclick="S.nyMsg=NOW().getFullYear();save();home()">Merci !</button>`;
+function nyStrip(){const d=NOW();if(window.NOGUIDE||!(d.getMonth()===0&&d.getDate()===1)||S.nyMsg===d.getFullYear())return '';const g=gGuide(),dn=S.nyS&&S.nyS[nyYear()],h=`<p style="margin:.2em 0">${T('Bonne année ! Que cette nouvelle année vous apporte plein de belles choses.'+(dn?'':' N\'oubliez pas votre feu d\'artifice, juste en dessous.'),'Bonne année ! Que cette nouvelle année t\'apporte plein de belles choses.'+(dn?'':' N\'oublie pas ton feu d\'artifice, juste en dessous.'))}</p><button class="btn go" style="width:100%;margin:8px 0 0" onclick="S.nyMsg=NOW().getFullYear();save();home()">Merci !</button>`;
  return g?gSay(h,'🎉 Bonne année !'):`<div class="card"><h2 style="margin:0">🎉 Bonne année !</h2>${h}</div>`}
+
+
+/* ==== L'HIVER DE NEUROQUÊTE (2 janvier → 19 mars) ====
+   Des petits défis de saison, courts, qui font gagner des objets d'hiver posés sur la récompense de chacun.
+   Chaque mois : 2 défis (un objet chacun, la première fois qu'on les réussit) + 1 objet avec 10 flocons (gagnés en rejouant). */
+const WIY=()=>{const d=NOW();return d.getMonth()===11?d.getFullYear()+1:d.getFullYear()};
+const WIMO=()=>{const m=NOW().getMonth();return m===11?0:m+1};
+const wiS=()=>{const y=WIY();if(!S.wi||S.wi.y!==y)S.wi={y,won:{},fl:{1:0,2:0,3:0},lv:{},feve:'',res:null};return S.wi};
+const WIEV=()=>WI()&&!NYP();
+const WFL=10;
+/* objet i (0-8) : mois = i/3 ; 1er et 2e : défis du mois ; 3e : flocons */
+const wiOwn=i=>{if(!S.wi||S.wi.y!==WIY())return false;const w=S.wi,m=Math.floor(i/3)+1,j=i%3;return j<2?!!w.won[(m-1)*2+j]:(w.fl[m]||0)>=WFL};
+const wiOn=i=>WIEV()&&wiOwn(i);
+const wiType=()=>{const s=rSkin();return s===0?'pet':s===1?'cre':s===2?'hero':S.ath===1?'house':S.ath===2?'trip':'tree'};
+const WK2='stroke="#3a2470" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
+const WCROWN='<path d="M50 24 46 0l13 10L70-6l11 16L94 0l-4 24z" fill="#ffd23c"/><circle cx="70" cy="14" r="3.5" fill="#e11d48" stroke-width="1.5"/><circle cx="56" cy="16" r="2.5" fill="#39e6ff" stroke-width="1.2"/><circle cx="84" cy="16" r="2.5" fill="#39e6ff" stroke-width="1.2"/>';
+const wScarf=(x1,x2,y,tx,col)=>`<g ${WK2}><path d="M${x1} ${y}Q${(x1+x2)/2} ${y+10} ${x2} ${y}l2 8Q${(x1+x2)/2} ${y+22} ${x1-2} ${y+8}z" fill="${col||'#e11d48'}"/><path d="M${tx} ${y+10}l3 20 9-2-4-19z" fill="${col||'#e11d48'}"/><path d="M${tx+1} ${y+24}l9-2" stroke="#fff" stroke-width="2"/></g>`;
+const wMitt=(x,y,s)=>`<g ${WK2}><ellipse cx="${x}" cy="${y}" rx="${8*s}" ry="${7*s}" fill="#16a34a"/><rect x="${x-8*s}" y="${y+4*s}" width="${16*s}" height="${5*s}" rx="2" fill="#fff" stroke-width="1.5"/></g>`;
+const wSnowman=(x,y)=>`<g ${WK2}><circle cx="${x}" cy="${y-16}" r="17" fill="#fff"/><circle cx="${x}" cy="${y-44}" r="12" fill="#fff"/></g><circle cx="${x-4}" cy="${y-47}" r="2" fill="#2a1458"/><circle cx="${x+4}" cy="${y-47}" r="2" fill="#2a1458"/><path d="M${x} ${y-43}l9 2-9 2z" fill="#f97316"/><path d="M${x-11} ${y-34}q11 6 22 0" stroke="#e11d48" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${x-12} ${y-54}h24M${x-8} ${y-54}v-10h16v10" fill="#1e1b4b" stroke="#1e1b4b" stroke-width="3"/><circle cx="${x}" cy="${y-20}" r="2" fill="#2a1458"/><circle cx="${x}" cy="${y-12}" r="2" fill="#2a1458"/>`;
+/* L'ami des 6-8 ans : couronne (galette), cache-oreilles (flocon), moufles (flocons) */
+function wiPet(){return (wiOn(1)?`<g ${WK2}><circle cx="35" cy="54" r="11" fill="#f9a8d4"/><circle cx="105" cy="54" r="11" fill="#f9a8d4"/></g><circle cx="32" cy="50" r="3.5" fill="#fff" opacity=".7"/><circle cx="102" cy="50" r="3.5" fill="#fff" opacity=".7"/>`:'')
+ +(wiOn(2)?wMitt(45,126,1)+wMitt(95,126,1):'')}
+/* Les créatures des 9-11 ans : couronne (galette), écharpe (flocon), moufles (flocons) */
+function wiCre(k,p,ey){const ty=k===0||k===4||k===3?10:k===2?4:k===5?20:26;
+ return (wiOn(0)&&p<9?`<g ${WK2} transform="translate(70 ${ty}) scale(.8) translate(-70 -24)">${WCROWN}</g>`:'')
+ +(wiOn(1)?wScarf(38,102,ey+22,84):'')
+ +(wiOn(2)?(k===1?wMitt(30,ey+40,.9)+wMitt(110,ey+40,.9):wMitt(30,ey+28,.9)+wMitt(110,ey+28,.9)):'')}
+function wiEgg(){return (wiOn(0)?`<g ${WK2} transform="translate(70 26) scale(.7) translate(-70 -24)">${WCROWN}</g>`:'')+(wiOn(1)?wScarf(32,108,96,86):'')+(wiOn(2)?wMitt(46,146,.8)+wMitt(94,146,.8):'')}
+/* L'aventurier : couronne (galette), écharpe (flocon), moufles (flocons) */
+function wiHero(r){return (wiOn(0)?`<g ${WK2} transform="translate(60 ${r>=6?12:20}) scale(.62) translate(-70 -24)">${WCROWN}</g>`:'')
+ +(wiOn(1)?wScarf(40,80,66,66):'')+(wiOn(2)?wMitt(30,104,.85)+wMitt(90,104,.85):'')}
+/* Adultes : maison, arbre ou voyage */
+function wiAdult(p){const t=wiType(),o=[0,1,2].map(wiOn);let h='';
+ if(t==='house'){
+  if(o[0])h+=p>=3?`<g ${WK2}><ellipse cx="133" cy="276" rx="13" ry="4.5" fill="#f59e0b"/><path d="M123 275q10-5 20 0" fill="none" stroke="#92400e" stroke-width="1.5"/></g>`:`<g ${WK2}><rect x="186" y="284" width="28" height="14" rx="3" fill="#c98f5a"/><ellipse cx="200" cy="282" rx="14" ry="5" fill="#f59e0b"/></g>`;
+  if(!WIM())h+=p>=2?`<path d="M92 208 200 138 308 208Q296 200 284 206Q270 196 256 204Q240 194 226 202Q212 192 198 200Q182 192 168 202Q152 194 138 204Q122 196 110 206Q100 202 92 208Z" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>`:p>=1?`<path d="M110 204Q200 190 290 204l0 6H110z" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>`:`<ellipse cx="200" cy="304" rx="60" ry="8" fill="#fff" opacity=".95"/>`;
+  if(o[1])h+=wSnowman(64,304);
+  if(o[2])h+=[[306,294],[324,294],[342,294],[315,280],[333,280],[324,266]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="9" fill="#a16207" stroke="#713f12" stroke-width="2.5"/><circle cx="${q[0]}" cy="${q[1]}" r="4" fill="none" stroke="#713f12" stroke-width="1.5"/>`).join('')+'<path d="M315 259q9-6 18 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>';
+ }else if(t==='tree'){const hh=16+p*13,w=3+p*1.7,r=10+p*5.6,top=p<1?-11:p===1?-hh-8:-hh-r*.35-r;
+  if(!WIM())h+=p>=2?`<g fill="#fff" stroke="#cbd5e1" stroke-width="1.5"><ellipse cx="200" cy="${302-hh-r*.35-r*.78}" rx="${r*.72}" ry="${r*.26}"/><ellipse cx="${200-r*.7}" cy="${302-hh-r*.35+r*.45-r*.62}" rx="${r*.45}" ry="${r*.16}"/><ellipse cx="${200+r*.7}" cy="${302-hh-r*.35+r*.45-r*.62}" rx="${r*.45}" ry="${r*.16}"/></g>`:`<ellipse cx="200" cy="306" rx="34" ry="6" fill="#fff" opacity=".95"/>`;
+  if(o[1])h+=wSnowman(128,304);
+  if(o[0])h+=`<g ${WK2} transform="translate(200 ${Math.max(302+top+4,96)}) scale(.55) translate(-70 -24)">${WCROWN}</g>`;
+  if(o[2])h+=p<1?wScarf(184,216,290,206):wScarf(200-w/2-3,200+w/2+3,302-hh*.55,200+w/2-2);
+ }else{
+  if(o[0])h+=`<g ${WK2} transform="translate(318 238) scale(.5) translate(-70 -24)">${WCROWN}</g>`;
+  if(o[1])h+=wScarf(312,324,256,320);
+  if(o[2])h+=`<g ${WK2}><rect x="104" y="282" width="30" height="20" rx="4" fill="#38bdf8"/><path d="M113 282v-5h12v5" fill="none"/><path d="M119 286v12M113 292h12M115 288l8 8M123 288l-8 8" stroke="#fff" stroke-width="1.6"/></g>`;
+ }
+ return h}
+const WOB={pet:[['👑','La couronne des rois'],['🎧','Les cache-oreilles'],['🧤','Les moufles']],
+ cre:[['👑','La couronne des rois'],['🧣','L\'écharpe'],['🧤','Les moufles']],
+ hero:[['👑','La couronne des rois'],['🧣','L\'écharpe'],['🧤','Les moufles']],
+ house:[['🥧','La galette des rois'],['⛄','Le bonhomme de neige'],['🪵','Le tas de bûches']],
+ tree:[['👑','La couronne'],['⛄','Le bonhomme de neige'],['🧣','L\'écharpe autour du tronc']],
+ trip:[['👑','La couronne sur le panneau'],['🧣','L\'écharpe au poteau'],['🧳','La valise d\'hiver']]};
+const wiObj=i=>(WOB[wiType()]||[])[i];
+
+/* ---- Les défis d'hiver : [mois, jour d'ouverture, icône, nom, fonction, couleur, pourquoi, astuce, jeu] ---- */
+const WID=[
+ [1,2,'🥧','La galette des rois','Mémoire de travail','linear-gradient(120deg,#b45309,#f59e0b)',
+  ()=>T('Retenir où se trouve un objet pendant qu\'il se déplace, comme suivre des yeux votre sac quand il y a du monde autour.','Retenir où est un objet pendant qu\'il bouge.'),
+  ()=>T('Ne lâchez pas la part des yeux, et dites-vous tout bas « à gauche… au milieu… » à chaque mouvement.','Ne lâche pas la part des yeux, et dis-toi tout bas « à gauche… au milieu… » à chaque mouvement.'),'wgFeve'],
+ [1,16,'❄️','Le flocon pas comme les autres','Attention','linear-gradient(120deg,#0369a1,#38bdf8)',
+  ()=>T('Repérer un petit détail au milieu de choses qui se ressemblent, comme retrouver ses clés sur une table encombrée.','Repérer un petit détail parmi des choses qui se ressemblent.'),
+  ()=>T('Regardez bien le flocon normal, en haut, puis comparez les flocons ligne par ligne, comme pour lire.','Regarde bien le flocon normal, en haut, puis compare les flocons ligne par ligne, comme quand tu lis.'),'wgFlake'],
+ [2,2,'🥞','Les crêpes de la Chandeleur','Mémoire de travail','linear-gradient(120deg,#c2410c,#fb923c)',null,null,null],
+ [2,14,'💐','Le bouquet sur commande','Suivre plusieurs consignes','linear-gradient(120deg,#be185d,#f472b6)',null,null,null],
+ [3,1,'🪨','Les pierres de la rivière','Planification','linear-gradient(120deg,#475569,#0ea5e9)',null,null,null],
+ [3,16,'🌷','Le jardin qui se réveille','Mémoire','linear-gradient(120deg,#15803d,#4ade80)',null,null,null]];
+const MOISW=['','janvier','février','mars'];
+const wiDOpen=i=>{const d=WID[i],m=WIMO();return WIEV()&&m>=1&&(m>d[0]||(m===d[0]&&NOW().getDate()>=d[1]))&&!!d[8]};
+const wiDWhen=i=>{const d=WID[i];return (d[1]===1?'1er':d[1])+' '+MOISW[d[0]]};
+
+function wiBand(){if(!WIEV())return '';const w=wiS(),fresh=WID.map((d,i)=>i).filter(i=>wiDOpen(i)&&!w.won[i]).length;
+ return `<button class="rx-band" style="background:linear-gradient(120deg,#0369a1,#38bdf8,#818cf8)" onclick="wiHome()"><span style="font-size:2.1rem">❄️</span><span style="flex:1;text-align:left"><b style="font-size:1.2rem">${T('L\'hiver de NeuroQuête','L\'hiver de NeuroQuête')}</b><br><small>${fresh?(fresh>1?fresh+' nouveaux défis à découvrir':T('Un nouveau défi vous attend','Un nouveau défi t\'attend')):T('Rejouez aux défis pour gagner des flocons','Rejoue aux défis pour gagner des flocons')}</small></span><span style="font-size:1.4rem">▶</span></button>`}
+
+function wiHome(){clearAll();queue=null;if(!WIEV())return home();const w=wiS(),m=WIMO(),g=gGuide(),fl=w.fl[m]||0;
+ const all3=[0,1,2].every(j=>wiOwn((m-1)*3+j));
+ const say=all3?(m<3?T(`Vous avez les 3 objets de ${MOISW[m]}, bravo ! Les nouveaux arrivent début ${MOISW[m+1]}. En attendant, rejouer aux défis garde le cerveau en forme.`,`Tu as les 3 objets de ${MOISW[m]}, bravo ! Les nouveaux arrivent début ${MOISW[m+1]}. En attendant, rejouer aux défis garde ton cerveau en forme.`):T('Votre collection d\'hiver est complète, bravo !','Ta collection d\'hiver est complète, bravo !'))
+  :T('Jusqu\'à la fin de l\'hiver, de petits défis de saison vous font gagner des objets pour votre récompense. Un nouveau défi arrive toutes les deux semaines, et rejouer rapporte des flocons.','Jusqu\'à la fin de l\'hiver, des petits défis de saison te font gagner des objets pour ta récompense. Un nouveau défi arrive toutes les deux semaines, et rejouer rapporte des flocons.');
+ app.innerHTML=head('❄️ L\'hiver de NeuroQuête','#0369a1')+(g&&!window.NOGUIDE?gSay(`<p style="margin:.2em 0">${say}</p>`):`<div class="card"><p style="margin:0">${say}</p></div>`)
+ +`<div class="card"><h2 style="margin:0 0 6px">🎮 ${T('Les défis d\'hiver','Les défis d\'hiver')}</h2><div class="wi-df">${WID.map((d,i)=>{const op=wiDOpen(i);return `<button class="wi-d${op?'':' off'}" style="background:${d[5]}" ${op?`onclick="wiDefi(${i})"`:'disabled'}><span class="wi-tag">${!op?'🔒 '+wiDWhen(i):w.won[i]?'✅ '+T('Réussi : rejouez pour des flocons','Réussi : rejoue pour des flocons'):'🆕 '+T('À découvrir','À découvrir')}</span><b>${d[2]} ${d[3]}</b><small>${d[4]}</small></button>`}).join('')}</div></div>`
+ +`<div class="card"><h2 style="margin:0 0 6px">❄️ ${T('Mes flocons de','Mes flocons de')} ${MOISW[m]}</h2><div class="wi-bar"><i style="width:${Math.min(100,fl/WFL*100)}%"></i></div><p style="margin:6px 0 0">${fl>=WFL?T('3e objet du mois gagné !','3e objet du mois gagné !'):`${fl} / ${WFL} — `+T('chaque défi réussi en rejouant rapporte 3 flocons.','chaque défi réussi en rejouant rapporte 3 flocons.')}</p></div>`
+ +`<div class="card"><h2 style="margin:0 0 6px">🎁 ${T('Mes objets d\'hiver','Mes objets d\'hiver')}</h2>${[1,2,3].map(mm=>`<div class="wi-m" style="background:${['','#e0f2fe','#fce7f3','#dcfce7'][mm]}"><b>${MOISW[mm][0].toUpperCase()+MOISW[mm].slice(1)}</b><div class="wi-o">${[0,1,2].map(j=>{const i=(mm-1)*3+j,o=wiObj(i),own=wiOwn(i);
+   return `<span class="${own?'':'off'}"><i>${own&&o?o[0]:mm>m?'🔒':'❔'}</i>${own&&o?o[1]:mm>m?'Arrive le 1er '+MOISW[mm]:j<2?WID[(mm-1)*2+j][2]+' '+WID[(mm-1)*2+j][3]:'❄️ Avec '+WFL+' flocons'}</span>`}).join('')}</div></div>`).join('')}<p style="margin:6px 0 0"><small>${T('Les objets gagnés apparaissent sur votre récompense, sur l\'accueil, jusqu\'à la fin de l\'hiver.','Les objets gagnés apparaissent sur ta récompense, sur l\'accueil, jusqu\'à la fin de l\'hiver.')}</small></p></div>`
+ +(m===1||w.res?wiResCard():'');window.scrollTo(0,0)}
+
+function wiDefi(i){clearAll();queue=null;const d=WID[i];
+ app.innerHTML=head(d[2]+' '+d[3],d[5])+`<div class="card" style="border-left:8px solid #38bdf8"><p style="margin:0"><b>${T('Pourquoi cet exercice ?','Pourquoi cet exercice ?')}</b> ${d[6]()}</p></div>
+ <div class="cbox" style="background:#fef3c7"><b>💡 ${T('L\'astuce pour réussir l\'exercice','L\'astuce pour réussir l\'exercice')}</b><br>${d[7]()}</div><div class="card" id="wig"></div><div id="wie"></div>`;
+ window.scrollTo(0,0);window[d[8]](document.getElementById('wig'),ok=>wiDone(i,ok),wiS().lv[i]||0)}
+
+function wiDone(i,ok){const w=wiS(),m=WID[i][0],e=document.getElementById('wie');if(!e)return;
+ if(!ok){e.innerHTML=`<div class="card center" style="background:#fef3c7"><p style="margin:0 0 8px">${T('Pas cette fois, et ce n\'est pas grave : c\'est en s\'entraînant que ça vient. Relisez l\'astuce et réessayez quand vous voulez.','Pas cette fois, et ce n\'est pas grave : c\'est en s\'entraînant que ça vient. Relis l\'astuce et réessaie quand tu veux.')}</p><button class="btn go" onclick="wiDefi(${i})">🔁 ${T('Réessayer','Réessayer')}</button> <button class="btn lite" onclick="wiHome()">❄️ ${T('Retour à l\'hiver','Retour à l\'hiver')}</button></div>`;return}
+ w.lv[i]=Math.min(3,(w.lv[i]||0)+1);
+ if(!w.won[i]){w.won[i]=1;const idx=(m-1)*3+(i%2),o=wiObj(idx);let fv='';
+  if(i===0){w.feve=WFEV[Math.random()<.1?WFEV.length-1:Math.floor(Math.random()*(WFEV.length-1))][0];fv=`<div style="margin-top:8px">${wFeveSvg(w.feve)}</div><p style="margin:4px 0 0"><b>🫘 ${T('Et vous avez trouvé la fève','Et tu as trouvé la fève')} : ${WFEV.find(f=>f[0]===w.feve)[1]} !</b>${w.feve==='or'?'<br>✨ '+T('Très rare : une chance sur dix !','Très rare : une chance sur dix !'):''}</p>`}
+  gain(3,'défi d\'hiver');sChime();
+  e.innerHTML=`<div class="card center" style="background:linear-gradient(180deg,#dcfce7,#fff)"><div class="adv-pop">${o?o[0]:'🎁'}</div><h2 style="margin:.2em 0">${T('Bravo, défi réussi !','Bravo, défi réussi !')}</h2><p style="margin:0;font-size:1.15rem">${T('Vous gagnez','Tu gagnes')} : <b>${o?o[1].charAt(0).toLowerCase()+o[1].slice(1):''}</b></p>${fv}<button class="btn go xl" style="width:100%;margin-top:10px" onclick="home()">${T('Voir mon objet sur l\'accueil','Voir mon objet sur l\'accueil')} ✨</button></div>`;
+  e.scrollIntoView({behavior:'smooth',block:'center'});return}
+ const mm=WIMO(),b=w.fl[mm]||0;w.fl[mm]=Math.min(WFL,b+3);const un=b<WFL&&w.fl[mm]>=WFL;gain(1,'défi d\'hiver');if(un)sChime();else gTone(880,.2,0,.1);
+ e.innerHTML=`<div class="card center" style="background:linear-gradient(180deg,#e0f2fe,#fff)"><h2 style="margin:0">❄️ +3 ${T('flocons','flocons')}</h2>${un?`<p style="font-size:1.15rem;margin:6px 0 0">🎁 ${T('Objet du mois gagné','Objet du mois gagné')} : <b>${((wiObj((mm-1)*3+2)||['',''])[1]).replace(/^./,c=>c.toLowerCase())}</b> !</p>`:`<p style="margin:6px 0 0">${w.fl[mm]} / ${WFL}</p>`}<button class="btn go" style="margin-top:10px" onclick="${un?'home()':'wiHome()'}">${un?T('Voir mon objet sur l\'accueil','Voir mon objet sur l\'accueil')+' ✨':'❄️ '+T('Retour à l\'hiver','Retour à l\'hiver')}</button></div>`;
+ e.scrollIntoView({behavior:'smooth',block:'center'})}
+
+/* ---- Les fèves (tirées au sort ; la fève d'or sort une fois sur dix) ---- */
+const WFEV=[['coeur','le cœur','#fda4af','#be123c'],['etoile','l\'étoile','#93c5fd','#1d4ed8'],['chat','le petit chat','#fed7aa','#ea580c'],['soleil','le soleil','#fef08a','#d97706'],['lune','la lune','#e9d5ff','#7c3aed'],['poisson','le poisson','#99f6e4','#0d9488'],['or','la fève d\'or','#fde68a','#a16207']];
+const WFP={coeur:'M50 84C20 64 12 46 18 34 24 22 42 20 50 36 58 20 76 22 82 34 88 46 80 64 50 84Z',etoile:'M50 12 61 38 89 40 67 58 74 86 50 71 26 86 33 58 11 40 39 38Z',chat:'M24 86C18 60 22 42 30 34L26 14 42 28C47 26 53 26 58 28L74 14 70 34C78 42 82 60 76 86Z',soleil:'M50 18A32 32 0 1 1 49.9 18Z',lune:'M62 12C34 16 20 40 26 62 32 82 56 92 78 82 58 80 44 64 44 46 44 30 52 18 62 12Z',poisson:'M14 50C28 26 60 24 74 44L90 30 86 50 90 70 74 56C60 76 28 74 14 50Z',or:'M16 52A34 26 0 1 0 84 52A34 26 0 1 0 16 52Z'};
+const wFeveSvg=k=>{const f=WFEV.find(x=>x[0]===k)||WFEV[0];return `<svg viewBox="0 0 100 100" width="90" height="90" aria-hidden="true"><defs><radialGradient id="wfv${k}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="${f[2]}"/><stop offset="1" stop-color="${f[3]}"/></radialGradient></defs><path d="${WFP[k]}" fill="url(#wfv${k})" stroke="#3a2470" stroke-width="3" stroke-linejoin="round"/><ellipse cx="38" cy="34" rx="9" ry="5" fill="#fff" opacity=".7" transform="rotate(-30 38 34)"/>${k==='or'?'<path d="M50 42l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#fff"/>':''}</svg>`};
+
+/* ---- Défi 1 : la galette des rois (suivre la fève sous les parts qui bougent) ---- */
+function wgFeve(el,done,lv){
+ const SL=`<svg viewBox="0 0 96 96" style="width:100%;height:100%"><g class="wl"><path d="M48 14 88 80Q48 94 8 80Z" fill="#f59e0b" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/><path d="M30 60q18-8 36 0" fill="none" stroke="#92400e" stroke-width="1.5" opacity=".6"/></g></svg>`;
+ el.innerHTML=`<p class="center" style="margin:0 0 6px">${T('La fève est cachée sous une part. Suivez-la des yeux pendant que les parts bougent, puis touchez la bonne.','La fève est cachée sous une part. Suis-la des yeux pendant que les parts bougent, puis touche la bonne.')}</p><div class="wi-tb" id="wtb"></div><p class="center wi-msg" id="wmg"></p><div class="center"><button class="btn go xl" id="wst">▶ ${T('Commencer','Commencer')}</button></div>`;
+ const tb=document.getElementById('wtb'),cups=[],P=()=>{const W=tb.clientWidth;return [W*.06,W*.5-48,W*.94-96]};let POS=P();
+ for(let i=0;i<3;i++){const d=document.createElement('div');d.className='wi-cup';d.style.left=POS[i]+'px';d.innerHTML='<div class="wi-bean"></div>'+SL;d.dataset.p=i;tb.appendChild(d);cups.push(d)}
+ const wt=ms=>new Promise(r=>setTimeout(r,ms)),alive=()=>document.body.contains(tb);
+ document.getElementById('wst').onclick=async()=>{document.getElementById('wst').remove();const mg=document.getElementById('wmg'),bean=Math.floor(Math.random()*3),c=cups[bean];
+  mg.textContent=T('Regardez bien…','Regarde bien…');c.classList.add('show','lift');await wt(1700);if(!alive())return;c.classList.remove('lift');await wt(400);c.classList.remove('show');
+  mg.textContent=T('Suivez la fève…','Suis la fève…');
+  for(let k=0;k<3+lv*2;k++){if(!alive())return;const a=Math.floor(Math.random()*3),b=(a+1+Math.floor(Math.random()*2))%3,ca=cups.find(x=>+x.dataset.p===a),cb=cups.find(x=>+x.dataset.p===b);
+   ca.dataset.p=b;cb.dataset.p=a;ca.style.left=POS[b]+'px';cb.style.left=POS[a]+'px';ca.style.top='14px';cb.style.top='54px';await wt(520);ca.style.top=cb.style.top='34px';await wt(300+Math.random()*600)}
+  if(!alive())return;mg.textContent=T('Où est la fève ?','Où est la fève ?');
+  cups.forEach(x=>x.onclick=async()=>{cups.forEach(y=>y.onclick=null);x.classList.add('lift');const ok=x===c;
+   if(ok){x.classList.add('show');mg.textContent=T('Trouvée !','Trouvée !');gTone(988,.25,0,.1)}else{await wt(400);c.classList.add('lift','show');mg.textContent=T('Elle était là. Pas facile !','Elle était là. Pas facile !')}
+   await wt(900);done(ok)})};
+}
+
+/* ---- Défi 2 : le flocon pas comme les autres (3 manches ; un rameau manque à un seul flocon) ---- */
+function wFlake(miss){let h='';for(let a=0;a<6;a++)h+=`<g transform="rotate(${a*60} 50 50)"><line x1="50" y1="50" x2="50" y2="10"/>${miss===a?'':'<line x1="50" y1="28" x2="40" y2="20"/>'}<line x1="50" y1="28" x2="60" y2="20"/></g>`;return `<svg viewBox="0 0 100 100" style="width:100%;height:100%"><g stroke="#0369a1" stroke-width="5" stroke-linecap="round">${h}</g><circle cx="50" cy="50" r="6" fill="#0369a1"/></svg>`}
+function wgFlake(el,done,lv){let round=0,err=0;const N=[9,12,16,16][lv],cols=N<=9?3:4;
+ const next=()=>{if(!document.body.contains(el))return;if(round===3){done(err<=3);return}round++;const odd=Math.floor(Math.random()*N),mb=Math.floor(Math.random()*6);
+  el.innerHTML=`<div class="center" style="margin:0 0 6px;font-weight:800">${T('Le flocon normal','Le flocon normal')} : <span style="display:inline-block;width:64px;height:64px;vertical-align:middle;background:#f0f9ff;border-radius:12px;padding:4px">${wFlake(-1)}</span></div><p class="center" style="margin:0 0 6px"><b>${T('Manche','Manche')} ${round} / 3</b> — ${T('un seul flocon est différent : il lui manque un petit morceau. Touchez-le.','un seul flocon est différent : il lui manque un petit bout. Touche-le.')}</p><div class="wi-gr" style="grid-template-columns:repeat(${cols},minmax(0,1fr));max-width:${cols*84}px">${Array.from({length:N},(_,i)=>`<button class="wi-fk" data-i="${i}"><div style="transform:rotate(${(i*37)%60}deg);width:100%;height:100%">${wFlake(i===odd?mb:-1)}</div></button>`).join('')}</div><p class="center wi-msg" id="wmg"></p>`;
+  el.querySelectorAll('.wi-fk').forEach(b=>b.onclick=()=>{if(+b.dataset.i===odd){b.classList.add('good');document.getElementById('wmg').textContent=T('Bien vu !','Bien vu !');gTone(988,.2,0,.1);el.querySelectorAll('.wi-fk').forEach(x=>x.onclick=null);setTimeout(next,900)}
+   else{b.classList.add('bad');err++;document.getElementById('wmg').textContent=T('Pas celui-ci, regardez encore.','Pas celui-ci, regarde encore.')}})};
+ next()}
+
+/* ---- La bonne résolution de janvier : une seule, liée à une gêne ; une prévision ; un point par semaine ; un bilan bienveillant ---- */
+const WPRV=()=>[[1,'Je ne pense pas','😟'],[2,'Peut-être','🙂'],[3,'Je pense que oui','😊'],[4,'Oui, sans aucun doute','😎']];
+const WFRQ=()=>[[0,'Pas encore','🌱'],[1,'Parfois','🙂'],[2,'Souvent','😊'],[3,'Presque tout le temps','🌟']];
+function wiResCard(){const w=wiS(),r=w.res;
+ if(!r)return `<div class="card" style="background:linear-gradient(120deg,#fdf2f8,#fff7ed);border:3px solid #f472b6"><h2 style="margin:0 0 6px">🎯 ${T('Ma bonne résolution de janvier','Ma bonne résolution de janvier')}</h2><p style="margin:0 0 8px">${T('Une nouvelle année commence : choisissez UNE petite résolution, liée à ce qui vous gêne au quotidien. Une seule, pour qu\'elle soit facile à tenir.','Une nouvelle année commence : choisis UNE petite résolution, liée à ce qui te gêne au quotidien. Une seule, pour qu\'elle soit facile à tenir.')}</p><button class="btn go" onclick="wiRes1()">🎯 ${T('Choisir ma résolution','Choisir ma résolution')}</button></div>`;
+ const k=r.w.length,next=r.t+7*864e5*(k+1),can=k<4&&NOW().getTime()>=next,PV=WPRV().find(p=>p[0]===r.p);
+ return `<div class="card" style="background:linear-gradient(120deg,#fdf2f8,#fff7ed);border:3px solid #f472b6"><h2 style="margin:0 0 6px">🎯 ${T('Ma bonne résolution','Ma bonne résolution')}</h2><p style="margin:0;font-size:1.15rem;font-weight:800;color:#9d174d">« ${esc(r.x)} »</p><p style="margin:2px 0 8px"><small>${T('Ma prévision','Ma prévision')} : ${PV?PV[1].toLowerCase():''}</small></p>
+ <div class="wi-wk">${[0,1,2,3].map(i=>`<span class="${i===k&&k<4?'now':''}"><i>${r.w[i]!=null?WFRQ()[r.w[i]][2]:'⬜'}</i>${T('Semaine','Semaine')} ${i+1}</span>`).join('')}</div>
+ ${r.b?`<p style="margin:6px 0 0;font-weight:800">✅ ${T('Bilan fait. Bravo pour ce mois d\'efforts !','Bilan fait. Bravo pour ce mois d\'efforts !')}</p>`:k>=4?`<button class="btn go" onclick="wiRes4()">🎉 ${T('Voir mon bilan','Voir mon bilan')}</button>`:can?`<p style="margin:6px 0 4px"><b>${T(`Semaine ${k+1} : avez-vous tenu votre résolution ?`,`Semaine ${k+1} : as-tu tenu ta résolution ?`)}</b></p><div class="row">${WFRQ().map(f=>`<button class="btn lite" onclick="wiResW(${f[0]})">${f[2]} ${f[1]}</button>`).join('')}</div>`:`<p style="margin:6px 0 0"><small>${T('Prochain point le','Prochain point le')} ${new Date(next).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}.</small></p>`}</div>`}
+function wiRes1(){clearAll();const G=myGen(),a=gA4(),b=gA3();
+ app.innerHTML=head('🎯 '+T('Ma bonne résolution','Ma bonne résolution'),'#be185d')+`<div class="card"><p style="margin:0 0 8px;font-size:1.15rem"><b>${T('Sur quelle difficulté voulez-vous avancer ce mois-ci ?','Sur quelle difficulté veux-tu avancer ce mois-ci ?')}</b></p>${G.map(g=>`<div class="wi-rg"><p style="margin:0 0 6px;font-weight:800">${g.ic} ${g.t[a]}</p>${[g.ai[b],gAd(g,a,b)].filter(Boolean).map(x=>`<button class="wi-ro" onclick='wiRes2(${JSON.stringify(x).replace(/'/g,"&#39;")})'>${x}</button>`).join('')}</div>`).join('')}
+ <p style="margin:10px 0 4px"><b>${T('Ou votre propre résolution :','Ou ta résolution à toi :')}</b></p><input type="text" id="wro" autocomplete="off" maxlength="120" placeholder="${T('ex. : je range toujours mes clés au même endroit','ex. : je prépare mon sac la veille')}"><div class="center" style="margin-top:8px"><button class="btn go" onclick="const v=document.getElementById('wro').value.trim();if(v)wiRes2(v)">Suivant ▶</button></div></div>`;window.scrollTo(0,0)}
+function wiRes2(x){clearAll();WRX=x;app.innerHTML=head('🎯 '+T('Ma bonne résolution','Ma bonne résolution'),'#be185d')+`<div class="card center"><p style="font-size:1.15rem;font-weight:800;color:#9d174d;margin:0 0 10px">« ${esc(x)} »</p><p style="margin:0 0 8px"><b>${T('Avant de commencer : pensez-vous y arriver ?','Avant de commencer : penses-tu y arriver ?')}</b><br><small>${T('Il n\'y a pas de mauvaise réponse. Nous ferons le point dans 4 semaines.','Il n\'y a pas de mauvaise réponse. On fera le point dans 4 semaines.')}</small></p><div class="row" style="justify-content:center">${WPRV().map(p=>`<button class="btn lite" onclick="wiRes3(${p[0]})">${p[2]} ${p[1]}</button>`).join('')}</div></div>`;window.scrollTo(0,0)}
+let WRX='';
+function wiRes3(p){const w=wiS();w.res={x:WRX,p,t:NOW().getTime(),w:[],b:0};save();sChime();wiHome()}
+function wiResW(v){const r=wiS().res;if(!r)return;r.w.push(v);save();gTone(784,.2,0,.1);wiHome()}
+function wiRes4(){clearAll();const w=wiS(),r=w.res,avg=r.w.reduce((a,b)=>a+b,0)/4,ok=avg>=1.5,hi=r.p>=3,up=r.w[3]>r.w[0];
+ let t=ok&&!hi?T('Vous pensiez avoir du mal, et vous avez réussi la plupart du temps. Vous aviez sous-estimé vos capacités : faites-vous confiance, vous savez faire plus de choses que vous ne le croyez.','Tu pensais avoir du mal, et tu as réussi la plupart du temps. Tu sais faire plus de choses que tu ne le crois : fais-toi confiance !')
+  :ok?T('Vous pensiez y arriver, et c\'est ce qui s\'est passé : vous vous connaissez bien, et c\'est une vraie force pour avancer.','Tu pensais y arriver, et c\'est ce qui s\'est passé : tu te connais bien, c\'est une vraie force !')
+  :hi?T('Vous pensiez que ce serait plus facile. C\'est très courant : changer une habitude demande du temps. Maintenant vous le savez, et cela vous aidera pour la suite.','Tu pensais que ce serait plus facile. C\'est normal : changer une habitude, ça prend du temps. Maintenant tu le sais, et ça t\'aidera pour la suite.')
+  :T('Vous saviez que ce ne serait pas facile, et vous avez quand même essayé tout le mois. C\'est comme ça qu\'une habitude commence à se mettre en place.','Tu savais que ce ne serait pas facile, et tu as quand même essayé tout le mois. C\'est comme ça qu\'une habitude commence !');
+ if(up)t+=' '+T('Et vous avez progressé entre la première et la dernière semaine !','Et tu as progressé entre la première et la dernière semaine !');
+ if(!r.b){r.b=1;gain(ok?5:3,'bonne résolution')}else save();sChime();
+ app.innerHTML=head('🎉 '+T('Mon bilan','Mon bilan'),'#be185d')+(gGuide()&&!window.NOGUIDE?gSay(`<p style="margin:.2em 0">${t}</p>`):`<div class="card"><p style="margin:0">${t}</p></div>`)+`<div class="card center"><p style="font-size:1.15rem;font-weight:800;color:#9d174d;margin:0">« ${esc(r.x)} »</p><p style="margin:8px 0 0">${T('Vous pouvez la garder pour février, ou en choisir une autre dans « Ma mission à choisir ».','Tu peux la garder pour février, ou en choisir une autre dans « Ma mission à choisir ».')}</p><button class="btn go" style="margin-top:10px" onclick="wiHome()">❄️ ${T('Retour à l\'hiver','Retour à l\'hiver')}</button></div>`;window.scrollTo(0,0)}
 
 /* ---- Jours d'entraînement et série ---- */
 const iso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
@@ -1939,8 +2116,8 @@ function rewards(tab){clearAll();queue=null;tab=tab||'p';const s=rSkin(),p=palOf
  let h=tabs('rewards')+ban('🏆 Mes récompenses','linear-gradient(120deg,#f59e0b,#db2777)')+`<div class="tabs" style="grid-template-columns:repeat(3,minmax(0,1fr))">${tb.map(t=>`<button class="${t[0]===tab?'on':''}" onclick="rewards('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('')}</div>`;
  if(tab==='s'){const a=advS(),L=Object.entries(S.souv||{}).map(([y,o])=>[+y,o]);if(Object.keys(a.o).length)L.push([a.y,a.o]);L.sort((x,y)=>y[0]-x[0]);
   h+=`<div class="card" style="border-left:8px solid #16a34a"><p style="margin:0;font-weight:700">${T('Ce que vous gagnez pendant les fêtes reste rangé ici, toute l\'année.','Ce que tu gagnes pendant les fêtes reste rangé ici, toute l\'année.')}</p></div>`;
-  const NYL=Object.entries(S.nyS||{}).sort((a,b)=>b[0]-a[0]);h+=NYL.map(([y,o])=>`<div class="card center" style="background:linear-gradient(180deg,#e0e7ff,#fff)"><h2 style="margin:0 0 6px">🎆 ${T('Mon Nouvel An','Mon Nouvel An')} ${+y+1}</h2>${NYHAT}<p style="margin:6px 0 0;font-weight:800">${T('Le chapeau de fête','Le chapeau de fête')} · ${o.n} ${o.n>1?'fusées lancées':'fusée lancée'}</p></div>`).join('');
-  h+=L.length||NYL.length?L.map(([y,o])=>{const n=Object.keys(o).length;return `<div class="card center" style="background:linear-gradient(180deg,#dbeafe,#fff)"><h2 style="margin:0 0 6px">🎄 Mon sapin de Noël ${y}</h2>${advTree(o)}<p style="margin:6px 0 0;font-weight:800">${n} décoration${n>1?'s':''} sur 24</p></div>`}).join(''):`<div class="card center"><div style="font-size:3.4rem;line-height:1.2">🎄</div><p class="hint" style="margin:0">${T('Votre sapin de Noël viendra ici dès la première décoration gagnée.','Ton sapin de Noël viendra ici dès la première décoration gagnée.')}</p></div>`}
+  const NYL=Object.entries(S.nyS||{}).sort((a,b)=>b[0]-a[0]);const WFL2=S.wi&&S.wi.feve?[[S.wi.y,S.wi.feve]]:[];h+=WFL2.map(([y,f])=>`<div class="card center" style="background:linear-gradient(180deg,#fef3c7,#fff)"><h2 style="margin:0 0 6px">🥧 ${T('Ma fève des rois','Ma fève des rois')} ${y}</h2>${wFeveSvg(f)}<p style="margin:6px 0 0;font-weight:800">${(WFEV.find(x=>x[0]===f)||['',''])[1]}</p></div>`).join('');h+=NYL.map(([y,o])=>`<div class="card center" style="background:linear-gradient(180deg,#e0e7ff,#fff)"><h2 style="margin:0 0 6px">🎆 ${T('Mon Nouvel An','Mon Nouvel An')} ${+y+1}</h2>${NYHAT}<p style="margin:6px 0 0;font-weight:800">${T('Le chapeau de fête','Le chapeau de fête')} ${o.n?' · '+o.n+(o.n>1?' fusées lancées':' fusée lancée'):''}</p></div>`).join('');
+  h+=L.length||NYL.length||WFL2.length?L.map(([y,o])=>{const n=Object.keys(o).length;return `<div class="card center" style="background:linear-gradient(180deg,#dbeafe,#fff)"><h2 style="margin:0 0 6px">🎄 Mon sapin de Noël ${y}</h2>${advTree(o)}<p style="margin:6px 0 0;font-weight:800">${n} décoration${n>1?'s':''} sur 24</p></div>`}).join(''):`<div class="card center"><div style="font-size:3.4rem;line-height:1.2">🎄</div><p class="hint" style="margin:0">${T('Votre sapin de Noël viendra ici dès la première décoration gagnée.','Ton sapin de Noël viendra ici dès la première décoration gagnée.')}</p></div>`}
  else if(tab==='p'){
   h+=`<div class="card center" style="background:linear-gradient(120deg,#fde047,#fb923c)">${s===3?(S.ath===1?gHouseBig():S.ath===2?gTripBig():gTreeBig()):s===2?`<div style="height:230px;max-width:200px;margin:0 auto">${gHero(S.cls||0,p)}</div><div style="font-size:3rem;line-height:1;margin-top:-34px;position:relative">${avatar()}</div>`:`<div style="font-size:5rem;line-height:1.1">${avatar()}</div>`}<h2 style="margin:.1em 0;font-size:1.8rem">${palName()}</h2><p style="font-size:1.3rem;margin:0"><b>${S.xp||0} ${unitI()}</b> ${unitN(S.xp||0)}</p>${nx?`<p style="margin:.3em 0 0">Encore <b>${nx-(S.xp||0)}</b> ${unitI()} pour la suite.</p>`:`<p style="margin:.3em 0 0"><b>Tout est gagné. Bravo !</b></p>`}</div>`;
   h+=gTopCard(p);
@@ -2247,7 +2424,7 @@ function gHeroIn(c,r){const C=CLS[c],K2='stroke="#3a2470" stroke-width="2.5" str
  <circle cx="60" cy="42" r="25" fill="#fbdcc0"/><path d="M35 46Q32 15 60 15t25 31Q78 31 60 29T35 46z" fill="#5a3418"/></g>
  <ellipse cx="51" cy="48" rx="3.5" ry="5" fill="#2a1458"/><ellipse cx="69" cy="48" rx="3.5" ry="5" fill="#2a1458"/><circle cx="52.2" cy="46" r="1.4" fill="#fff"/><circle cx="70.2" cy="46" r="1.4" fill="#fff"/>
  <path d="M55 57q5 4 10 0" fill="none" stroke="#3a2470" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="44" cy="55" rx="4" ry="2.5" fill="#ff8f8f" opacity=".5"/><ellipse cx="76" cy="55" rx="4" ry="2.5" fill="#ff8f8f" opacity=".5"/>
- ${hat}${off}<g class="g-wp g-wp${c}">${wp}</g>`}
+ ${hat}${off}<g class="g-wp g-wp${c}">${wp}</g>${window.WIX?wiHero(r):''}`}
 const gHero=(c,r,st)=>`<svg viewBox="-6 -24 132 174" style="${st||'width:100%;height:100%'};overflow:visible" role="img" aria-label="Mon aventurier">${gHeroIn(c,r)}</svg>`;
 /* ---- Les amis dessinés des enfants ----
    6-8 ans : l'ami porte ce qu'il gagne (un objet par palier, voir MOBJ).
@@ -2255,7 +2432,7 @@ const gHero=(c,r,st)=>`<svg viewBox="-6 -24 132 174" style="${st||'width:100%;he
 const PETC=[['#ff8a2b','#fff6e0','#5a2f14'],['#ffb347','#fff6e0','#e07b1a'],['#e2b07a','#fff6e0','#8a5a2b'],['#ffffff','#ffffff','#2a2a3a'],['#ffffff','#ffe3f1','#ff7ab8'],['#34d399','#fef08a','#0f8a5a']];
 const FORM=['Œuf','Œuf qui se fissure','Bébé','Petit','Jeune','Grand','Petites ailes','Grandes ailes','Lumineux','Royal','Légendaire'];
 const gPetK=()=>Math.max(0,MASC.indexOf(S.mas||'🦊'));
-function gPetIn(k,w,ex){ex=ex||{};const C=PETC[k],M=C[0],L=C[1],D=C[2],K2='stroke="#3a2470" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"',limb=k===3?D:M,crown=w>=10||ex.crown;
+function gPetIn(k,w,ex){ex=ex||{};const C=PETC[k],M=C[0],L=C[1],D=C[2],K2='stroke="#3a2470" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"',limb=k===3?D:M,crown=w>=10||ex.crown||(window.WIX&&wiOn(0));
  const ears=[`<path d="M42 36 34 0l32 22z" fill="${M}"/><path d="M98 36l8-36-32 22z" fill="${M}"/><path d="M38 14 34 0l12 8z" fill="${D}"/><path d="M102 14l4-14-12 8z" fill="${D}"/>`,
   `<path d="M42 36 38 4l28 20z" fill="${M}"/><path d="M98 36l4-32-28 20z" fill="${M}"/><path d="M45 28 43 14l12 9z" fill="#ffd0dc" stroke-width="1.5"/><path d="M95 28l2-14-12 9z" fill="#ffd0dc" stroke-width="1.5"/>`,
   `<ellipse cx="34" cy="52" rx="11" ry="24" transform="rotate(14 34 52)" fill="${D}"/><ellipse cx="106" cy="52" rx="11" ry="24" transform="rotate(-14 106 52)" fill="${D}"/>`,
@@ -2287,7 +2464,7 @@ function gPetIn(k,w,ex){ex=ex||{};const C=PETC[k],M=C[0],L=C[1],D=C[2],K2='strok
  ${w>=2&&!crown?'<path d="M47 30Q49 6 70 6t23 24z" fill="#2563eb"/><path d="M40 30h56q4 0 2 4l-58 2q-4-2 0-6z" fill="#1d4ed8"/><circle cx="70" cy="7" r="3.5" fill="#ffd23c" stroke-width="1.5"/>':''}
  ${crown?'<path d="M50 24 46 0l13 10L70-6l11 16L94 0l-4 24z" fill="#ffd23c"/><circle cx="70" cy="14" r="3.5" fill="#e11d48" stroke-width="1.5"/><circle cx="56" cy="16" r="2.5" fill="#39e6ff" stroke-width="1.2"/><circle cx="84" cy="16" r="2.5" fill="#39e6ff" stroke-width="1.2"/>':''}
  ${w>=5?'<path d="M100 26 86 16v20zM100 26l14-10v20z" fill="#ff7ab8"/><circle cx="100" cy="26" r="4.5" fill="#ff3d8b"/>':''}
- ${w>=8?'<path d="M36 106Q20 80 16 44" fill="none" stroke-width="1.8"/><ellipse cx="14" cy="24" rx="15" ry="19" fill="#ff5a6e"/><path d="M11 43h6l-3-4z" fill="#ff5a6e" stroke-width="1.5"/><path d="M8 14q3-6 8-6" fill="none" stroke="#fff" stroke-width="2.5"/>':''}</g></g>`}
+ ${w>=8?'<path d="M36 106Q20 80 16 44" fill="none" stroke-width="1.8"/><ellipse cx="14" cy="24" rx="15" ry="19" fill="#ff5a6e"/><path d="M11 43h6l-3-4z" fill="#ff5a6e" stroke-width="1.5"/><path d="M8 14q3-6 8-6" fill="none" stroke="#fff" stroke-width="2.5"/>':''}</g>${window.WIX?wiPet():''}</g>`}
 function gEggIn(k,crack){const C=PETC[k],m=k===3?'#2a2a3a':k===4?'#ff7ab8':C[0];return `<ellipse cx="70" cy="152" rx="34" ry="6" fill="#0a0428" opacity=".22"/><g stroke="#3a2470" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M70 40c26 0 40 34 40 62 0 30-18 48-40 48s-40-18-40-48c0-28 14-62 40-62z" fill="#fff6e0"/><circle cx="52" cy="92" r="9" fill="${m}" stroke-width="1.5"/><circle cx="88" cy="74" r="7" fill="${m}" stroke-width="1.5"/><circle cx="84" cy="120" r="11" fill="${m}" stroke-width="1.5"/><circle cx="58" cy="128" r="6" fill="${m}" stroke-width="1.5"/><circle cx="66" cy="60" r="5" fill="${m}" stroke-width="1.5"/>${crack?'<path d="M34 96l12-8 8 10 12-12 10 12 12-10 14 8" fill="none" stroke-width="3"/><path d="M62 52l6 10-6 8" fill="none"/>':''}</g><path d="M46 70q4-14 14-20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>`}
 /* créature des 9-11 ans, selon le palier p */
 /* Les six créatures des 9-11 ans : inventées pour NeuroQuête, une par élément. Trois formes (bébé, grand, forme finale),
@@ -2333,8 +2510,8 @@ function gMonIn(k,p){const C=MON[k],M=C[2],L=C[3],D=C[4],e=p<5?0:p<8?1:2,K2='str
  <ellipse cx="56" cy="${ey}" rx="7.5" ry="9.5" fill="#fff" stroke="#3a2470" stroke-width="1.8"/><ellipse cx="84" cy="${ey}" rx="7.5" ry="9.5" fill="#fff" stroke="#3a2470" stroke-width="1.8"/><ellipse cx="57" cy="${ey+1}" rx="4.6" ry="6.4" fill="#2a1458"/><ellipse cx="83" cy="${ey+1}" rx="4.6" ry="6.4" fill="#2a1458"/><circle cx="58.800" cy="${ey-2}" r="2" fill="#fff"/><circle cx="84.800" cy="${ey-2}" r="2" fill="#fff"/>
  <path d="M63 ${ey+13}q7 7 14 0" fill="${e>1?'#ff7ab8':'none'}" stroke="#3a2470" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
  <ellipse cx="43" cy="${ey+11}" rx="6" ry="3.5" fill="#ff7ab8" opacity=".65"/><ellipse cx="97" cy="${ey+11}" rx="6" ry="3.5" fill="#ff7ab8" opacity=".65"/>
- <g ${K2}>${front}${p>=9?`<g transform="translate(70 ${k===0||k===4||k===3?10:k===2?4:k===5?20:26}) scale(.8) translate(-70 -24)"><path d="M50 24 46 0l13 10L70-6l11 16L94 0l-4 24z" fill="#ffd23c"/><circle cx="70" cy="14" r="3.5" fill="#e11d48" stroke-width="1.5"/><circle cx="56" cy="16" r="2.5" fill="#39e6ff" stroke-width="1.2"/><circle cx="84" cy="16" r="2.5" fill="#39e6ff" stroke-width="1.2"/></g>`:''}</g></g>`}
-function gEggM(k,crack){const m=MON[k][2],d=MON[k][4];return `<ellipse cx="70" cy="152" rx="34" ry="6" fill="#0a0428" opacity=".22"/><g stroke="#3a2470" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M70 40c26 0 40 34 40 62 0 30-18 48-40 48s-40-18-40-48c0-28 14-62 40-62z" fill="#fff6e0"/><path d="M31 110q20-14 39 0t39 0q-2 14-8 22-16-12-31 0t-31 0q-6-8-8-22z" fill="${m}" stroke-width="1.5"/><circle cx="70" cy="76" r="11" fill="${m}" stroke-width="1.5"/><circle cx="70" cy="76" r="4.500" fill="${d}" stroke="none"/><circle cx="48" cy="90" r="4" fill="${d}" stroke-width="1.2"/><circle cx="92" cy="90" r="4" fill="${d}" stroke-width="1.2"/>${crack?'<path d="M34 96l12-8 8 10 12-12 10 12 12-10 14 8" fill="none" stroke-width="3"/><path d="M62 52l6 10-6 8" fill="none"/>':''}</g><path d="M46 70q4-14 14-20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>`}
+ <g ${K2}>${front}${p>=9?`<g transform="translate(70 ${k===0||k===4||k===3?10:k===2?4:k===5?20:26}) scale(.8) translate(-70 -24)"><path d="M50 24 46 0l13 10L70-6l11 16L94 0l-4 24z" fill="#ffd23c"/><circle cx="70" cy="14" r="3.5" fill="#e11d48" stroke-width="1.5"/><circle cx="56" cy="16" r="2.5" fill="#39e6ff" stroke-width="1.2"/><circle cx="84" cy="16" r="2.5" fill="#39e6ff" stroke-width="1.2"/></g>`:''}</g>${window.WIX?wiCre(k,p,ey):''}</g>`}
+function gEggM(k,crack){const m=MON[k][2],d=MON[k][4];return `<ellipse cx="70" cy="152" rx="34" ry="6" fill="#0a0428" opacity=".22"/><g stroke="#3a2470" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M70 40c26 0 40 34 40 62 0 30-18 48-40 48s-40-18-40-48c0-28 14-62 40-62z" fill="#fff6e0"/><path d="M31 110q20-14 39 0t39 0q-2 14-8 22-16-12-31 0t-31 0q-6-8-8-22z" fill="${m}" stroke-width="1.5"/><circle cx="70" cy="76" r="11" fill="${m}" stroke-width="1.5"/><circle cx="70" cy="76" r="4.500" fill="${d}" stroke="none"/><circle cx="48" cy="90" r="4" fill="${d}" stroke-width="1.2"/><circle cx="92" cy="90" r="4" fill="${d}" stroke-width="1.2"/>${crack?'<path d="M34 96l12-8 8 10 12-12 10 12 12-10 14 8" fill="none" stroke-width="3"/><path d="M62 52l6 10-6 8" fill="none"/>':''}</g><path d="M46 70q4-14 14-20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>${window.WIX?wiEgg():''}`}
 /* créature des 9-11 ans, selon le palier p */
 const gCreIn=(k,p)=>p<2?gEggM(k,p===1):gMonIn(k,p);
 const gFriendIn=(k,p)=>rSkin()===1?gCreIn(k,p):gPetIn(k,p);
@@ -2403,9 +2580,10 @@ function gAdult(){const p=palOf(S.xp),a=S.ath||0;
  <path d="M-10 296Q90 246 200 276T410 262V360H-10z" fill="url(#gK-h1)"/>
  <path d="M-10 360V304Q110 276 236 304T410 296V360z" fill="url(#gK-h2)"/><path d="M-10 304Q110 276 236 304T410 296" stroke="#d8ffb0" stroke-width="3" fill="none" opacity=".8"/>
  <g id="gact" onclick="gAct()" style="cursor:pointer"><g class="g-ai">${a===1?gHouse(p):a===2?`<path d="M30 250Q200 120 370 230" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round" opacity=".9"/><text class="g-fly" x="0" y="150" font-size="34">✈️</text><text x="200" y="304" font-size="96" text-anchor="middle">${TRIP[p][0]}</text><g transform="translate(318 300)"><path d="M0 0v-46" stroke="#5a2f14" stroke-width="5" stroke-linecap="round"/><rect x="-44" y="-62" width="88" height="26" rx="6" fill="#fff6e0" stroke="#3a2470" stroke-width="2.5"/><text x="0" y="-43" font-size="${TRIP[p][1].length>10?10:14}" text-anchor="middle" font-family="Lilita,sans-serif" fill="#3a2470">${TRIP[p][1]}</text></g>`
- :gTreeAll(p)}</g></g>`}
+ :gTreeAll(p)}${window.WIX?wiAdult(p):''}</g></g>`}
 /* Haut de l'accueil : décor, barre du haut, guide */
-function sceneHTML(){gInit();const s=rSkin(),p=palOf(S.xp),nx=PAL()[p],pv=p?PAL()[p-1]:0,pc=nx?Math.max(4,Math.round(100*((S.xp||0)-pv)/(nx-pv))):100,st=streak(),g=gGuide();
+function sceneHTML(){window.WIX=1;try{return sceneHTML0()}finally{window.WIX=0}}
+function sceneHTML0(){gInit();const s=rSkin(),p=palOf(S.xp),nx=PAL()[p],pv=p?PAL()[p-1]:0,pc=nx?Math.max(4,Math.round(100*((S.xp||0)-pv)/(nx-pv))):100,st=streak(),g=gGuide();
  if(g&&!(S.tr||{}).home&&!window.NOGUIDE)setTimeout(()=>gTourPage('home'),650);
  return `<div class="g-scn"><svg viewBox="0 0 400 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s===2?gAdo():s===3?gAdult():gKid()}${wiGround()}</svg>${xmSnow()}
  <div class="g-hud"><button class="g-me rw" onclick="rewards()" aria-label="Voir mes récompenses"><span class="ra">${avatar()}</span><span style="flex:1;min-width:0"><span class="g-t">${palName()}${gStars()}</span><span class="g-bar"><i style="width:${pc}%"></i></span></span></button><span class="g-pill">${S.xp||0} ${unitI()}</span>${st.cur>1?`<span class="g-pill">🔥 ${st.cur}</span>`:''}</div>
@@ -2846,6 +3024,7 @@ const gWords=(all,found)=>`<div class="g-wd">${all.map(w=>found.includes(w)?`<sp
    (numéro suivant, date, phrases courtes, puis 'c' pour une correction ou 'n' pour une nouveauté). Le guide l'annonce alors
    à chaque personne, une seule fois, à sa prochaine ouverture. */
 const NQNEWS=[
+ [13,'11 décembre 2026',['L\'hiver de NeuroQuête arrive en janvier.'],'m'],
  [12,'11 décembre 2026',['NeuroQuête se prépare pour l\'hiver et le Nouvel An.'],'m'],
  [11,'4 décembre 2026',['NeuroQuête s\'est mis aux couleurs des fêtes de fin d\'année, avec un calendrier de l\'Avent.'],'m'],
  [10,'29 novembre 2026',['NeuroQuête a été amélioré.'],'m'],
@@ -2933,7 +3112,7 @@ function home(){clearAll();queue=null;MB=[];if(pm)pmStop();if(!S.profile)return 
  const G=myGen(),a=gA4(),ses=S.sesDay===DAY();let first='';
  if(!G.length)first=stepBox('#be123c',false,a===0?'Parent : les gênes quotidiennes de mon enfant':'Mes gênes quotidiennes',`<p style="font-size:1.15rem;margin:0 0 10px">${a===0?'NeuroQuête choisira les exercices pour votre enfant. 2 minutes, une seule fois.':T('NeuroQuête choisira les exercices pour vous. 2 minutes, une seule fois.','NeuroQuête choisira les exercices pour toi. 2 minutes, une seule fois.')}</p><button class="btn go" style="width:100%;margin:0" onclick="genForm()">▶ Commencer</button>`,'🎯');
  else if(Date.now()-(S.genPt||S.genT||Date.now())>6048e5)first=stepBox('#7c3aed',false,'Le point sur mes gênes',`<p style="font-size:1.15rem;margin:0 0 10px">${a===0?'Parent : est-ce que cela gêne toujours autant votre enfant ? 1 minute.':T('Est-ce que cela vous gêne toujours autant ? 1 minute.','Est-ce que ça te gêne toujours autant ? 1 minute.')}</p><button class="btn go" style="width:100%;margin:0" onclick="genPoint()">▶ Répondre</button>`,'📊');
- applyTheme();app.innerHTML=tabs('home')+`${gBar()}${sceneHTML()}${advBand()}${nyBand()}<button class="rx-band" onclick="relaxHome()"><span style="font-size:2.1rem">🌿</span><span style="flex:1;text-align:left"><b style="font-size:1.2rem">Pause détente</b><br><small>${T('Stressé, tendu ? 2 à 5 minutes pour souffler.','Stressé, énervé ? 2 à 5 minutes pour souffler.')}</small></span><span style="font-size:1.4rem">▶</span></button>${gainsHTML()}${newsHTML()}
+ applyTheme();app.innerHTML=tabs('home')+`${gBar()}${sceneHTML()}${advBand()}${nyBand()}${wiBand()}<button class="rx-band" onclick="relaxHome()"><span style="font-size:2.1rem">🌿</span><span style="flex:1;text-align:left"><b style="font-size:1.2rem">Pause détente</b><br><small>${T('Stressé, tendu ? 2 à 5 minutes pour souffler.','Stressé, énervé ? 2 à 5 minutes pour souffler.')}</small></span><span style="font-size:1.4rem">▶</span></button>${gainsHTML()}${newsHTML()}
  <div class="g-ttl g-t">${rSkin()===2?T('Vos quêtes du jour','Tes quêtes du jour'):'Aujourd\'hui'}</div><p class="g-sub">${T('À faire dans l\'ordre, de haut en bas.','À faire dans l\'ordre, de haut en bas.')}</p>
  ${stepBox('#4f46e5',ses,'Ma séance du jour',`<p style="font-size:1.15rem;margin:0 0 10px">${ses?T('Séance faite aujourd\'hui. À demain !','Séance faite aujourd\'hui. À demain !'):T('5 exercices sur l\'écran. Environ 20 minutes.','5 exercices sur l\'écran. Environ 20 minutes.')}<br><small>${gSesFor()}</small></p><button class="btn${ses?' lite':' go'}" style="width:100%;margin:0" onclick="startSession()">${ses?'Refaire une séance':'▶ Commencer ma séance'}</button>`,'⭐')}
  ${misCard()}
