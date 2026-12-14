@@ -645,7 +645,7 @@ function nqEtat(){const a=nqGet(),n=nqNow(),m=a.main;if(!m)return {ok:false,jama
  const fin=nqFin(m.act,m.mois)+(m.bonus||0),ok=n<fin,extra=(a.extra||[]).filter(x=>n<nqFin(x.act,x.mois)).length;
  return {ok,fin,reste:Math.ceil((fin-n)/NQ_JOUR),type:m.type,pat:m.pat,essai:m.pat&&m.mois===3,cad:!!m.cad,noms:(m.type===5?5:1)+extra,extra}}
 /* Utilise un code : renvoie un message pour la personne */
-function nqUse(code){code=String(code||'');const k=code.indexOf('acces=');if(k>=0)code=decodeURIComponent(code.slice(k+6));const c=nqRead(code);if(!c)return {ok:false,msg:'Ce code n\'est pas reconnu. Vérifiez qu\'il est complet, sans espace en trop. Le plus simple est de le copier depuis l\'e-mail.'};
+function nqUse(code){code=String(code||'');const k=code.indexOf('acces=');if(k>=0)code=decodeURIComponent(code.slice(k+6));code=code.replace(/\s+/g,'');if(/^AQ[A-Za-z0-9_\-]*$/.test(code)&&code.length<99)return {ok:false,msg:'Ce code semble incomplet : il lui manque '+(99-code.length)+' caractère'+(99-code.length>1?'s':'')+'. Recopiez-le en entier depuis votre e-mail (bouton copier, ou trois clics dessus pour tout sélectionner).'};const c=nqRead(code);if(!c)return {ok:false,msg:'Ce code n\'est pas reconnu. Vérifiez qu\'il est complet, sans espace en trop. Le plus simple est de le copier depuis l\'e-mail.'};
  const a=nqGet(),n=nqNow();a.vus=a.vus||[];
  if(a.vus.includes(c.serie)){return {ok:true,msg:'Ce code est déjà activé sur cet appareil. Tout est en ordre, vous pouvez continuer.'}}
  if(c.pat&&c.mois===3&&n>NQ_ORIG+(c.jour+60)*NQ_JOUR)return {ok:false,msg:'Ce code offert n\'est plus valable : il fallait l\'utiliser dans les 2 mois. Sophie Garcia peut vous en envoyer un nouveau.'};
