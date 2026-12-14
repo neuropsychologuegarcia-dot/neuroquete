@@ -643,17 +643,17 @@ const nqFin=(act,mois)=>{const d=new Date(act);d.setMonth(d.getMonth()+mois);ret
 /* État de l'accès : forfait en cours, date de fin, nombre de prénoms autorisés */
 function nqEtat(){const a=nqGet(),n=nqNow(),m=a.main;if(!m)return {ok:false,jamais:true};
  const fin=nqFin(m.act,m.mois)+(m.bonus||0),ok=n<fin,extra=(a.extra||[]).filter(x=>n<nqFin(x.act,x.mois)).length;
- return {ok,fin,reste:Math.ceil((fin-n)/NQ_JOUR),type:m.type,pat:m.pat,essai:m.pat&&m.mois===3,cad:!!m.cad,noms:(m.type===5?5:1)+extra,extra}}
+ return {ok,fin,reste:Math.ceil((fin-n)/NQ_JOUR),type:m.type,pat:m.pat,essai:m.pat&&m.mois<12,cad:!!m.cad,noms:(m.type===5?5:1)+extra,extra}}
 /* Utilise un code : renvoie un message pour la personne */
 function nqUse(code){code=String(code||'');const k=code.indexOf('acces=');if(k>=0)code=decodeURIComponent(code.slice(k+6));code=code.replace(/\s+/g,'');if(/^AQ[A-Za-z0-9_\-]*$/.test(code)&&code.length<99)return {ok:false,msg:'Ce code semble incomplet : il lui manque '+(99-code.length)+' caractère'+(99-code.length>1?'s':'')+'. Recopiez-le en entier depuis votre e-mail (bouton copier, ou trois clics dessus pour tout sélectionner).'};const c=nqRead(code);if(!c)return {ok:false,msg:'Ce code n\'est pas reconnu. Vérifiez qu\'il est complet, sans espace en trop. Le plus simple est de le copier depuis l\'e-mail.'};
  const a=nqGet(),n=nqNow();a.vus=a.vus||[];
  if(a.vus.includes(c.serie)){return {ok:true,msg:'Ce code est déjà activé sur cet appareil. Tout est en ordre, vous pouvez continuer.'}}
- if(c.pat&&c.mois===3&&n>NQ_ORIG+(c.jour+60)*NQ_JOUR)return {ok:false,msg:'Ce code offert n\'est plus valable : il fallait l\'utiliser dans les 2 mois. Sophie Garcia peut vous en envoyer un nouveau.'};
+ if(c.pat&&c.mois<12&&n>NQ_ORIG+(c.jour+60)*NQ_JOUR)return {ok:false,msg:'Ce code offert n\'est plus valable : il fallait l\'utiliser dans les 2 mois. Sophie Garcia peut vous en envoyer un nouveau.'};
  if(c.type===0){const e=nqEtat();if(!e.ok)return {ok:false,msg:'Ce code sert à ajouter un prénom à un forfait déjà activé. Entrez d\'abord le code de votre forfait, puis celui-ci.'};
   a.extra=(a.extra||[]).concat({serie:c.serie,act:n,mois:c.mois});a.vus.push(c.serie);nqPut(a);return {ok:true,msg:'Un prénom de plus est ajouté à votre forfait.'}}
  if(c.type!==1&&c.type!==5)return {ok:false,msg:'Ce code n\'est pas reconnu.'};
  const e0=nqEtat(),bonus=e0.ok?Math.max(0,e0.fin-n):0;a.main={serie:c.serie,type:c.type,pat:c.pat,cad:c.cad,mois:c.mois,act:n,bonus};a.vus.push(c.serie);nqPut(a);
- const f=nqDate(nqEtat().fin);return {ok:true,msg:c.cad?'Votre accès offert est activé jusqu\'au '+f+'. Bon entraînement !':c.pat&&c.mois===3?'Votre accès offert de 3 mois commence aujourd\'hui, jusqu\'au '+f+'. Bon entraînement !':'Votre accès est activé jusqu\'au '+f+(bonus?' (un an, plus les jours qui vous restaient)':'')+'. Bon entraînement !'}}
+ const f=nqDate(nqEtat().fin);return {ok:true,msg:c.cad?'Votre accès offert est activé jusqu\'au '+f+'. Bon entraînement !':c.pat&&c.mois<12?(c.mois===1?'Votre mois offert commence':'Votre accès offert de '+c.mois+' mois commence')+' aujourd\'hui, jusqu\'au '+f+'. Bon entraînement !':'Votre accès est activé jusqu\'au '+f+(bonus?' (un an, plus les jours qui vous restaient)':'')+'. Bon entraînement !'}}
 const nqDate=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
 /* Bouton d'achat : lien Payhip, ou mention « bientôt » tant que le lien n'existe pas */
 function nqBuy(k,txt,bg){const u=NQ_PAY[k];return u?`<a class="btn go" style="display:block;margin:8px 0;background:${bg};text-decoration:none" href="${u}" target="_blank" rel="noopener">${txt} – ${NQ_PRIX[k]}</a>`:`<button class="btn lite" style="display:block;width:100%;margin:8px 0;opacity:.7" disabled>${txt} – ${NQ_PRIX[k]} (lien bientôt disponible)</button>`}
