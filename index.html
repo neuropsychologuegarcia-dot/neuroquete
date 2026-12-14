@@ -104,6 +104,7 @@ table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px so
 a{color:#4338ca}
 .pro{font-size:.95rem}.pro li{margin:8px 0}
 .credit{text-align:center;font-size:1.1rem;margin-top:22px;color:#1e1b4b}
+.credit .copy{display:inline-block;margin-top:10px;font-size:.85rem;color:#475569;line-height:1.4}
 .cbox{text-align:left;border-radius:14px;padding:10px 14px;margin:8px 0;font-size:1.05rem}
 details.rap summary{cursor:pointer;font-weight:800;font-size:1.1rem}
 .foot{text-align:center;font-size:.85rem;color:#374151;margin-top:26px}
@@ -2319,7 +2320,7 @@ function diploma(){clearAll();queue=null;const st=streak(),k=K(),d=new Date().to
  <div class="dip"><div style="font-size:4.5rem;line-height:1.1">${k?'🎓':'🏅'}</div><h1>${k?'Diplôme':'Attestation d\'entraînement'}</h1><p>${k?'décerné à':'remise à'}</p><h2 id="dnm">……………………</h2>
  <p style="font-size:1.2rem">pour <b>${S.sessions||0}</b> séance${S.sessions>1?'s':''} d'entraînement cérébral,<br><b>${st.total}</b> jour${st.total>1?'s':''} d'entraînement et <b>${S.xp||0}</b> ${unitI()} ${unitN(S.xp||0)}.</p>
  <p style="font-size:1.4rem"><b>${avatar()} ${palName()}</b></p>
- <p>Le ${d}</p><p><small>NeuroQuête, créé par Sophie Garcia, neuropsychologue</small></p></div>`;
+ <p>Le ${d}</p><p><small>NeuroQuête · © 2026 Sophie Garcia – Neuropsychologue</small></p></div>`;
  document.getElementById('dn').oninput=e=>{document.getElementById('dnm').textContent=e.target.value.trim()||'……………………'};if(S.name){document.getElementById('dn').value=S.name;document.getElementById('dnm').textContent=S.name}}
 
 /* ---- Coffre surprise (6-11 ans), une séance sur deux ---- */
@@ -3274,7 +3275,7 @@ function gCry2(k){const V=gVoice;
 
 /* ============ ÉCRANS ============ */
 const SITE='https://sophiegarcia38200.wixsite.com/neuropsychologue';
-const CREDIT=`<p class="credit">Créé par <a href="${SITE}" target="_blank" rel="noopener" style="font-weight:800;color:#db2777">Sophie Garcia</a>, neuropsychologue<br><small style="font-size:.9rem">🏥 Clinique Trénel, Sainte-Colombe (69) · 🧠 CH Lucien Hussel, service de neurologie, Vienne (38)</small><br><small><a href="${SITE}" target="_blank" rel="noopener">🌐 Voir mon site internet</a></small></p>`;
+const CREDIT=`<p class="credit"><small style="font-size:.9rem">🏥 Clinique Trénel, Sainte-Colombe (69) · 🧠 CH Lucien Hussel, service de neurologie, Vienne (38)</small><br><small><a href="${SITE}" target="_blank" rel="noopener">🌐 Voir mon site internet</a></small><br><small class="copy">© 2026 Sophie Garcia – Neuropsychologue. Tous droits réservés.</small></p>`;
 function chooseProfileOld(){clearAll();queue=null;if(pm)pmStop();document.body.className='';document.body.style.background='';const last=lsGet(KEY+'-last')||{};
  const ring=on=>on?'outline:6px solid #fde047;outline-offset:2px;':'';
  app.innerHTML=`<div class="card cta"><h1>🧠 NeuroQuête</h1><p>Mémoire de travail · Flexibilité · Inhibition · Organisation · Mémoire des événements</p></div>
