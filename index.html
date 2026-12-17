@@ -737,7 +737,7 @@ async function nqLien(){const h=location.hash;try{history.replaceState(null,'',l
  if(!r.ok){if(nqEtat().ok){chooseProfile();app.insertAdjacentHTML('afterbegin',`<p class="ko center" style="font-weight:700">${r.msg}</p>`)}else{nqLock();const m=document.getElementById('nqm');if(m){m.className='ko';m.textContent=r.msg}}return}
  clearAll();app.innerHTML=gTop()+ban('✅ Code activé','linear-gradient(120deg,#22c55e,#0d9488)',r.msg)+`<div class="center"><button class="btn go" onclick="chooseProfile()">Continuer ▶</button></div>`}
 /* Liens légaux du site (conditions de vente, mentions légales) */
-function nqLegal(){const b='https://sophiegarcia38200.wixsite.com/neuropsychologue/';return `<p class="hint center" style="margin-top:6px"><a href="${b}cgv" target="_blank" rel="noopener">Conditions de vente</a> · <a href="${b}mentions-legales" target="_blank" rel="noopener">Mentions légales</a></p>`}
+function nqLegal(){const b='https://sophiegarcia38200.wixsite.com/neuropsychologue/';return `<p class="hint center" style="margin-top:6px"><a href="${b}cgv" target="_blank" rel="noopener">Conditions de vente</a> · <a href="${b}mentions-legales" target="_blank" rel="noopener">Mentions légales</a><br><a href="https://www.instagram.com/neurosmash/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.facebook.com/61597500516077" target="_blank" rel="noopener">👍 Facebook</a></p>`}
 
 </script>
 <script>
@@ -3401,7 +3401,7 @@ function gCry2(k){const V=gVoice;
 
 /* ============ ÉCRANS ============ */
 const SITE='https://sophiegarcia38200.wixsite.com/neuropsychologue';
-const CREDIT=`<p class="credit"><small style="font-size:.9rem">🏥 Clinique Trénel, Sainte-Colombe (69) · 🧠 CH Lucien Hussel, service de neurologie, Vienne (38)</small><br><small><a href="${SITE}" target="_blank" rel="noopener">🌐 Voir mon site internet</a></small><br><small class="copy">© 2026 Sophie Garcia – Neuropsychologue. Tous droits réservés.</small></p>`;
+const CREDIT=`<p class="credit"><small style="font-size:.9rem">🏥 Clinique Trénel, Sainte-Colombe (69) · 🧠 CH Lucien Hussel, service de neurologie, Vienne (38)</small><br><small><a href="${SITE}" target="_blank" rel="noopener">🌐 Voir mon site internet</a> · <a href="https://www.instagram.com/neurosmash/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.facebook.com/61597500516077" target="_blank" rel="noopener">👍 Facebook</a></small><br><small class="copy">© 2026 Sophie Garcia – Neuropsychologue. Tous droits réservés.</small></p>`;
 function chooseProfileOld(){clearAll();queue=null;if(pm)pmStop();document.body.className='';document.body.style.background='';const last=lsGet(KEY+'-last')||{};
  const ring=on=>on?'outline:6px solid #fde047;outline-offset:2px;':'';
  app.innerHTML=`<div class="card cta"><h1>🧠 NeuroQuête</h1><p>Mémoire de travail · Flexibilité · Inhibition · Organisation · Mémoire des événements</p></div>
