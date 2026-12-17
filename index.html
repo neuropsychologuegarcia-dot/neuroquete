@@ -624,8 +624,8 @@ html.wi .g-hud,html.wi .g-rb{z-index:2}
    La durée démarre à la première utilisation du code sur l'appareil. */
 const NQ_PK='uyXZdWh6hIUXddH6llxClPlMTbNWJMI0lRwxG4VqoaQ=';
 /* Liens Payhip : à remplir quand les produits seront créés */
-const NQ_PAY={personne:'https://payhip.com/b/9Ac4h',famille:'https://payhip.com/b/szgN4',patPersonne:'https://payhip.com/b/droKc',patFamille:'https://payhip.com/b/7DnuQ',prenom:'https://payhip.com/b/V5auG',patPrenom:'https://payhip.com/b/5fVB4'};
-const NQ_PRIX={personne:'29 €',famille:'39 €',patPersonne:'19 €',patFamille:'29 €',prenom:'5 €',patPrenom:'2,50 €'};
+const NQ_PAY={personne:'https://payhip.com/b/9Ac4h',famille:'https://payhip.com/b/szgN4',patPersonne:'https://payhip.com/b/droKc',patFamille:'https://payhip.com/b/7DnuQ',prenom:'https://payhip.com/b/V5auG',patPrenom:'https://payhip.com/b/5fVB4',passage:'https://payhip.com/b/wJyuv',patPassage:'https://payhip.com/b/K6d1H'};
+const NQ_PRIX={personne:'29 €',famille:'39 €',patPersonne:'19 €',patFamille:'29 €',prenom:'5 €',patPrenom:'2,50 €',passage:'10 €',patPassage:'10 €'};
 const NQ_JOUR=864e5,NQ_ORIG=Date.UTC(2026,0,1);
 const NQA=()=>'livret-cerebral-v2-acces';
 function nqB32d(s){const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';s=(s||'').toUpperCase().replace(/[^A-Z2-7]/g,'');let bits=0,v=0;const out=[];for(const c of s){v=(v<<5)|A.indexOf(c);bits+=5;if(bits>=8){out.push((v>>>(bits-8))&255);bits-=8}}return new Uint8Array(out)}
@@ -644,21 +644,34 @@ const nqFin=(act,mois)=>{const d=new Date(act);d.setMonth(d.getMonth()+mois);ret
 function nqEtat(){const a=nqGet(),n=nqNow(),m=a.main;if(!m)return {ok:false,jamais:true};
  const fin=nqFin(m.act,m.mois)+(m.bonus||0),ok=n<fin,extra=(a.extra||[]).filter(x=>n<nqFin(x.act,x.mois)).length;
  return {ok,fin,reste:Math.ceil((fin-n)/NQ_JOUR),type:m.type,pat:m.pat,essai:m.pat&&m.mois<12,cad:!!m.cad,noms:(m.type===5?5:1)+extra,extra}}
+/* Le « gardien » en ligne : compte sur combien d'appareils chaque code est utilisé */
+const NQ_API='https://neuroquete-acces.neuropsychologue-garcia.workers.dev';
+function nqApp(){let id='';try{id=localStorage.getItem('nq-appareil')||''}catch(e){}if(!id){const u=new Uint8Array(12);crypto.getRandomValues(u);id=Array.from(u,x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('nq-appareil',id)}catch(e){}}return id}
+async function nqApi(action,data){try{const r=await fetch(NQ_API+'/'+action,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({appareil:nqApp()},data))});if(!r.ok&&r.status>=500)throw 0;return await r.json()}catch(e){return null}}
+const NQ_HORS='Une connexion internet est nécessaire pour activer votre code (une seule fois). Vérifiez la connexion, puis réessayez.';
 /* Utilise un code : renvoie un message pour la personne */
-function nqUse(code){code=String(code||'');const k=code.indexOf('acces=');if(k>=0)code=decodeURIComponent(code.slice(k+6));code=code.replace(/\s+/g,'');if(/^AQ[A-Za-z0-9_\-]*$/.test(code)&&code.length<99)return {ok:false,msg:'Ce code semble incomplet : il lui manque '+(99-code.length)+' caractère'+(99-code.length>1?'s':'')+'. Recopiez-le en entier depuis votre e-mail (bouton copier, ou trois clics dessus pour tout sélectionner).'};const c=nqRead(code);if(!c)return {ok:false,msg:'Ce code n\'est pas reconnu. Vérifiez qu\'il est complet, sans espace en trop. Le plus simple est de le copier depuis l\'e-mail.'};
- const a=nqGet(),n=nqNow();a.vus=a.vus||[];
+async function nqUse(code){code=String(code||'');const k=code.indexOf('acces=');if(k>=0)code=decodeURIComponent(code.slice(k+6));code=code.replace(/\s+/g,'');if(/^AQ[A-Za-z0-9_\-]*$/.test(code)&&code.length<99)return {ok:false,msg:'Ce code semble incomplet : il lui manque '+(99-code.length)+' caractère'+(99-code.length>1?'s':'')+'. Recopiez-le en entier depuis votre e-mail (bouton copier, ou trois clics dessus pour tout sélectionner).'};const c=nqRead(code);if(!c)return {ok:false,msg:'Ce code n\'est pas reconnu. Vérifiez qu\'il est complet, sans espace en trop. Le plus simple est de le copier depuis l\'e-mail.'};
+ let a=nqGet(),n=nqNow();a.vus=a.vus||[];
  if(a.vus.includes(c.serie)){return {ok:true,msg:'Ce code est déjà activé sur cet appareil. Tout est en ordre, vous pouvez continuer.'}}
- if(c.pat&&c.mois<12&&n>NQ_ORIG+(c.jour+60)*NQ_JOUR)return {ok:false,msg:'Ce code offert n\'est plus valable : il fallait l\'utiliser dans les 2 mois. Sophie Garcia peut vous en envoyer un nouveau.'};
- if(c.type===0){const e=nqEtat();if(!e.ok)return {ok:false,msg:'Ce code sert à ajouter un prénom à un forfait déjà activé. Entrez d\'abord le code de votre forfait, puis celui-ci.'};
-  a.extra=(a.extra||[]).concat({serie:c.serie,act:n,mois:c.mois});a.vus.push(c.serie);nqPut(a);return {ok:true,msg:'Un prénom de plus est ajouté à votre forfait.'}}
+ if(c.pat&&c.mois<12&&(c.type===1||c.type===5)&&n>NQ_ORIG+(c.jour+60)*NQ_JOUR)return {ok:false,msg:'Ce code offert n\'est plus valable : il fallait l\'utiliser dans les 2 mois. Sophie Garcia peut vous en envoyer un nouveau.'};
+ if(c.type===0||c.type===2){const e=nqEtat();if(!e.ok||!a.main||!a.main.code)return {ok:false,msg:c.type===2?'Ce code fait passer un forfait une personne à la formule famille. Entrez d\'abord le code de votre forfait sur cet appareil, puis celui-ci.':'Ce code sert à ajouter un prénom à un forfait famille déjà activé. Entrez d\'abord le code de votre forfait, puis celui-ci.'};
+  if(c.type===2&&a.main.type===5)return {ok:false,msg:'Votre forfait est déjà un forfait famille : ce code n\'est pas nécessaire.'};
+  if(c.type===0&&a.main.type!==5)return {ok:false,msg:'Un prénom de plus s\'ajoute à un forfait famille, à partir du 6e prénom. Pour une deuxième personne, passez plutôt à la formule famille.'};
+  const r=await nqApi('activer',{code,forfait:a.main.code});if(!r)return {ok:false,msg:NQ_HORS};if(!r.ok)return {ok:false,msg:r.msg||'Ce code n\'est pas reconnu.'};
+  a=nqGet();a.vus=a.vus||[];if(c.type===2){a.main.type=5;a.main.up=1;a.vus.push(c.serie);a.actifs=null;nqPut(a);return {ok:true,msg:'Votre forfait passe en formule famille : jusqu\'à 5 prénoms, jusqu\'au '+nqDate(nqEtat().fin)+'. Tous les prénoms en pause reprennent là où ils en étaient.'}}
+  a.extra=(a.extra||[]).concat({serie:c.serie,act:n,mois:c.mois});a.vus.push(c.serie);a.actifs=null;nqPut(a);return {ok:true,msg:'Un prénom de plus est ajouté à votre forfait.'}}
  if(c.type!==1&&c.type!==5)return {ok:false,msg:'Ce code n\'est pas reconnu.'};
- const e0=nqEtat(),bonus=e0.ok?Math.max(0,e0.fin-n):0;a.main={serie:c.serie,type:c.type,pat:c.pat,cad:c.cad,mois:c.mois,act:n,bonus};a.vus.push(c.serie);nqPut(a);
+ const r=await nqApi('activer',{code});if(!r)return {ok:false,msg:NQ_HORS};if(!r.ok)return {ok:false,msg:r.msg||'Ce code n\'est pas reconnu.'};
+ a=nqGet();a.vus=a.vus||[];n=nqNow();const e0=nqEtat(),bonus=e0.ok?Math.max(0,e0.fin-n):0;a.main={serie:c.serie,type:c.type,pat:c.pat,cad:c.cad,mois:c.mois,act:n,bonus,code};a.vus.push(c.serie);a.actifs=null;nqPut(a);
  const f=nqDate(nqEtat().fin);return {ok:true,msg:c.cad?'Votre accès offert est activé jusqu\'au '+f+'. Bon entraînement !':c.pat&&c.mois<12?(c.mois===1?'Votre mois offert commence':'Votre accès offert de '+c.mois+' mois commence')+' aujourd\'hui, jusqu\'au '+f+'. Bon entraînement !':'Votre accès est activé jusqu\'au '+f+(bonus?' (un an, plus les jours qui vous restaient)':'')+'. Bon entraînement !'}}
+/* Libérer cet appareil : la place est rendue au forfait, les progrès restent ici */
+async function nqLiberer(){const m=document.getElementById('nqlib'),a=nqGet();if(!a.main||!a.main.code)return;m.className='';m.textContent='Un instant…';const r=await nqApi('liberer',{code:a.main.code});if(!r||!r.ok){m.className='ko';m.textContent=r?(r.msg||'Ça n\'a pas marché, réessayez.'):'Une connexion internet est nécessaire. Vérifiez la connexion, puis réessayez.';return}
+ const b=nqGet();b.vus=(b.vus||[]).filter(x=>x!==b.main.serie);delete b.main;b.extra=[];b.actifs=null;nqPut(b);clearAll();app.innerHTML=gTop()+ban('✅ Appareil libéré','linear-gradient(120deg,#22c55e,#0d9488)','Votre code peut maintenant servir sur un autre appareil. Les progrès restent enregistrés ici : si vous revenez sur cet appareil, il suffira d\'entrer à nouveau votre code.')+`<div class="center"><button class="btn go" onclick="chooseProfile()">Continuer ▶</button></div>`}
 const nqDate=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
 /* Bouton d'achat : lien Payhip, ou mention « bientôt » tant que le lien n'existe pas */
 function nqBuy(k,txt,bg){const u=NQ_PAY[k];return u?`<a class="btn go" style="display:block;margin:8px 0;background:${bg};text-decoration:none" href="${u}" target="_blank" rel="noopener">${txt} – ${NQ_PRIX[k]}</a>`:`<button class="btn lite" style="display:block;width:100%;margin:8px 0;opacity:.7" disabled>${txt} – ${NQ_PRIX[k]} (lien bientôt disponible)</button>`}
 function nqCodeBox(){return `<div class="card center"><h2 style="margin-top:0">🔑 J'ai un code</h2><input type="text" id="nqc" autocomplete="off" autocapitalize="off" spellcheck="false" style="font-size:1rem;text-align:center" placeholder="Tapez ou collez votre code ici"><p class="hint" style="margin:.4em 0 0">Vous l'avez reçu par e-mail juste après le paiement. Pensez à regarder dans les courriers indésirables.</p><button class="btn go" id="nqok" style="margin-top:10px">Valider mon code ▶</button><p id="nqm" style="margin:.6em 0 0;font-weight:700"></p></div>`}
-function nqBindCode(after){const b=document.getElementById('nqok');if(!b)return;const go=()=>{const r=nqUse(document.getElementById('nqc').value),m=document.getElementById('nqm');m.className=r.ok?'ok':'ko';m.textContent=r.msg;if(r.ok)setTimeout(after,1600)};b.onclick=go;document.getElementById('nqc').onkeydown=e=>{if(e.key==='Enter')go()}}
+function nqBindCode(after){const b=document.getElementById('nqok');if(!b)return;let busy=false;const go=async()=>{if(busy)return;busy=true;const m=document.getElementById('nqm');m.className='';m.textContent='Vérification du code…';const r=await nqUse(document.getElementById('nqc').value);busy=false;m.className=r.ok?'ok':'ko';m.textContent=r.msg;if(r.ok)setTimeout(after,1600)};b.onclick=go;document.getElementById('nqc').onkeydown=e=>{if(e.key==='Enter')go()}}
 /* Écran sans accès en cours (première ouverture, ou fin de l'accès) */
 function nqLock(){clearAll();const e=nqEtat(),pat=e.pat;
  const titre=e.jamais?'👋 Bienvenue dans NeuroQuête':(e.essai||e.cad?'🌱 Votre accès offert est terminé':'⏳ Votre accès est terminé');
@@ -669,20 +682,39 @@ function nqLock(){clearAll();const e=nqEtat(),pat=e.pat;
   :nqBuy('personne','Acheter pour une personne','linear-gradient(140deg,#8b5cf6,#4f46e5)')+nqBuy('famille','Acheter pour la famille (5 personnes)','linear-gradient(140deg,#f97316,#db2777)'))
  +`<p class="hint">Famille : chaque personne a son prénom et ses propres progrès.</p></div>`+(e.jamais?`<p class="hint center">Vous avez vu Sophie Garcia, neuropsychologue ? Ouvrez simplement le lien qu'elle vous a envoyé.</p>`:'')+nqLegal();
  nqBindCode(()=>chooseProfile())}
-/* Page « Mon accès » : où en est le forfait, ajouter un code, renouveler */
-function nqPage(){clearAll();const e=nqEtat(),nb=gUsers().length;
- const forfait=e.type===5?'Famille':'Une personne';
+/* Page « Mon accès » : où en est le forfait, ajouter un code, renouveler, libérer cet appareil */
+function nqPage(){clearAll();const e=nqEtat(),nb=gUsers().length,a=nqGet();
+ const forfait=e.type===5?'Famille':'Une personne',max=e.type===5?6:3;
  app.innerHTML=gTop()+ban('🔑 Mon accès','linear-gradient(120deg,#0ea5e9,#4f46e5)','')
- +`<div class="card"><p style="margin:0"><b>Forfait :</b> ${forfait}${e.essai||e.cad?' (offert par Sophie Garcia)':''}</p><p style="margin:.4em 0 0"><b>Prénoms utilisés :</b> ${nb} sur ${e.noms}</p><p style="margin:.4em 0 0"><b>Accès jusqu'au :</b> ${nqDate(e.fin)}</p></div>`
+ +`<div class="card"><p style="margin:0"><b>Forfait :</b> ${forfait}${e.essai||e.cad?' (offert par Sophie Garcia)':''}</p><p style="margin:.4em 0 0"><b>Prénoms utilisés :</b> ${nb} sur ${e.noms}</p><p style="margin:.4em 0 0"><b>Accès jusqu'au :</b> ${nqDate(e.fin)}</p><p style="margin:.4em 0 0"><b>Appareils :</b> votre code marche sur ${max+(e.type===5?(e.extra||[]).length:0)} appareils au maximum.</p></div>`
  +nqCodeBox()
- +`<div class="card center"><h2 style="margin-top:0">Renouveler ou changer de forfait</h2><p style="margin:0 0 4px">Vos progrès sont gardés, et les jours qui vous restent s'ajoutent à la nouvelle année. Paiement unique : rien n'est prélevé automatiquement.</p>`
- +(e.pat?nqBuy('patPersonne','Une personne, un an','linear-gradient(140deg,#8b5cf6,#4f46e5)')+nqBuy('patFamille','Famille, un an','linear-gradient(140deg,#f97316,#db2777)'):nqBuy('personne','Une personne, un an','linear-gradient(140deg,#8b5cf6,#4f46e5)')+nqBuy('famille','Famille, un an','linear-gradient(140deg,#f97316,#db2777)'))
- +nqBuy(e.pat?'patPrenom':'prenom','Un prénom de plus, jusqu\'à la fin de l\'accès','linear-gradient(140deg,#22c55e,#0d9488)')+`</div><div class="center"><button class="btn lite" onclick="chooseProfile()">◀ Retour</button></div>`;
- nqBindCode(()=>nqPage())}
+ +`<div class="card center"><h2 style="margin-top:0">Renouveler ou changer de forfait</h2>`
+ +(e.type!==5?`<p style="margin:0 0 4px">Pour faire jouer d'autres personnes de la maison, passez à la formule famille (jusqu'à 5 prénoms). La date de fin de votre accès ne change pas.</p>`+nqBuy(e.pat?'patPassage':'passage','Passer à la formule famille','linear-gradient(140deg,#f97316,#db2777)'):`<p style="margin:0 0 4px">À partir du 6e prénom, vous pouvez ajouter un prénom jusqu'à la fin de votre accès.</p>`+nqBuy(e.pat?'patPrenom':'prenom','Un prénom de plus','linear-gradient(140deg,#22c55e,#0d9488)'))
+ +`<p style="margin:12px 0 4px">Pour une nouvelle année : vos progrès sont gardés, et les jours qui vous restent s'ajoutent. Paiement unique : rien n'est prélevé automatiquement.</p>`
+ +(e.pat?nqBuy('patPersonne','Une personne, un an','linear-gradient(140deg,#8b5cf6,#4f46e5)')+nqBuy('patFamille','Famille, un an','linear-gradient(140deg,#f97316,#db2777)'):nqBuy('personne','Une personne, un an','linear-gradient(140deg,#8b5cf6,#4f46e5)')+nqBuy('famille','Famille, un an','linear-gradient(140deg,#f97316,#db2777)'))+`</div>`
+ +(a.main&&a.main.code?`<div class="card center"><h2 style="margin-top:0">📱 Vous changez d'appareil ?</h2><p style="margin:0 0 4px">Libérez cet appareil avant de le quitter : votre code pourra servir sur le nouveau. Pensez d'abord à emporter vos progrès avec « Reprendre une partie », sur l'écran « Qui s'entraîne ? ».</p><button class="btn lite" id="nqlib1" onclick="this.style.display='none';document.getElementById('nqlib2').style.display='block'">Libérer cet appareil</button><div id="nqlib2" style="display:none"><p style="margin:.4em 0;font-weight:700">Sûr ? Sur cet appareil, NeuroQuête vous redemandera votre code.</p><button class="btn go" onclick="nqLiberer()">Oui, libérer cet appareil</button> <button class="btn lite" onclick="nqPage()">Non</button></div><p id="nqlib" style="margin:.6em 0 0;font-weight:700"></p></div>`:'')
+ +`<div class="center"><button class="btn lite" onclick="chooseProfile()">◀ Retour</button></div>`;
+ nqBindCode(()=>chooseProfile())}
 /* Trop de prénoms pour le forfait */
 function nqFull(){clearAll();const e=nqEtat();
  app.innerHTML=gTop()+ban('👥 Votre forfait est complet','linear-gradient(120deg,#f59e0b,#db2777)',e.noms>1?`Votre forfait permet ${e.noms} prénoms, et ils sont tous enregistrés.`:'Votre forfait est prévu pour une personne, et ce prénom est déjà enregistré.')
- +`<div class="card center"><p style="margin:0 0 4px">${e.type===5?'Vous pouvez ajouter un prénom, jusqu\'à la fin de votre accès.':'Vous pouvez ajouter un prénom, ou passer au forfait famille, jusqu\'à 5 personnes.'}</p>${nqBuy(e.pat?'patPrenom':'prenom','Un prénom de plus, jusqu\'à la fin de l\'accès','linear-gradient(140deg,#22c55e,#0d9488)')}${e.type===5?'':nqBuy(e.pat?'patFamille':'famille','Forfait famille','linear-gradient(140deg,#f97316,#db2777)')}</div>`
+ +`<div class="card center">${e.type===5?`<p style="margin:0 0 4px">Vous pouvez ajouter un prénom, jusqu'à la fin de votre accès.</p>`+nqBuy(e.pat?'patPrenom':'prenom','Un prénom de plus','linear-gradient(140deg,#22c55e,#0d9488)'):`<p style="margin:0 0 4px">Passez à la formule famille : jusqu'à 5 prénoms, sans changer la date de fin de votre accès.</p>`+nqBuy(e.pat?'patPassage':'passage','Passer à la formule famille','linear-gradient(140deg,#f97316,#db2777)')}</div>`
+ +nqCodeBox()+`<div class="center"><button class="btn lite" onclick="chooseProfile()">◀ Retour</button></div>`;
+ nqBindCode(()=>chooseProfile())}
+/* Prénoms en pause : quand il y a plus de prénoms que le forfait n'en permet (après le mois offert, par exemple) */
+function nqActifs(){const e=nqEtat(),L=gUsers();if(!e.ok||L.length<=e.noms)return L.map(u=>u.id);const ids=L.map(u=>u.id),act=(nqGet().actifs||[]).filter(x=>ids.includes(x));return act.length===e.noms?act:null}
+let nqSel=[];
+function nqChoix(){clearAll();const e=nqEtat(),L=gUsers().sort((a,b)=>(b.t||0)-(a.t||0));nqSel=nqSel.filter(x=>L.find(u=>u.id===x)).slice(0,e.noms);
+ const un=e.noms===1;
+ app.innerHTML=gTop()+ban(un?'🌟 Qui continue l\'aventure ?':'🌟 Qui continue l\'aventure ?','linear-gradient(120deg,#4f46e5,#db2777)',un?'Votre forfait est prévu pour une personne. Touchez le prénom qui continue.':`Votre forfait permet ${e.noms} prénoms. Touchez ceux qui continuent.`)
+ +`<div class="card"><p style="margin:0">Les autres prénoms sont mis en pause. Rien n'est perdu : ils gardent toutes leurs étoiles et reprendront exactement là où ils en étaient si vous passez à la formule famille.</p></div>`
+ +L.map(u=>{const on=nqSel.includes(u.id);return `<button class="mod" style="display:flex;align-items:center;gap:14px;width:100%;margin:0 0 14px;background:${on?'linear-gradient(140deg,#22c55e,#0d9488)':'linear-gradient(140deg,#94a3b8,#64748b)'}" onclick="nqToggle('${u.id}')"><span style="flex:0 0 74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffe9b0 60%,#ffc45c);border:3px solid #fff;overflow:hidden;text-align:center">${gUAv(u)}</span><span><b style="font-size:1.6rem">${on?'✅ ':''}${esc(u.n)||'Sans prénom'}</b><small style="font-size:1.05rem">${on?'Continue l\'aventure':'Touchez pour choisir'}</small></span></button>`}).join('')
+ +`<div class="center"><button class="btn go" ${nqSel.length===e.noms?'':'disabled style="opacity:.5"'} onclick="nqValide()">Valider ▶</button><p class="hint" style="margin-top:8px">Ce choix reste valable jusqu'au passage à la formule famille.</p>`+(e.type!==5?nqBuy(e.pat?'patPassage':'passage','Garder tout le monde : passer à la formule famille','linear-gradient(140deg,#f97316,#db2777)'):'')+`<p><button class="btn lite" onclick="nqPage()">🔑 Mon accès</button></p></div>`}
+function nqToggle(id){const e=nqEtat();if(nqSel.includes(id))nqSel=nqSel.filter(x=>x!==id);else{if(e.noms===1)nqSel=[id];else if(nqSel.length<e.noms)nqSel.push(id)}nqChoix()}
+function nqValide(){const e=nqEtat();if(nqSel.length!==e.noms)return;const a=nqGet();a.actifs=nqSel.slice();nqPut(a);nqSel=[];chooseProfile()}
+function nqPause(id){clearAll();const e=nqEtat(),u=gUsers().find(x=>x.id===id)||{},nm=esc(u.n)||'Cette partie';
+ app.innerHTML=gTop()+ban(`⏸️ ${nm} est en pause`,'linear-gradient(120deg,#64748b,#4f46e5)',`${nm} garde toutes ses étoiles. Sa partie reprendra exactement là où elle s'est arrêtée.`)
+ +`<div class="card center">${e.type===5?`<p style="margin:0 0 4px">Ajoutez un prénom à votre forfait famille pour reprendre la partie.</p>`+nqBuy(e.pat?'patPrenom':'prenom','Un prénom de plus','linear-gradient(140deg,#22c55e,#0d9488)'):`<p style="margin:0 0 4px">Passez à la formule famille pour que tout le monde continue : jusqu'à 5 prénoms, sans changer la date de fin de votre accès.</p>`+nqBuy(e.pat?'patPassage':'passage','Passer à la formule famille','linear-gradient(140deg,#f97316,#db2777)')}</div>`
  +nqCodeBox()+`<div class="center"><button class="btn lite" onclick="chooseProfile()">◀ Retour</button></div>`;
  nqBindCode(()=>chooseProfile())}
 /* Petit rappel sur la page « Qui s'entraîne ? » : 14 jours avant la fin */
@@ -691,15 +723,17 @@ function nqRappel(){const e=nqEtat();if(!e.ok)return '';
  return ''}
 /* Branchement sur NeuroQuête : vérifie l'accès avant « Qui s'entraîne ? », avant d'entrer dans une partie et avant de créer un prénom */
 function nqBranche(){const cp=chooseProfile,ge=gEnter,gn=gNew;
- chooseProfile=function(){if(!nqEtat().ok)return nqLock();cp();const r=nqRappel();if(r)app.insertAdjacentHTML('afterbegin',r);
+ chooseProfile=function(){if(!nqEtat().ok)return nqLock();const act=nqActifs();if(!act)return nqChoix();cp();
+  if(act.length<gUsers().length)app.querySelectorAll('button[onclick^="gEnter("]').forEach(b=>{const m=b.getAttribute('onclick').match(/gEnter\('([^']+)'\)/);if(m&&!act.includes(m[1])){b.style.opacity='.55';const sm=b.querySelector('small');if(sm)sm.textContent='⏸️ En pause · ses progrès sont gardés'}});
+  const r=nqRappel();if(r)app.insertAdjacentHTML('afterbegin',r);
   const z=app.querySelector('.hint');const k=`<div class="center"><button class="btn lite" onclick="nqPage()">🔑 Mon accès</button></div>`;if(z)z.insertAdjacentHTML('beforebegin',k);else app.insertAdjacentHTML('beforeend',k)};
- gEnter=function(id){if(!nqEtat().ok)return nqLock();return ge(id)};
+ gEnter=function(id){if(!nqEtat().ok)return nqLock();const act=nqActifs();if(!act)return nqChoix();if(!act.includes(id))return nqPause(id);return ge(id)};
  gNew=function(){const e=nqEtat();if(!e.ok)return nqLock();if(gUsers().length>=e.noms)return nqFull();return gn()};
  window.addEventListener('hashchange',()=>{if(location.hash.slice(0,7)==='#acces=')nqLien()});
  if(location.hash.slice(0,7)==='#acces=')return nqLien();
  chooseProfile()}
 /* Code reçu par lien ou QR code : …/neuroquete/#acces=CODE */
-function nqLien(){const h=location.hash;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}const r=nqUse(decodeURIComponent(h.slice(7)));
+async function nqLien(){const h=location.hash;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}clearAll();app.innerHTML=gTop()+ban('🔑 Vérification du code…','linear-gradient(120deg,#0ea5e9,#4f46e5)','Un instant.');const r=await nqUse(decodeURIComponent(h.slice(7)));
  if(!r.ok){if(nqEtat().ok){chooseProfile();app.insertAdjacentHTML('afterbegin',`<p class="ko center" style="font-weight:700">${r.msg}</p>`)}else{nqLock();const m=document.getElementById('nqm');if(m){m.className='ko';m.textContent=r.msg}}return}
  clearAll();app.innerHTML=gTop()+ban('✅ Code activé','linear-gradient(120deg,#22c55e,#0d9488)',r.msg)+`<div class="center"><button class="btn go" onclick="chooseProfile()">Continuer ▶</button></div>`}
 /* Liens légaux du site (conditions de vente, mentions légales) */
