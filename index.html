@@ -1691,7 +1691,7 @@ function nextInQueue(){if(!queue||!queue.length){queue=null;return home()}const 
    if(!early)S.hist.push({t:Date.now(),id:'bell',ok:hit?1:0,l:1});if(hit)gain(2,'mission cloche');
    bell=`<div class="card center"><b>🔔 Mission cloche (${mmss(b.target)})</b> : ${early?'séance terminée avant l\'heure prévue, mission non comptée.':hit?'réussie, cloche à '+mmss(b.clicked)+' 🎉':b.clicked!=null?'cloche à '+mmss(b.clicked)+' — un peu loin de l\'heure prévue.':T('oubliée cette fois. La prochaine fois, regardez le chrono après chaque exercice.','oubliée cette fois. La prochaine fois, regarde le chrono après chaque exercice.')}</div>`}
   if(S.sesDay!==DAY()){S.sesC=1;gain(5,'séance du jour')}else{S.sesC=(S.sesC||1)+1;checkBadges()}S.sesDay=DAY();swAdd();SOFT=[];save();MB=[];const RG=gainsHTML(),RN=newsHTML(),CH=chestHTML();
-  nqMus('seance');app.innerHTML=head('Séance terminée 🎊')+`<div class="card cta"><h2>Bravo, séance terminée !</h2><p>${T('Séances réalisées','Séances faites')} : <b>${S.sessions}</b></p>${swH(1)}</div>${RG}${RN}${CH}<div id="chn"></div>${bell}${gMoreCard()}${misCard()}<div class="center"><button class="btn lite" style="width:100%" onclick="home()">🏠 ${T('J\'ai fini pour aujourd\'hui','J\'ai fini pour aujourd\'hui')}</button></div>`;bindChest();bindMis();return}
+  nqMus('seance');app.innerHTML=head('Séance terminée 🎊')+`<div class="card cta"><h2>Bravo, séance terminée !</h2><p>${T('Séances réalisées','Séances faites')} : <b>${S.sessions}</b></p>${swH(1)}</div>${RG}${RN}${CH}<div id="chn"></div>${bell}${misCard()||vfCard()}${gMoreCard()}<div class="center"><button class="btn lite" style="width:100%" onclick="home()">🏠 ${T('J\'ai fini pour aujourd\'hui','J\'ai fini pour aujourd\'hui')}</button></div>`;bindChest();bindMis();return}
  play(id)}
 
 /* ---- Rappel différé de la dernière liste ---- */
@@ -4197,6 +4197,13 @@ function gNewsStrip(){if(S.ver==null){S.ver=NQV;save()}if(window.NOGUIDE||S.ver>
  return g?gSay(h,gNewsTitle(L)):`<div class="card"><h2 style="margin:0">${gNewsTitle(L)}</h2>${h}</div>`}
 function gNewsOk(){S.ver=NQV;save();home()}
 function gNewsAll(){clearAll();app.innerHTML=head('✨ Les nouveautés')+`<div class="card">${gNewsList(NQNEWS)}</div>`;window.scrollTo(0,0)}
+
+/* Fin de séance, sans gêne ni coup de pouce en cours : UNE idée pour la vraie vie, liée à une fonction travaillée dans la séance */
+function vfIn(){const L=[...new Set((SQ||[]).filter(q=>EX[q]).map(q=>EX[q].mod))].filter(k=>VQ[k]).flatMap(k=>VQ[k][vqAud()].map(d=>[k,d]));if(!L.length)return '';
+ const O=L.filter(x=>!(S.vfV||[]).includes(x[0]+x[1][1])),[k,d]=pick(O.length?O:L),m=MODS[k];S.vfV=[...(S.vfV||[]),k+d[1]].slice(-12);save();MB=[];
+ return stepBox('#b45309',false,'Et dans la vraie vie&nbsp;?',`<p style="font-size:1.1rem;margin:0 0 10px">${T('Une petite chose à essayer, pour vous servir de ce que vous venez d\'entraîner.','Une petite chose à essayer, pour te servir de ce que tu viens d\'entraîner.')}</p>${gA4()===0?'<p style="margin:0 0 8px"><small>Parent : lisez-le avec votre enfant.</small></p>':''}<div class="cp-g"><small>${m.ic} ${m.n}</small><b>${d[0]} ${d[1]}</b><span>${d[2]}</span></div>${misBtn(d[0],d[1],d[2]).replace('style="','style="width:100%;font-size:1.15rem;').replace('background:#f59e0b;color:#1e1b4b','background:#16a34a;color:#fff')}<button class="btn lite" style="width:100%;margin:10px 0 0" onclick="vfNext()">🔄 Une autre idée</button>`,'🌍')}
+const vfCard=()=>{const h=vfIn();return h?`<div id="vfb">${h}</div>`:''};
+function vfNext(){const o=document.getElementById('vfb');if(!o)return;o.innerHTML=vfIn();bindMis()}
 
 /* Après un exercice (hors séance) : les deux idées pour la vraie vie, sur leur propre écran */
 function gVie(mod){clearAll();const m=MODS[mod],ideas=sample(VQ[mod][vqAud()],2),g=gGuide(),tx=`<p style="margin:.2em 0">${T('Deux idées pour entraîner aussi <b>'+m.n.toLowerCase()+'</b> chez vous. Choisissez-en une si vous voulez l\'essayer.','Deux idées pour entraîner aussi <b>'+m.n.toLowerCase()+'</b> à la maison. Choisis-en une si tu veux l\'essayer.')}</p>`;
