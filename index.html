@@ -1350,6 +1350,15 @@ html.vq .ban:has(>.bi)>h1:last-child{grid-row:1/span 2}
 html.vq .ban:has(>.bi)>p{grid-column:2;grid-row:2;text-align:left}
 /* titre sur deux lignes : chaque ligne reprend le dégradé en entier */
 html.vq .ban h1{background-size:100% 1.15em;background-repeat:repeat-y}
+/* bulles des personnages : petit parchemin */
+html.vq :is(span.hal-b,#nq-hal .bub,#nq-santa .bub),html.vq :is(.vq-bul.kid,.vq-bul.man,.vq-bul.lady){background:radial-gradient(120% 140% at 50% 40%,#fff3d2 30%,#f6dfae 72%,#e6c184)!important;color:#5a3210!important;text-shadow:0 1px 0 rgba(255,250,230,.8)}
+html.vq :is(span.hal-b,#nq-hal .bub,#nq-santa .bub){border:solid #b9843c!important;border-width:1.5px 0!important;border-radius:4px!important;padding:6px 15px!important;box-shadow:inset 0 0 10px rgba(150,95,30,.35),0 5px 9px rgba(25,8,50,.4)!important}
+html.vq :is(span.hal-b,#nq-hal .bub,#nq-santa .bub)::before,html.vq :is(span.hal-b,#nq-hal .bub,#nq-santa .bub)::after{content:""!important;position:absolute!important;top:-5px!important;bottom:-5px!important;left:-5px!important;right:auto!important;width:11px!important;height:auto!important;box-sizing:border-box;border:1.5px solid #a8722d!important;border-radius:6px!important;background:linear-gradient(90deg,#d9ac66,#fff0c9 42%,#e4bf80 70%,#b9843c)!important;transform:none!important}
+html.vq :is(span.hal-b,#nq-hal .bub,#nq-santa .bub)::after{left:auto!important;right:-5px!important}
+#nq-hal .bub{position:relative}
+html.vq :is(.vq-bul.kid,.vq-bul.man,.vq-bul.lady){border-color:#c08a3e!important;box-shadow:inset 0 0 14px rgba(150,95,30,.35),0 7px 0 rgba(27,20,80,.5)!important}
+html.vq .vq-bul:is(.kid,.man,.lady)::after{background:#efd29a!important;border-color:#c08a3e!important}
+@media(max-aspect-ratio:105/100){html.vq .vq-bul:is(.kid,.man,.lady)::after{clip-path:polygon(calc(100% - 6px) 0,100% 0,100% 100%,0 100%,0 calc(100% - 6px))}}
 </style></head>
 <body>
 <div id="app"></div><div id="fb"></div><div id="pm"><span></span><button onclick="pmClick()">🔔</button></div>
