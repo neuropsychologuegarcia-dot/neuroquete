@@ -1339,6 +1339,17 @@ svg.vxi{overflow:hidden!important;position:static!important}
 .vq-xc .xg{top:47%;margin-left:-40px}.vq-xc .xg.b{top:79%;margin-left:-40px}.rd-z .rd-hl ellipse{mix-blend-mode:screen}.rd-z.s .rd-hl ellipse{fill:#ffc21a;mix-blend-mode:normal;opacity:.8}
 .rd-pm:has(.rd-z){height:285px!important}.rd-z:not(.s) .rd-hl ellipse{fill:#7fe3ff;opacity:.5}
 .rx-si{overflow:visible}
+/* encarts du haut : une seule ligne, image à gauche et titre à droite */
+html.vq .ban{padding:10px 16px 12px!important;margin-top:10px;min-height:0!important}
+html.vq .ban h1{font-size:1.5rem!important;margin:0!important;line-height:1.15}
+html.vq .ban p{font-size:1rem!important;margin:3px 0 0!important;line-height:1.3}
+html.vq .ban:has(>.bi){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;align-content:center;text-align:left}
+html.vq .ban:has(>.bi)>.bi{grid-column:1;grid-row:1/span 2;font-size:2rem!important;margin:0!important;line-height:1;display:flex;align-items:center}
+html.vq .ban:has(>.bi)>h1{grid-column:2;grid-row:1;justify-self:start}
+html.vq .ban:has(>.bi)>h1:last-child{grid-row:1/span 2}
+html.vq .ban:has(>.bi)>p{grid-column:2;grid-row:2;text-align:left}
+/* titre sur deux lignes : chaque ligne reprend le dégradé en entier */
+html.vq .ban h1{background-size:100% 1.15em;background-repeat:repeat-y}
 </style></head>
 <body>
 <div id="app"></div><div id="fb"></div><div id="pm"><span></span><button onclick="pmClick()">🔔</button></div>
