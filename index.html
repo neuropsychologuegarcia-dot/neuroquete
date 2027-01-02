@@ -2002,7 +2002,7 @@ const VQT={kid:['Salut ! On s\'entraîne ensemble ?','Mon sac est prêt, on y va
 let vqTou=0;['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{vqTou=1},true));
 const vqTic=()=>{try{if(S.mute)return;gAC=gAC||new (window.AudioContext||window.webkitAudioContext)();if(gAC.state!=='running'){gAC.resume();return}/* son dès que le téléphone le permet, jamais de notes en retard */gTone(420+Math.random()*120,.045,0,.09)}catch(e){}};
 const vqBulle=(el,id,tx,sc)=>{clearInterval(el._t);el.className='vq-bul '+id;el.innerHTML='<span aria-hidden="true"><\/span><i>'+tx+'<\/i>';const s=el.firstChild;let n=0;sc.say(id,tx.length*.042+.1);if(VQAnim.calm()){s.textContent=tx;return}el._t=setInterval(()=>{s.textContent=tx.slice(0,++n);if(n%3===0)vqTic();if(n>=tx.length)clearInterval(el._t)},42)};
-function vqOuverture(suite){const d=document.createElement('div');d.id='vqo';d.innerHTML=`<canvas aria-hidden="true"><\/canvas><div class="vq-t"><h1 aria-label="NeuroQuête">${vqLogo()}<\/h1><p>Programme d'entraînement cérébral<\/p><\/div><div class="vq-bul" role="status"><\/div><div class="vq-b"><button class="vq-go">▶ Commencer<\/button><small>© 2026 Sophie Garcia – Neuropsychologue. Tous droits réservés.<\/small><\/div>`;
+function vqOuverture(suite){const d=document.createElement('div');d.id='vqo';d.innerHTML=`<canvas aria-hidden="true"><\/canvas><div class="vq-t"><h1 aria-label="NeuroQuête">${vqLogo()}<\/h1><p>Programme d'entraînement cérébral<\/p><\/div><div class="vq-bul" role="status"><\/div><div class="vq-b"><button class="vq-go">▶ Commencer<\/button><small>© 2027 Sophie Garcia – Neuropsychologue. Tous droits réservés.<\/small><\/div>`;
  document.body.appendChild(d);document.documentElement.classList.add('vq-lock');const cv=d.querySelector('canvas'),bu=d.querySelector('.vq-bul'),nb={};
  const sc=VQAnim.scene(cv,{s:'T',intro:1,stars:46,flies:14,tap:id=>dire(id),fit:(w,h)=>{if(matchMedia('(min-aspect-ratio:105/100)').matches){const z=w*1.03;return [-w*.014,h-z,z]}const pan=d.querySelector('.vq-b').offsetHeight-16,z=Math.min(w*1.08,(h-pan)*.8);return [w>z?(w-z)/2:-w*.035,h-pan-z,z]}});
  const dire=id=>{const L=VQT[id],i=(nb[id]||0)%L.length;nb[id]=i+1;vqBulle(bu,id,L[i],sc)};
@@ -4713,7 +4713,7 @@ function diploma(){clearAll();queue=null;const st=streak(),k=K(),d=new Date().to
  <div class="dip"><div style="font-size:4.5rem;line-height:1.1">${k?'🎓':'🏅'}</div><h1>${k?'Diplôme':'Attestation d\'entraînement'}</h1><p>${k?'décerné à':'remise à'}</p><h2 id="dnm">……………………</h2>
  <p style="font-size:1.2rem">pour <b>${S.sessions||0}</b> séance${S.sessions>1?'s':''} d'entraînement cérébral,<br><b>${st.total}</b> jour${st.total>1?'s':''} d'entraînement et <b>${S.xp||0}</b> ${unitI()} ${unitN(S.xp||0)}.</p>
  <p style="font-size:1.4rem"><b>${avatar()} ${palName()}</b></p>
- <p>Le ${d}</p><p><small>NeuroQuête · © 2026 Sophie Garcia – Neuropsychologue</small></p></div>`;
+ <p>Le ${d}</p><p><small>NeuroQuête · © 2027 Sophie Garcia – Neuropsychologue</small></p></div>`;
  document.getElementById('dn').oninput=e=>{document.getElementById('dnm').textContent=e.target.value.trim()||'……………………'};if(S.name){document.getElementById('dn').value=S.name;document.getElementById('dnm').textContent=S.name}}
 
 /* ---- Coffre surprise (6-11 ans), une séance sur deux ---- */
@@ -5769,7 +5769,7 @@ function gCry2(k){const V=gVoice;
 
 /* ============ ÉCRANS ============ */
 const SITE='https://sophiegarcia38200.wixsite.com/neuropsychologue';
-const CREDIT=`<p class="credit"><small style="font-size:.9rem">🏥 Clinique Trénel, Sainte-Colombe (69)</small><br><small><a href="${SITE}" target="_blank" rel="noopener">🌐 Voir mon site internet</a> · <a href="https://www.instagram.com/neurosmash/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.facebook.com/61597500516077" target="_blank" rel="noopener">👍 Facebook</a></small><br><small class="copy">© 2026 Sophie Garcia – Neuropsychologue. Tous droits réservés.</small></p>`;
+const CREDIT=`<p class="credit"><small style="font-size:.9rem">🏥 Clinique Trénel, Sainte-Colombe (69)</small><br><small><a href="${SITE}" target="_blank" rel="noopener">🌐 Voir mon site internet</a> · <a href="https://www.instagram.com/neurosmash/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.facebook.com/61597500516077" target="_blank" rel="noopener">👍 Facebook</a></small><br><small class="copy">© 2027 Sophie Garcia – Neuropsychologue. Tous droits réservés.</small></p>`;
 function chooseProfileOld(){clearAll();queue=null;if(pm)pmStop();document.body.className='';document.body.style.background='';const last=lsGet(KEY+'-last')||{};
  const ring=on=>on?'outline:6px solid #fde047;outline-offset:2px;':'';
  app.innerHTML=`<div class="card cta"><h1>🧠 NeuroQuête</h1><p>Mémoire de travail · Flexibilité · Inhibition · Organisation · Mémoire des événements</p></div>
